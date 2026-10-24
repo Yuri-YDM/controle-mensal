@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Controle Financeiro Geral</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes Google Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-none {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .custom-shadow {
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen pb-20 antialiased selection:bg-red-500 selection:text-white">
+
+  <!-- CABEÇALHO FIXO NAVEGÁVEL -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      
+      <!-- TÍTULO E VENCIMENTO -->
+      <div>
+        <h1 class="font-extrabold text-base sm:text-lg leading-tight text-slate-100 tracking-tight">
+          Controle Financeiro Geral
+        </h1>
+        <p id="subtitulo-vencimento" class="text-xs text-red-400 font-extrabold tracking-wide uppercase mt-0.5">
+          MÊS JANEIRO - VENCIMENTO MÊS FEVEREIRO
+        </p>
+      </div>
+      
+      <!-- SELETOR DE ANO & BOTÕES DE AÇÃO -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1">
+          <span class="text-xs text-slate-400 font-medium mr-1.5 hidden sm:inline">Ano:</span>
+          <select id="seletor-ano" onchange="alterarAno(this.value)" class="bg-transparent text-amber-300 font-bold text-xs outline-none cursor-pointer">
+            <!-- Anos 2025 a 2035 via JS -->
+          </select>
+        </div>
+
+        <button onclick="solicitarLimpezaMes()" class="px-2.5 py-1.5 bg-red-950/70 hover:bg-red-900 active:scale-95 text-red-200 rounded-xl text-xs font-semibold flex items-center gap-1 transition border border-red-800/80" title="Limpar mês atual">
+          <span>Limpar Mês</span>
+        </button>
+
+        <button onclick="abrirModalBackup()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 rounded-xl text-xs font-semibold transition border border-slate-700" title="Backup / Dados">
+          <span>Backup</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SELETOR DE MESES COM SCROLL AUTOMÁTICO PARA GARANTIR DEZEMBRO -->
+    <div class="bg-slate-800/95 border-t border-slate-700/60 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-1 flex items-center justify-between gap-1">
+        <button onclick="mudarMesRelativo(-1)" class="p-2 text-slate-400 hover:text-white active:scale-95 transition font-bold text-sm shrink-0">◄</button>
+        <div id="lista-meses" class="flex overflow-x-auto scrollbar-none py-2 gap-1.5 px-1 items-center flex-nowrap scroll-smooth w-full">
+          <!-- Botões dos 12 Meses via JS -->
+        </div>
+        <button onclick="mudarMesRelativo(1)" class="p-2 text-slate-400 hover:text-white active:scale-95 transition font-bold text-sm shrink-0">►</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 mt-4 space-y-5">
+
+    <!-- CABEÇALHO DO MÊS E VENCIMENTO -->
+    <section class="bg-white rounded-2xl p-4 border border-slate-200 custom-shadow flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div>
+        <h2 id="titulo-mes-cabecalho" class="text-base sm:text-lg font-black text-slate-800 uppercase tracking-tight">
+          MÊS JANEIRO, VENCIMENTO MÊS FEVEREIRO
+        </h2>
+      </div>
+      <div class="text-xs text-slate-500 font-medium">
+        Exercício: <strong id="ano-exercicio-tag" class="text-slate-800 font-bold">2026</strong>
+      </div>
+    </section>
+
+    <!-- GUIAS COM TÍTULOS EM VERMELHO (SEM A PALAVRA "ABA" E SEM EMOJIS) -->
+    <nav class="flex overflow-x-auto scrollbar-none gap-2 border-b border-slate-200 pb-2">
+      <button onclick="alternarAba('casa')" id="tab-btn-casa" class="aba-btn px-4 py-2.5 rounded-2xl font-extrabold text-sm text-red-600 bg-white border border-red-200 shadow-sm whitespace-nowrap transition">
+        CASA
+      </button>
+      <button onclick="alternarAba('diversos')" id="tab-btn-diversos" class="aba-btn px-4 py-2.5 rounded-2xl font-extrabold text-sm text-red-600 bg-slate-200/80 hover:bg-white whitespace-nowrap transition">
+        DIVERSOS
+      </button>
+      <button onclick="alternarAba('parcelaCasa')" id="tab-btn-parcelaCasa" class="aba-btn px-4 py-2.5 rounded-2xl font-extrabold text-sm text-red-600 bg-slate-200/80 hover:bg-white whitespace-nowrap transition">
+        PARCELA DA CASA
+      </button>
+      <button onclick="alternarAba('cartoes')" id="tab-btn-cartoes" class="aba-btn px-4 py-2.5 rounded-2xl font-extrabold text-sm text-red-600 bg-slate-200/80 hover:bg-white whitespace-nowrap transition">
+        CARTÕES
+      </button>
+      <button onclick="alternarAba('mae')" id="tab-btn-mae" class="aba-btn px-4 py-2.5 rounded-2xl font-extrabold text-sm text-red-600 bg-slate-200/80 hover:bg-white whitespace-nowrap transition">
+        MÃE
+      </button>
+      <button onclick="alternarAba('tales')" id="tab-btn-tales" class="aba-btn px-4 py-2.5 rounded-2xl font-extrabold text-sm text-red-600 bg-slate-200/80 hover:bg-white whitespace-nowrap transition">
+        TALES
+      </button>
+    </nav>
+
+    <!-- CONTEÚDO DAS SEÇÕES -->
+
+    <!-- ========================================================================= -->
+    <!-- 1) CASA -->
+    <!-- ========================================================================= -->
+    <section id="aba-conteudo-casa" class="aba-painel bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 custom-shadow space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <div>
+          <h2 class="text-xl font-black text-red-600 tracking-tight uppercase">
+            CASA
+          </h2>
+          <p class="text-xs text-slate-500">Despesas da casa com divisão por 2 automática</p>
+        </div>
+        <button onclick="adicionarItem('casa')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl shadow transition">
+          + ADICIONAR ITEM
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b text-slate-500 uppercase text-[10px]">
+              <th class="py-2 px-1">QUEM / O QUE</th>
+              <th class="py-2 px-1 w-24">VALOR</th>
+              <th class="py-2 px-1 w-20">VEZES</th>
+              <th class="py-2 px-1 w-32 text-emerald-700 font-extrabold">RESULTADO (VALOR / 2)</th>
+              <th class="py-2 px-1 w-8 text-center"></th>
+            </tr>
+          </thead>
+          <tbody id="tabela-casa" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 flex justify-between items-center text-emerald-950 font-bold text-sm">
+        <span>SUBTOTAL CASA (RESULTADO):</span>
+        <span id="subtotal-casa" class="text-base text-emerald-800">R$ 0,00</span>
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 2) DIVERSOS -->
+    <!-- ========================================================================= -->
+    <section id="aba-conteudo-diversos" class="aba-painel hidden bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 custom-shadow space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <div>
+          <h2 class="text-xl font-black text-red-600 tracking-tight uppercase">
+            DIVERSOS
+          </h2>
+          <p class="text-xs text-slate-500">Com divisão por 2 opcional (se digitado /2 na coluna)</p>
+        </div>
+        <button onclick="adicionarItem('diversos')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl shadow transition">
+          + ADICIONAR ITEM
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b text-slate-500 uppercase text-[10px]">
+              <th class="py-2 px-1">QUEM / O QUE</th>
+              <th class="py-2 px-1 w-24">VALOR</th>
+              <th class="py-2 px-1 w-20">VEZES</th>
+              <th class="py-2 px-1 w-24 text-blue-700 font-bold">DIVIDIR (/2)</th>
+              <th class="py-2 px-1 w-28 text-emerald-700 font-extrabold">RESULTADO</th>
+              <th class="py-2 px-1 w-8 text-center"></th>
+            </tr>
+          </thead>
+          <tbody id="tabela-diversos" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 flex justify-between items-center text-emerald-950 font-bold text-sm">
+        <span>SUBTOTAL DIVERSOS:</span>
+        <span id="subtotal-diversos" class="text-base text-emerald-800">R$ 0,00</span>
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 3) PARCELA DA CASA -->
+    <!-- ========================================================================= -->
+    <section id="aba-conteudo-parcelaCasa" class="aba-painel hidden bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 custom-shadow space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <div>
+          <h2 class="text-xl font-black text-red-600 tracking-tight uppercase">
+            PARCELA DA CASA
+          </h2>
+          <p class="text-xs text-slate-500">Contagem de parcelas avançando mês a mês (Ex: 56/180) e divisão por 2</p>
+        </div>
+        <button onclick="adicionarItem('parcelaCasa')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl shadow transition">
+          + ADICIONAR ITEM
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b text-slate-500 uppercase text-[10px]">
+              <th class="py-2 px-1 w-36">PARCELA (EX: 56/180)</th>
+              <th class="py-2 px-1 w-28">VALOR</th>
+              <th class="py-2 px-1 w-32 text-emerald-700 font-extrabold">RESULTADO (VALOR / 2)</th>
+              <th class="py-2 px-1 w-8 text-center"></th>
+            </tr>
+          </thead>
+          <tbody id="tabela-parcelaCasa" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 flex justify-between items-center text-emerald-950 font-bold text-sm">
+        <span>SUBTOTAL PARCELA DA CASA (RESULTADO):</span>
+        <span id="subtotal-parcelaCasa" class="text-base text-emerald-800">R$ 0,00</span>
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 4) CARTÕES -->
+    <!-- ========================================================================= -->
+    <section id="aba-conteudo-cartoes" class="aba-painel hidden space-y-5">
+      
+      <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-sm">
+        <h2 class="text-xl font-black text-red-600 tracking-tight uppercase">
+          CARTÕES DE CRÉDITO
+        </h2>
+        <p class="text-xs text-slate-500">Faturas Banco do Brasil, Porto Seguros e PicPay</p>
+      </div>
+
+      <!-- SEÇÃO BB -->
+      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-blue-200 custom-shadow space-y-3">
+        <div class="bg-blue-900 text-white p-3 rounded-2xl font-bold text-sm flex justify-between items-center">
+          <span>CARTÃO BANCO DO BRASIL (BB)</span>
+          <span id="subtotal-cartao-bb" class="text-amber-300">R$ 0,00</span>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- YURI BB -->
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center border-b pb-1">
+              <span class="font-bold text-xs text-blue-800">YURI (BB)</span>
+              <button onclick="adicionarSubCartao('bbYuri')" class="text-[11px] font-bold text-blue-600 hover:underline">+ Adicionar Item</button>
+            </div>
+            <div id="cont-bbYuri"></div>
+          </div>
+
+          <!-- ALINE BB -->
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center border-b pb-1">
+              <span class="font-bold text-xs text-purple-800">ALINE (BB)</span>
+              <button onclick="adicionarSubCartao('bbAline')" class="text-[11px] font-bold text-purple-600 hover:underline">+ Adicionar Item</button>
+            </div>
+            <div id="cont-bbAline"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇÃO PORTO -->
+      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-sky-200 custom-shadow space-y-3">
+        <div class="bg-sky-900 text-white p-3 rounded-2xl font-bold text-sm flex justify-between items-center">
+          <span>CARTÃO PORTO SEGUROS</span>
+          <span id="subtotal-cartao-porto" class="text-cyan-300">R$ 0,00</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- YURI PORTO -->
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center border-b pb-1">
+              <span class="font-bold text-xs text-blue-800">YURI (PORTO)</span>
+              <button onclick="adicionarSubCartao('portoYuri')" class="text-[11px] font-bold text-blue-600 hover:underline">+ Adicionar Item</button>
+            </div>
+            <div id="cont-portoYuri"></div>
+          </div>
+
+          <!-- ALINE PORTO -->
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center border-b pb-1">
+              <span class="font-bold text-xs text-purple-800">ALINE (PORTO)</span>
+              <button onclick="adicionarSubCartao('portoAline')" class="text-[11px] font-bold text-purple-600 hover:underline">+ Adicionar Item</button>
+            </div>
+            <div id="cont-portoAline"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇÃO PICPAY -->
+      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-emerald-200 custom-shadow space-y-3">
+        <div class="bg-emerald-900 text-white p-3 rounded-2xl font-bold text-sm flex justify-between items-center">
+          <span>CARTÃO PICPAY</span>
+          <span id="subtotal-cartao-picpay" class="text-emerald-300">R$ 0,00</span>
+        </div>
+
+        <div class="space-y-3">
+          <!-- YURI PICPAY -->
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+            <div class="flex justify-between items-center mb-1 border-b pb-1">
+              <span class="font-bold text-xs text-slate-700">YURI (PICPAY)</span>
+              <button onclick="adicionarSubCartao('picpayYuri')" class="text-[11px] font-bold text-emerald-700 hover:underline">+ Adicionar Item</button>
+            </div>
+            <div id="cont-picpayYuri"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOTAL DA ABA CARTÕES -->
+      <div class="bg-slate-900 text-white p-3.5 rounded-2xl flex justify-between items-center font-bold text-sm">
+        <span>TOTAL GERAL CARTÕES:</span>
+        <span id="subtotal-cartoes-tudo" class="text-amber-300 text-base">R$ 0,00</span>
+      </div>
+
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 5) MÃE -->
+    <!-- ========================================================================= -->
+    <section id="aba-conteudo-mae" class="aba-painel hidden bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 custom-shadow space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <div>
+          <h2 class="text-xl font-black text-red-600 tracking-tight uppercase">
+            MÃE
+          </h2>
+          <p class="text-xs text-slate-500">Lançamentos específicos (Fora do Total Geral do Mês)</p>
+        </div>
+        <button onclick="adicionarItem('mae')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl shadow transition">
+          + ADICIONAR ITEM
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b text-slate-500 uppercase text-[10px]">
+              <th class="py-2 px-1">QUEM / O QUE</th>
+              <th class="py-2 px-1 w-28">VALOR</th>
+              <th class="py-2 px-1 w-24">VEZES</th>
+              <th class="py-2 px-1 w-8 text-center"></th>
+            </tr>
+          </thead>
+          <tbody id="tabela-mae" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-purple-50 p-3 rounded-2xl border border-purple-200 flex justify-between items-center text-purple-950 font-bold text-sm">
+        <span>TOTAL MÃE (FORA DO TOTAL GERAL MENSAL):</span>
+        <span id="subtotal-mae" class="text-base text-purple-800">R$ 0,00</span>
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 6) TALES -->
+    <!-- ========================================================================= -->
+    <section id="aba-conteudo-tales" class="aba-painel hidden bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 custom-shadow space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <div>
+          <h2 class="text-xl font-black text-red-600 tracking-tight uppercase">
+            TALES
+          </h2>
+          <p class="text-xs text-slate-500">Lançamentos específicos (Fora do Total Geral do Mês)</p>
+        </div>
+        <button onclick="adicionarItem('tales')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl shadow transition">
+          + ADICIONAR ITEM
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b text-slate-500 uppercase text-[10px]">
+              <th class="py-2 px-1">QUEM / O QUE</th>
+              <th class="py-2 px-1 w-28">VALOR</th>
+              <th class="py-2 px-1 w-24">VEZES</th>
+              <th class="py-2 px-1 w-8 text-center"></th>
+            </tr>
+          </thead>
+          <tbody id="tabela-tales" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-indigo-50 p-3 rounded-2xl border border-indigo-200 flex justify-between items-center text-indigo-950 font-bold text-sm">
+        <span>TOTAL TALES (FORA DO TOTAL GERAL MENSAL):</span>
+        <span id="subtotal-tales" class="text-base text-indigo-800">R$ 0,00</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE BACKUP E DADOS -->
+  <div id="modal-backup" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="font-bold text-base text-slate-800">
+          Backup e Importação
+        </h3>
+        <button onclick="fecharModalBackup()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">✕</button>
+      </div>
+      
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Seus dados ficam salvos de forma segura no próprio navegador do seu celular Android. Baixe o backup em arquivo JSON para garantir a cópia de segurança.
+      </p>
+
+      <div class="space-y-2 pt-1">
+        <button onclick="exportarDados()" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition">
+          Exportar Backup (JSON)
+        </button>
+
+        <label class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 rounded-xl font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition">
+          Importar Backup
+          <input type="file" id="arquivo-importar" accept=".json" onchange="importarDados(event)" class="hidden">
+        </label>
+      </div>
+
+      <div class="border-t pt-3 space-y-2">
+        <button onclick="solicitarLimpezaAno()" class="w-full py-2 px-3 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-lg font-semibold text-xs transition text-center">
+          Apagar Apenas o Ano Selecionado
+        </button>
+        <button onclick="solicitarLimpezaGeral()" class="w-full py-2 px-3 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg font-semibold text-xs transition text-center">
+          Resetar TODOS os Dados
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO CUSTOMIZADO -->
+  <div id="modal-confirmacao" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-xs sm:max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-4 text-center">
+      <div>
+        <h4 id="titulo-confirmacao" class="font-bold text-slate-800 text-base">Confirmar Ação</h4>
+        <p id="mensagem-confirmacao" class="text-xs text-slate-500 mt-1">Deseja realmente continuar?</p>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="fecharModalConfirmacao()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs transition">
+          Cancelar
+        </button>
+        <button id="btn-executar-confirmacao" class="flex-1 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl text-xs transition">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICAÇÃO -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50">
+    <span id="toast-message">Notificação</span>
+  </div>
+
+  <!-- JAVASCRIPT DA APLICAÇÃO -->
+  <script>
+    const MESES = [
+      { id: '0', nome: 'JANEIRO', proximo: 'FEVEREIRO' },
+      { id: '1', nome: 'FEVEREIRO', proximo: 'MARÇO' },
+      { id: '2', nome: 'MARÇO', proximo: 'ABRIL' },
+      { id: '3', nome: 'ABRIL', proximo: 'MAIO' },
+      { id: '4', nome: 'MAIO', proximo: 'JUNHO' },
+      { id: '5', nome: 'JUNHO', proximo: 'JULHO' },
+      { id: '6', nome: 'JULHO', proximo: 'AGOSTO' },
+      { id: '7', nome: 'AGOSTO', proximo: 'SETEMBRO' },
+      { id: '8', nome: 'SETEMBRO', proximo: 'OUTUBRO' },
+      { id: '9', nome: 'OUTUBRO', proximo: 'NOVEMBRO' },
+      { id: '10', nome: 'NOVEMBRO', proximo: 'DEZEMBRO' },
+      { id: '11', nome: 'DEZEMBRO', proximo: 'JANEIRO' }
+    ];
+
+    const CHAVE_STORAGE = 'controle_financeiro_geral_v4';
+
+    let anoAtual = 2026;
+    let mesIndexAtual = 0; // 0 = Jan, 11 = Dez
+    let abaAtiva = 'casa';
+    let dadosApp = {};
+    let acaoConfirmacaoPendente = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      popularSeletorAnos();
+      carregarDadosStorage();
+      carregarEstadoAtual();
+    });
+
+    function popularSeletorAnos() {
+      const sel = document.getElementById('seletor-ano');
+      sel.innerHTML = '';
+      for (let a = 2025; a <= 2035; a++) {
+        const opt = document.createElement('option');
+        opt.value = a;
+        opt.innerText = a;
+        if (a === anoAtual) opt.selected = true;
+        sel.appendChild(opt);
+      }
+    }
+
+    function gerareIdUnico() {
+      return 'id_' + Math.random().toString(36).substr(2, 9);
+    }
+
+    function getChaveMes(ano, mesIdx) {
+      return `${ano}-${mesIdx}`;
+    }
+
+    function carregarDadosStorage() {
+      const salvo = localStorage.getItem(CHAVE_STORAGE);
+      if (salvo) {
+        try {
+          dadosApp = JSON.parse(salvo);
+        } catch(e) {
+          dadosApp = {};
+        }
+      } else {
+        dadosApp = {};
+      }
+    }
+
+    function salvarDadosStorage() {
+      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(dadosApp));
+    }
+
+    // ESTRUTURA INICIAL PRÉ-DEFINIDA
+    function obterOuCriarEstruturaMes(ano, mesIdx) {
+      const chave = getChaveMes(ano, mesIdx);
+      if (!dadosApp[chave]) {
+        dadosApp[chave] = {
+          casa: [
+            { id: gerareIdUnico(), quem: 'ÁGUA', valor: '', vezes: 'FIXA', seriesId: 'ser_agua' },
+            { id: gerareIdUnico(), quem: 'LUZ', valor: '', vezes: 'FIXA', seriesId: 'ser_luz' },
+            { id: gerareIdUnico(), quem: 'INTERNET', valor: '', vezes: 'FIXA', seriesId: 'ser_net' }
+          ],
+          diversos: [
+            { id: gerareIdUnico(), quem: 'PAI', valor: '', vezes: 'FIXA', dividir: '/2', seriesId: 'ser_pai' }
+          ],
+          parcelaCasa: [
+            { id: gerareIdUnico(), parcela: '56/180', valor: '', seriesId: 'ser_parc_casa' }
+          ],
+          cartoes: {
+            bbYuri: [{ id: gerareIdUnico(), quem: 'YURI BB', valor: '', vezes: '' }],
+            bbAline: [{ id: gerareIdUnico(), quem: 'ALINE BB', valor: '', vezes: '' }],
+            portoYuri: [{ id: gerareIdUnico(), quem: 'YURI PORTO', valor: '', vezes: '' }],
+            portoAline: [{ id: gerareIdUnico(), quem: 'ALINE PORTO', valor: '', vezes: '' }],
+            picpayYuri: [{ id: gerareIdUnico(), quem: 'YURI PICPAY', valor: '', vezes: '' }]
+          },
+          mae: [
+            { id: gerareIdUnico(), quem: 'SPOTIFY', valor: '', vezes: 'FIXA', seriesId: 'ser_spotify_mae' }
+          ],
+          tales: [
+            { id: gerareIdUnico(), quem: 'SPOTIFY', valor: '', vezes: 'FIXA', seriesId: 'ser_spotify_tales' }
+          ]
+        };
+      }
+      return dadosApp[chave];
+    }
+
+    function alterarAno(novoAno) {
+      anoAtual = parseInt(novoAno);
+      carregarEstadoAtual();
+    }
+
+    function mudarMesRelativo(delta) {
+      let novoMes = mesIndexAtual + delta;
+      let novoAno = anoAtual;
+
+      if (novoMes > 11) {
+        novoMes = 0;
+        novoAno++;
+      } else if (novoMes < 0) {
+        novoMes = 11;
+        novoAno--;
+      }
+
+      if (novoAno >= 2025 && novoAno <= 2035) {
+        anoAtual = novoAno;
+        document.getElementById('seletor-ano').value = anoAtual;
+        mesIndexAtual = novoMes;
+        carregarEstadoAtual();
+      }
+    }
+
+    function selecionarMes(idx) {
+      mesIndexAtual = idx;
+      carregarEstadoAtual();
+    }
+
+    function carregarEstadoAtual() {
+      obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      renderizarNavegadorMeses();
+      atualizarTitulosCabecalho();
+      renderizarTodasAbas();
+      atualizarTotaisGerais();
+    }
+
+    // RENDERIZAÇÃO DOS MESES COM ROLAGEM AUTOMÁTICA GARANTINDO DEZEMBRO VISÍVEL
+    function renderizarNavegadorMeses() {
+      const cont = document.getElementById('lista-meses');
+      cont.innerHTML = '';
+      
+      MESES.forEach((m, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `btn-mes-${idx}`;
+        btn.className = `px-3 py-1.5 rounded-xl font-bold text-xs whitespace-nowrap shrink-0 transition ${
+          idx === mesIndexAtual 
+            ? 'bg-red-600 text-white shadow-md' 
+            : 'text-slate-300 hover:bg-slate-700 hover:text-white'
+        }`;
+        btn.innerText = m.nome;
+        btn.onclick = () => selecionarMes(idx);
+        cont.appendChild(btn);
+      });
+
+      // Rola o contêiner automaticamente para garantir que o mês selecionado (incluindo DEZEMBRO) fique no centro da tela
+      setTimeout(() => {
+        const btnAtivo = document.getElementById(`btn-mes-${mesIndexAtual}`);
+        if (btnAtivo) {
+          btnAtivo.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      }, 50);
+    }
+
+    function atualizarTitulosCabecalho() {
+      const mAtual = MESES[mesIndexAtual];
+      const proximoMesNome = mAtual.proximo;
+      const anoProximo = (mesIndexAtual === 11) ? (anoAtual + 1) : anoAtual;
+
+      document.getElementById('subtitulo-vencimento').innerText = 
+        `MÊS ${mAtual.nome} - VENCIMENTO MÊS ${proximoMesNome} (${anoProximo})`;
+      document.getElementById('titulo-mes-cabecalho').innerText = 
+        `MÊS ${mAtual.nome}, VENCIMENTO MÊS ${proximoMesNome}`;
+      document.getElementById('ano-exercicio-tag').innerText = anoAtual;
+    }
+
+    function alternarAba(nomeAba) {
+      abaAtiva = nomeAba;
+      document.querySelectorAll('.aba-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'shadow-sm', 'border', 'border-red-200');
+        btn.classList.add('bg-slate-200/80');
+      });
+      document.querySelectorAll('.aba-painel').forEach(p => p.classList.add('hidden'));
+
+      const btnAtivo = document.getElementById(`tab-btn-${nomeAba}`);
+      if (btnAtivo) {
+        btnAtivo.classList.remove('bg-slate-200/80');
+        btnAtivo.classList.add('bg-white', 'shadow-sm', 'border', 'border-red-200');
+      }
+
+      const painelAtivo = document.getElementById(`aba-conteudo-${nomeAba}`);
+      if (painelAtivo) {
+        painelAtivo.classList.remove('hidden');
+      }
+    }
+
+    // RENDERIZAÇÃO DAS ABAS
+    function renderizarTodasAbas() {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+
+      // 1. CASA
+      renderTabelaSimples('casa', est.casa, (item, idx) => `
+        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('casa', ${idx}, 'quem', this.value)" placeholder="Ex: Água" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs"></td>
+        <td class="py-1.5 px-1"><input type="number" step="0.01" value="${item.valor||''}" oninput="onChangeItemVal('casa', ${idx}, 'valor', this.value, this)" placeholder="0.00" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs font-semibold"></td>
+        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('casa', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs text-slate-600"></td>
+        <td class="py-1.5 px-1 text-emerald-800 font-bold"><span class="badge-res">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
+        <td class="py-1.5 px-1 text-center"><button onclick="removerItem('casa', ${idx})" class="text-slate-300 hover:text-red-500">✕</button></td>
+      `);
+
+      // 2. DIVERSOS
+      renderTabelaSimples('diversos', est.diversos, (item, idx) => {
+        const isDiv = String(item.dividir || '').includes('/2');
+        const vNum = parseFloat(item.valor) || 0;
+        const res = isDiv ? (vNum / 2) : vNum;
+        return `
+          <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('diversos', ${idx}, 'quem', this.value)" placeholder="Ex: Pai" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs"></td>
+          <td class="py-1.5 px-1"><input type="number" step="0.01" value="${item.valor||''}" oninput="onChangeItemVal('diversos', ${idx}, 'valor', this.value, this)" placeholder="0.00" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs font-semibold"></td>
+          <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('diversos', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs text-slate-600"></td>
+          <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.dividir||'')}" oninput="onChangeDividir('diversos', ${idx}, this.value, this)" placeholder="Digite /2" class="w-full bg-slate-50 border rounded px-1 py-1 text-xs text-blue-700 font-bold"></td>
+          <td class="py-1.5 px-1 text-emerald-800 font-bold"><span class="badge-res">${formatarMoeda(res)}</span></td>
+          <td class="py-1.5 px-1 text-center"><button onclick="removerItem('diversos', ${idx})" class="text-slate-300 hover:text-red-500">✕</button></td>
+        `;
+      });
+
+      // 3. PARCELA DA CASA
+      renderTabelaSimples('parcelaCasa', est.parcelaCasa, (item, idx) => `
+        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.parcela||'')}" oninput="onChangeParcelaCasa(${idx}, this.value)" placeholder="Ex: 56/180" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs font-bold text-slate-700"></td>
+        <td class="py-1.5 px-1"><input type="number" step="0.01" value="${item.valor||''}" oninput="onChangeItemVal('parcelaCasa', ${idx}, 'valor', this.value, this)" placeholder="0.00" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs font-semibold"></td>
+        <td class="py-1.5 px-1 text-emerald-800 font-bold"><span class="badge-res">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
+        <td class="py-1.5 px-1 text-center"><button onclick="removerItem('parcelaCasa', ${idx})" class="text-slate-300 hover:text-red-500">✕</button></td>
+      `);
+
+      // 4. CARTÕES
+      renderSubCartao('bbYuri', est.cartoes.bbYuri);
+      renderSubCartao('bbAline', est.cartoes.bbAline);
+      renderSubCartao('portoYuri', est.cartoes.portoYuri);
+      renderSubCartao('portoAline', est.cartoes.portoAline);
+      renderSubCartao('picpayYuri', est.cartoes.picpayYuri);
+
+      // 5. MÃE
+      renderTabelaSimples('mae', est.mae, (item, idx) => `
+        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('mae', ${idx}, 'quem', this.value)" placeholder="Descrição" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs"></td>
+        <td class="py-1.5 px-1"><input type="number" step="0.01" value="${item.valor||''}" oninput="onChangeItemVal('mae', ${idx}, 'valor', this.value, this)" placeholder="0.00" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs font-semibold"></td>
+        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('mae', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs text-slate-600"></td>
+        <td class="py-1.5 px-1 text-center"><button onclick="removerItem('mae', ${idx})" class="text-slate-300 hover:text-red-500">✕</button></td>
+      `);
+
+      // 6. TALES
+      renderTabelaSimples('tales', est.tales, (item, idx) => `
+        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('tales', ${idx}, 'quem', this.value)" placeholder="Descrição" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs"></td>
+        <td class="py-1.5 px-1"><input type="number" step="0.01" value="${item.valor||''}" oninput="onChangeItemVal('tales', ${idx}, 'valor', this.value, this)" placeholder="0.00" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs font-semibold"></td>
+        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('tales', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs text-slate-600"></td>
+        <td class="py-1.5 px-1 text-center"><button onclick="removerItem('tales', ${idx})" class="text-slate-300 hover:text-red-500">✕</button></td>
+      `);
+    }
+
+    function renderTabelaSimples(nomeAba, lista, geradorTr) {
+      const tbody = document.getElementById(`tabela-${nomeAba}`);
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      if (!lista || lista.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-3 text-center text-slate-400 italic">Nenhum item lançado.</td></tr>`;
+        return;
+      }
+      lista.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = geradorTr(item, idx);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderSubCartao(chaveSub, lista) {
+      const cont = document.getElementById(`cont-${chaveSub}`);
+      if (!cont) return;
+      cont.innerHTML = '';
+      if (!lista || lista.length === 0) {
+        cont.innerHTML = `<div class="text-[11px] text-slate-400 italic py-1">Sem itens.</div>`;
+        return;
+      }
+      lista.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'flex items-center gap-1.5 my-1';
+        div.innerHTML = `
+          <input type="text" value="${escapeHtml(item.quem||'')}" oninput="onChangeSubCartao('${chaveSub}', ${idx}, 'quem', this.value)" placeholder="Quem / O que" class="flex-1 bg-white border rounded px-1.5 py-1 text-xs">
+          <input type="number" step="0.01" value="${item.valor||''}" oninput="onChangeSubCartaoVal('${chaveSub}', ${idx}, 'valor', this.value, this)" placeholder="0.00" class="w-20 bg-white border rounded px-1.5 py-1 text-xs font-semibold">
+          <input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeSubCartaoPropagado('${chaveSub}', ${idx}, 'vezes', this.value)" placeholder="Vezes" class="w-16 bg-white border rounded px-1 py-1 text-xs text-slate-500">
+          <button onclick="removerSubCartao('${chaveSub}', ${idx})" class="text-slate-300 hover:text-red-500 p-1">✕</button>
+        `;
+        cont.appendChild(div);
+      });
+    }
+
+    // HANDLERS (PRESERVANDO FOCO DO TECLADO NO CELULAR)
+    function onChangeItem(aba, idx, campo, val) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (est[aba] && est[aba][idx]) {
+        est[aba][idx][campo] = val;
+        salvarDadosStorage();
+      }
+    }
+
+    function onChangeItemVal(aba, idx, campo, val, inputEl) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (est[aba] && est[aba][idx]) {
+        est[aba][idx][campo] = val;
+        salvarDadosStorage();
+
+        const tr = inputEl.closest('tr');
+        if (tr) {
+          const badge = tr.querySelector('.badge-res');
+          if (badge) {
+            const vNum = parseFloat(val) || 0;
+            if (aba === 'diversos') {
+              const isDiv = String(est.diversos[idx].dividir || '').includes('/2');
+              badge.innerText = formatarMoeda(isDiv ? vNum / 2 : vNum);
+            } else {
+              badge.innerText = formatarMoeda(vNum / 2);
+            }
+          }
+        }
+        atualizarTotaisGerais();
+      }
+    }
+
+    function onChangeDividir(aba, idx, val, inputEl) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (est[aba] && est[aba][idx]) {
+        est[aba][idx].dividir = val;
+        salvarDadosStorage();
+
+        const tr = inputEl.closest('tr');
+        if (tr) {
+          const badge = tr.querySelector('.badge-res');
+          if (badge) {
+            const vNum = parseFloat(est[aba][idx].valor) || 0;
+            const isDiv = String(val).includes('/2');
+            badge.innerText = formatarMoeda(isDiv ? vNum / 2 : vNum);
+          }
+        }
+        atualizarTotaisGerais();
+      }
+    }
+
+    function onChangeItemPropagado(aba, idx, campo, val) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (est[aba] && est[aba][idx]) {
+        const item = est[aba][idx];
+        item[campo] = val;
+        if (!item.seriesId) item.seriesId = gerareIdUnico();
+        salvarDadosStorage();
+        propagarSerie(aba, item);
+      }
+    }
+
+    function onChangeParcelaCasa(idx, val) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (est.parcelaCasa && est.parcelaCasa[idx]) {
+        const item = est.parcelaCasa[idx];
+        item.parcela = val;
+        if (!item.seriesId) item.seriesId = gerareIdUnico();
+        salvarDadosStorage();
+        propagarSerie('parcelaCasa', item);
+      }
+    }
+
+    // REPLICAÇÃO MÊS A MÊS E ANO A ANO
+    function propagarSerie(aba, itemOrigem) {
+      if (!itemOrigem || !itemOrigem.seriesId) return;
+
+      const textoVezes = String(itemOrigem.vezes || itemOrigem.parcela || '').trim().toUpperCase();
+      const matchParcela = textoVezes.match(/^(\d+)\/(\d+)$/);
+
+      let mLocal = mesIndexAtual;
+      let aLocal = anoAtual;
+
+      if (matchParcela) {
+        let pAtual = parseInt(matchParcela[1]);
+        let pTotal = parseInt(matchParcela[2]);
+
+        for (let step = 1; step <= (pTotal - pAtual); step++) {
+          mLocal++;
+          if (mLocal > 11) { mLocal = 0; aLocal++; }
+          if (aLocal > 2035) break;
+
+          const estFutura = obterOuCriarEstruturaMes(aLocal, mLocal);
+          let itemFuturo = (estFutura[aba] || []).find(i => i.seriesId === itemOrigem.seriesId);
+          if (!itemFuturo) {
+            itemFuturo = { id: gerareIdUnico(), seriesId: itemOrigem.seriesId };
+            estFutura[aba].push(itemFuturo);
+          }
+          itemFuturo.quem = itemOrigem.quem || itemOrigem.nome || '';
+          itemFuturo.valor = itemOrigem.valor || '';
+          if (aba === 'parcelaCasa') {
+            itemFuturo.parcela = `${pAtual + step}/${pTotal}`;
+          } else {
+            itemFuturo.vezes = `${pAtual + step}/${pTotal}`;
+          }
+        }
+      } else if (textoVezes.includes('FIXA') || textoVezes.includes('FIXO')) {
+        for (let step = 1; step <= 24; step++) {
+          mLocal++;
+          if (mLocal > 11) { mLocal = 0; aLocal++; }
+          if (aLocal > 2035) break;
+
+          const estFutura = obterOuCriarEstruturaMes(aLocal, mLocal);
+          let itemFuturo = (estFutura[aba] || []).find(i => i.seriesId === itemOrigem.seriesId);
+          if (!itemFuturo) {
+            itemFuturo = { id: gerareIdUnico(), seriesId: itemOrigem.seriesId };
+            estFutura[aba].push(itemFuturo);
+          }
+          itemFuturo.quem = itemOrigem.quem || '';
+          itemFuturo.valor = itemOrigem.valor || '';
+          itemFuturo.vezes = 'FIXA';
+        }
+      }
+      salvarDadosStorage();
+    }
+
+    function onChangeSubCartao(chaveSub, idx, campo, val) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (est.cartoes[chaveSub] && est.cartoes[chaveSub][idx]) {
+        est.cartoes[chaveSub][idx][campo] = val;
+        salvarDadosStorage();
+      }
+    }
+
+    function onChangeSubCartaoVal(chaveSub, idx, campo, val, inputEl) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (est.cartoes[chaveSub] && est.cartoes[chaveSub][idx]) {
+        est.cartoes[chaveSub][idx][campo] = val;
+        salvarDadosStorage();
+        atualizarTotaisGerais();
+      }
+    }
+
+    function onChangeSubCartaoPropagado(chaveSub, idx, campo, val) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (est.cartoes[chaveSub] && est.cartoes[chaveSub][idx]) {
+        const item = est.cartoes[chaveSub][idx];
+        item[campo] = val;
+        if (!item.seriesId) item.seriesId = gerareIdUnico();
+        salvarDadosStorage();
+      }
+    }
+
+    // ADICIONAR E REMOVER
+    function adicionarItem(aba) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (!est[aba]) est[aba] = [];
+      est[aba].push({ id: gerareIdUnico(), quem: '', valor: '', vezes: '' });
+      salvarDadosStorage();
+      renderizarTodasAbas();
+      atualizarTotaisGerais();
+    }
+
+    function removerItem(aba, idx) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (est[aba]) {
+        est[aba].splice(idx, 1);
+        salvarDadosStorage();
+        renderizarTodasAbas();
+        atualizarTotaisGerais();
+      }
+    }
+
+    function adicionarSubCartao(chaveSub) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (!est.cartoes[chaveSub]) est.cartoes[chaveSub] = [];
+      est.cartoes[chaveSub].push({ id: gerareIdUnico(), quem: '', valor: '', vezes: '' });
+      salvarDadosStorage();
+      renderSubCartao(chaveSub, est.cartoes[chaveSub]);
+      atualizarTotaisGerais();
+    }
+
+    function removerSubCartao(chaveSub, idx) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (est.cartoes[chaveSub]) {
+        est.cartoes[chaveSub].splice(idx, 1);
+        salvarDadosStorage();
+        renderSubCartao(chaveSub, est.cartoes[chaveSub]);
+        atualizarTotaisGerais();
+      }
+    }
+
+    // CÁLCULO DE TOTAIS
+    function atualizarTotaisGerais() {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+
+      // 1. CASA
+      const subCasa = (est.casa || []).reduce((acc, i) => acc + ((parseFloat(i.valor) || 0) / 2), 0);
+      document.getElementById('subtotal-casa').innerText = formatarMoeda(subCasa);
+
+      // 2. DIVERSOS
+      const subDiversos = (est.diversos || []).reduce((acc, i) => {
+        const vNum = parseFloat(i.valor) || 0;
+        const isDiv = String(i.dividir || '').includes('/2');
+        return acc + (isDiv ? vNum / 2 : vNum);
+      }, 0);
+      document.getElementById('subtotal-diversos').innerText = formatarMoeda(subDiversos);
+
+      // 3. PARCELA DA CASA
+      const subParcela = (est.parcelaCasa || []).reduce((acc, i) => acc + ((parseFloat(i.valor) || 0) / 2), 0);
+      document.getElementById('subtotal-parcelaCasa').innerText = formatarMoeda(subParcela);
+
+      // 4. CARTÕES
+      const sumBB = sumList(est.cartoes.bbYuri) + sumList(est.cartoes.bbAline);
+      const sumPorto = sumList(est.cartoes.portoYuri) + sumList(est.cartoes.portoAline);
+      const sumPicpay = sumList(est.cartoes.picpayYuri);
+
+      document.getElementById('subtotal-cartao-bb').innerText = formatarMoeda(sumBB);
+      document.getElementById('subtotal-cartao-porto').innerText = formatarMoeda(sumPorto);
+      document.getElementById('subtotal-cartao-picpay').innerText = formatarMoeda(sumPicpay);
+      document.getElementById('subtotal-cartoes-tudo').innerText = formatarMoeda(sumBB + sumPorto + sumPicpay);
+
+      // 5. MÃE & TALES
+      const subMae = (est.mae || []).reduce((acc, i) => acc + (parseFloat(i.valor) || 0), 0);
+      const subTales = (est.tales || []).reduce((acc, i) => acc + (parseFloat(i.valor) || 0), 0);
+
+      document.getElementById('subtotal-mae').innerText = formatarMoeda(subMae);
+      document.getElementById('subtotal-tales').innerText = formatarMoeda(subTales);
+    }
+
+    function sumList(lista) {
+      if (!lista) return 0;
+      return lista.reduce((acc, i) => acc + (parseFloat(i.valor) || 0), 0);
+    }
+
+    function formatarMoeda(v) {
+      return (parseFloat(v) || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
+    function escapeHtml(texto) {
+      if (!texto) return '';
+      return String(texto)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // MODAIS E BACKUP
+    function abrirModalBackup() {
+      document.getElementById('modal-backup').classList.remove('hidden');
+    }
+
+    function fecharModalBackup() {
+      document.getElementById('modal-backup').classList.add('hidden');
+    }
+
+    function exportarDados() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dadosApp, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", `controle_financeiro_backup_${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      mostrarToast('Backup baixado com sucesso!');
+    }
+
+    function importarDados(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const importados = JSON.parse(evt.target.result);
+          if (typeof importados === 'object') {
+            dadosApp = importados;
+            salvarDadosStorage();
+            carregarEstadoAtual();
+            fecharModalBackup();
+            mostrarToast('Dados importados com sucesso!');
+          }
+        } catch (err) {
+          mostrarToast('Erro: Arquivo JSON inválido!');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function solicitarLimpezaMes() {
+      const mNome = MESES[mesIndexAtual].nome;
+      abrirModalConfirmacao(
+        `Limpar ${mNome} de ${anoAtual}?`,
+        `Todos os lançamentos do mês de ${mNome} (${anoAtual}) serão apagados.`,
+        () => {
+          const chave = getChaveMes(anoAtual, mesIndexAtual);
+          delete dadosApp[chave];
+          salvarDadosStorage();
+          carregarEstadoAtual();
+          mostrarToast(`Mês de ${mNome} foi limpado.`);
+        }
+      );
+    }
+
+    function solicitarLimpezaAno() {
+      fecharModalBackup();
+      abrirModalConfirmacao(
+        `Apagar TODO o Ano ${anoAtual}?`,
+        `Isso excluirá os registros de todos os 12 meses de ${anoAtual}.`,
+        () => {
+          for (let m = 0; m < 12; m++) {
+            delete dadosApp[getChaveMes(anoAtual, m)];
+          }
+          salvarDadosStorage();
+          carregarEstadoAtual();
+          mostrarToast(`Ano ${anoAtual} zerado.`);
+        }
+      );
+    }
+
+    function solicitarLimpezaGeral() {
+      fecharModalBackup();
+      abrirModalConfirmacao(
+        "Apagar TUDO?",
+        "Todos os lançamentos de todos os anos e meses serão excluídos permanentemente.",
+        () => {
+          dadosApp = {};
+          salvarDadosStorage();
+          carregarEstadoAtual();
+          mostrarToast("Todos os dados foram zerados.");
+        }
+      );
+    }
+
+    function abrirModalConfirmacao(titulo, mensagem, acao) {
+      document.getElementById('titulo-confirmacao').innerText = titulo;
+      document.getElementById('mensagem-confirmacao').innerText = mensagem;
+      acaoConfirmacaoPendente = acao;
+
+      const btn = document.getElementById('btn-executar-confirmacao');
+      btn.onclick = () => {
+        if (acaoConfirmacaoPendente) acaoConfirmacaoPendente();
+        fecharModalConfirmacao();
+      };
+
+      document.getElementById('modal-confirmacao').classList.remove('hidden');
+    }
+
+    function fecharModalConfirmacao() {
+      document.getElementById('modal-confirmacao').classList.add('hidden');
+      acaoConfirmacaoPendente = null;
+    }
+
+    function mostrarToast(mensagem) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').innerText = mensagem;
+      
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
