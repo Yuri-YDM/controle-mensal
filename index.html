@@ -192,6 +192,75 @@
       border-color: #34d399;
       box-shadow: 0 0 0 3px rgba(52, 211, 153, .16);
     }
+    /* ---------- TABELAS NO CELULAR ---------- */
+    /* Abaixo de 680px cada linha vira um cartão vertical. Sem isso, as colunas
+       de largura fixa esmagam a coluna de descrição até sobrar quase nada. */
+    @media (max-width: 680px) {
+      .tab-dados thead {
+        display: none;
+      }
+      .tab-dados,
+      .tab-dados tbody,
+      .tab-dados tr,
+      .tab-dados td {
+        display: block;
+        width: auto;
+      }
+      .tab-dados tr {
+        border: 1px solid #e2e8f0;
+        border-radius: 1rem;
+        padding: .55rem .7rem .5rem;
+        margin-bottom: .55rem;
+      }
+      .tab-dados tbody tr:last-child {
+        margin-bottom: 0;
+      }
+      .tab-dados td {
+        padding: .2rem 0 !important;
+        border-bottom: none !important;
+        text-align: left !important;
+      }
+      .tab-dados td[data-rotulo]::before {
+        content: attr(data-rotulo);
+        display: block;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        color: #94a3b8;
+        margin-bottom: .1rem;
+      }
+      .tab-dados td[colspan] {
+        border: none !important;
+        padding: .5rem 0 !important;
+      }
+      .tab-dados td.col-dividir .btn-div2 {
+        max-width: 96px;
+      }
+      .tab-dados td.col-acao {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: .4rem;
+        padding-top: .5rem !important;
+      }
+      .tab-dados td.col-acao .btn-ico {
+        width: 32px;
+        height: 32px;
+        border-color: #e2e8f0;
+        background: #f8fafc;
+      }
+      .tab-dados .badge-res {
+        display: inline-block;
+      }
+      html.escuro .tab-dados tr {
+        border-color: #243044;
+      }
+      html.escuro .tab-dados td.col-acao .btn-ico {
+        border-color: #243044;
+        background: #0d1526;
+      }
+    }
     /* ---------- MODO ESCURO ---------- */
     html.escuro body {
       background-color: #0b1220;
@@ -541,7 +610,7 @@
         </button>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
+        <table class="w-full text-left text-xs tab-dados">
           <thead>
             <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
               <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
@@ -572,7 +641,7 @@
         </button>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
+        <table class="w-full text-left text-xs tab-dados">
           <thead>
             <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
               <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
@@ -604,7 +673,7 @@
         </button>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
+        <table class="w-full text-left text-xs tab-dados">
           <thead>
             <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
               <th class="py-2 px-1 w-40 font-extrabold">PARCELA (EX: 56/180)</th>
@@ -782,7 +851,7 @@
           <button onclick="adicionarItem('aline')" class="shrink-0 bg-fuchsia-600 hover:bg-fuchsia-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl transition">+ Adicionar</button>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
+          <table class="w-full text-left text-xs tab-dados">
             <thead>
               <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
                 <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
@@ -815,7 +884,7 @@
         </button>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
+        <table class="w-full text-left text-xs tab-dados">
           <thead>
             <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
               <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
@@ -859,7 +928,7 @@
         </button>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
+        <table class="w-full text-left text-xs tab-dados">
           <thead>
             <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
               <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
@@ -989,7 +1058,7 @@
     <span id="toast-message">Notificação</span>
   </div>
   <script>
-    const VERSAO_APP = 'v16';
+    const VERSAO_APP = 'v17';
     const MESES = [
       { id: '0', nome: 'JANEIRO', proximo: 'FEVEREIRO' },
       { id: '1', nome: 'FEVEREIRO', proximo: 'MARÇO' },
@@ -1007,7 +1076,7 @@
     const NOMES_ABA = {
       casa: 'CASA',
       diversos: 'DIVERSOS',
-      parcelaCasa: 'PARECELA DA CASA',
+      parcelaCasa: 'PARCELA DA CASA',
       cartoes: 'CARTÕES',
       aline: 'ALINE',
       mae: 'MÃE',
@@ -1084,7 +1153,7 @@
         const g = localStorage.getItem(CHAVE_GRAFICO);
         if (g && NOMES_GRUPO[g]) grupoGrafico = g;
       } catch (e) {}
-      const sel = document.getElementById('seletor-grafico');
+      const sel = document.getElementById('seletор-grafico') || document.getElementById('seletor-grafico');
       if (sel) sel.value = grupoGrafico;
     }
     function temaEscuroAtivo() {
@@ -1798,11 +1867,11 @@
     function renderizarTodasAbas() {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       renderTabelaSimples('casa', est.casa, (item, idx) => `
-        <td class="py-1 px-1"><input type="text" name="casa-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('casa', ${idx}, 'quem', this.value)" placeholder="Ex: Água" class="inp"></td>
-        <td class="py-1 px-1"><input type="number" name="casa-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('casa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1"><input type="text" name="casa-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('casa', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
-        <td class="py-1 px-1 text-right"><span class="badge-res inline-flex rounded-lg bg-emerald-50 text-emerald-700 font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
-        <td class="py-1 px-1">
+        <td class="py-1 px-1" data-rotulo="Quem / o que"><input type="text" name="casa-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('casa', ${idx}, 'quem', this.value)" placeholder="Ex: Água" class="inp"></td>
+        <td class="py-1 px-1" data-rotulo="Valor"><input type="number" name="casa-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('casa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1" data-rotulo="Vezes"><input type="text" name="casa-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('casa', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-1 px-1 text-right" data-rotulo="Valor / 2"><span class="badge-res inline-flex rounded-lg bg-emerald-50 text-emerald-700 font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
+        <td class="py-1 px-1 col-acao">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('casa', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
             <button onclick="removerItem('casa', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
@@ -1812,12 +1881,12 @@
       renderTabelaSimples('diversos', est.diversos, (item, idx) => {
         const isDiv = dividirAtivo(item);
         return `
-          <td class="py-1 px-1"><input type="text" name="div-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('diversos', ${idx}, 'quem', this.value)" placeholder="Ex: Pai" class="inp"></td>
-          <td class="py-1 px-1"><input type="number" name="div-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('diversos', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-          <td class="py-1 px-1"><input type="text" name="div-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('diversos', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
-          <td class="py-1 px-1 text-center"><button type="button" onclick="alternarDividir('diversos', ${idx})" class="btn-div2" aria-pressed="${isDiv ? 'true' : 'false'}" title="Dividir por 2">÷2</button></td>
-          <td class="py-1 px-1 text-right"><span class="badge-res inline-flex rounded-lg ${isDiv ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'} font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda(resultadoDiversos(item))}</span></td>
-          <td class="py-1 px-1">
+          <td class="py-1 px-1" data-rotulo="Quem / o que"><input type="text" name="div-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('diversos', ${idx}, 'quem', this.value)" placeholder="Ex: Pai" class="inp"></td>
+          <td class="py-1 px-1" data-rotulo="Valor"><input type="number" name="div-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('diversos', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+          <td class="py-1 px-1" data-rotulo="Vezes"><input type="text" name="div-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('diversos', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+          <td class="py-1 px-1 text-center col-dividir" data-rotulo="Dividir"><button type="button" onclick="alternarDividir('diversos', ${idx})" class="btn-div2" aria-pressed="${isDiv ? 'true' : 'false'}" title="Dividir por 2">÷2</button></td>
+          <td class="py-1 px-1 text-right" data-rotulo="Resultado"><span class="badge-res inline-flex rounded-lg ${isDiv ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'} font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda(resultadoDiversos(item))}</span></td>
+          <td class="py-1 px-1 col-acao">
             <div class="flex items-center justify-end gap-0.5">
               <button onclick="duplicarItem('diversos', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
               <button onclick="removerItem('diversos', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
@@ -1826,10 +1895,10 @@
         `;
       });
       renderTabelaSimples('parcelaCasa', est.parcelaCasa, (item, idx) => `
-        <td class="py-1 px-1"><input type="text" name="parcela-${idx}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" maxlength="8" value="${escapeHtml(item.parcela||'')}" oninput="onChangeParcelaCasa(${idx}, this.value)" placeholder="56/180" class="inp font-extrabold text-slate-700"></td>
-        <td class="py-1 px-1"><input type="number" name="parcela-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('parcelaCasa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1 text-right"><span class="badge-res inline-flex rounded-lg bg-emerald-50 text-emerald-700 font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
-        <td class="py-1 px-1">
+        <td class="py-1 px-1" data-rotulo="Parcela"><input type="text" name="parcela-${idx}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" maxlength="8" value="${escapeHtml(item.parcela||'')}" oninput="onChangeParcelaCasa(${idx}, this.value)" placeholder="56/180" class="inp font-extrabold text-slate-700"></td>
+        <td class="py-1 px-1" data-rotulo="Valor"><input type="number" name="parcela-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('parcelaCasa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1 text-right" data-rotulo="Valor / 2"><span class="badge-res inline-flex rounded-lg bg-emerald-50 text-emerald-700 font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
+        <td class="py-1 px-1 col-acao">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('parcelaCasa', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
             <button onclick="removerItem('parcelaCasa', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
@@ -1838,10 +1907,10 @@
       `);
       SUBS_CARTAO.forEach((k) => renderSubCartao(k, (est.cartoes || {})[k]));
       renderTabelaSimples('aline', est.aline, (item, idx) => `
-        <td class="py-1 px-1"><input type="text" name="aline-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('aline', ${idx}, 'quem', this.value)" placeholder="Ex: Empréstimo" class="inp"></td>
-        <td class="py-1 px-1"><input type="number" name="aline-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('aline', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1"><input type="text" name="aline-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('aline', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
-        <td class="py-1 px-1">
+        <td class="py-1 px-1" data-rotulo="Quem / o que"><input type="text" name="aline-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('aline', ${idx}, 'quem', this.value)" placeholder="Ex: Empréstimo" class="inp"></td>
+        <td class="py-1 px-1" data-rotulo="Valor"><input type="number" name="aline-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('aline', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1" data-rotulo="Vezes"><input type="text" name="aline-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('aline', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-1 px-1 col-acao">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('aline', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
             <button onclick="removerItem('aline', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
@@ -1849,10 +1918,10 @@
         </td>
       `);
       renderTabelaSimples('mae', est.mae, (item, idx) => `
-        <td class="py-1 px-1"><input type="text" name="mae-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('mae', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
-        <td class="py-1 px-1"><input type="number" name="mae-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('mae', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1"><input type="text" name="mae-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('mae', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
-        <td class="py-1 px-1">
+        <td class="py-1 px-1" data-rotulo="Quem / o que"><input type="text" name="mae-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('mae', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
+        <td class="py-1 px-1" data-rotulo="Valor a receber"><input type="number" name="mae-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('mae', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1" data-rotulo="Vezes"><input type="text" name="mae-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('mae', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-1 px-1 col-acao">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('mae', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
             <button onclick="removerItem('mae', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
@@ -1860,10 +1929,10 @@
         </td>
       `);
       renderTabelaSimples('tales', est.tales, (item, idx) => `
-        <td class="py-1 px-1"><input type="text" name="tales-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('tales', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
-        <td class="py-1 px-1"><input type="number" name="tales-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('tales', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1"><input type="text" name="tales-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('tales', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
-        <td class="py-1 px-1">
+        <td class="py-1 px-1" data-rotulo="Quem / o que"><input type="text" name="tales-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('tales', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
+        <td class="py-1 px-1" data-rotulo="Valor a receber"><input type="number" name="tales-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('tales', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1" data-rotulo="Vezes"><input type="text" name="tales-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('tales', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-1 px-1 col-acao">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('tales', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
             <button onclick="removerItem('tales', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
@@ -2171,7 +2240,6 @@
       return linhas.join('\n');
     }
     // Copia texto para a área de transferência. Nunca tenta abrir aplicativo.
-    // Retorna uma Promise que resolve true/false conforme o sucesso.
     function copiarTexto(texto) {
       return new Promise((resolve) => {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
