@@ -875,6 +875,9 @@
         </button>
       </div>
       <div class="border-t border-slate-100 pt-3 space-y-2">
+        <button onclick="limparMesesVazios()" class="w-full py-2 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl font-extrabold text-[11px] transition text-center">
+          Limpar meses vazios
+        </button>
         <button onclick="solicitarLimpezaAno()" class="w-full py-2 px-3 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-xl font-extrabold text-[11px] transition text-center">
           Apagar apenas o ano selecionado
         </button>
@@ -938,7 +941,7 @@
     <span id="toast-message">Notificação</span>
   </div>
   <script>
-    const VERSAO_APP = 'v10';
+    const VERSAO_APP = 'v11';
     const MESES = [
       { id: '0', nome: 'JANEIRO', proximo: 'FEVEREIRO' },
       { id: '1', nome: 'FEVEREIRO', proximo: 'MARÇO' },
@@ -1001,6 +1004,9 @@
     let grupoGrafico = 'total';
     const cacheIdsMes = new Map();
     window.addEventListener('DOMContentLoaded', () => {
+      const hoje = new Date();
+      anoAtual = Math.min(2035, Math.max(2025, hoje.getFullYear()));
+      mesIndexAtual = hoje.getMonth();
       popularSeletorAnos();
       carregarDadosStorage();
       carregarMetaSync();
@@ -1192,37 +1198,109 @@
       }
       agendarSync();
     }
+    /* ---------- HERANÇA DE ITENS RECORRENTES ---------- */
+    // Um mês novo herda os nomes das contas recorrentes do mês anterior, mas
+    // NUNCA o valor — água, luz e internet mudam de um mês para o outro.
+    // Parcela avança o número e mantém o valor, porque financiamento é fixo.
+    function esqueletoCartoes() {
+      return {
+        bbYuri: [{ id: gerareIdUnico(), quem: 'YURI BB', valor: '', vezes: '' }],
+        bbAline: [{ id: gerareIdUnico(), quem: 'ALINE BB', valor: '', vezes: '' }],
+        portoYuri: [{ id: gerareIdUnico(), quem: 'YURI PORTO', valor: '', vezes: '' }],
+        portoAline: [{ id: gerareIdUnico(), quem: 'ALINE PORTO', valor: '', vezes: '' }],
+        picpayYuri: [{ id: gerareIdUnico(), quem: 'YURI PICPAY', valor: '', vezes: '' }]
+      };
+    }
+    function esqueletoPadrao() {
+      return {
+        casa: [
+          { id: gerareIdUnico(), quem: 'ÁGUA', valor: '', vezes: 'FIXA' },
+          { id: gerareIdUnico(), quem: 'LUZ', valor: '', vezes: 'FIXA' },
+          { id: gerareIdUnico(), quem: 'INTERNET', valor: '', vezes: 'FIXA' }
+        ],
+        diversos: [
+          { id: gerareIdUnico(), quem: 'PAI', valor: '', vezes: 'FIXA', dividir: '/2' }
+        ],
+        parcelaCasa: [
+          { id: gerareIdUnico(), parcela: '56/180', valor: '' }
+        ],
+        cartoes: esqueletoCartoes(),
+        aline: [],
+        mae: [
+          { id: gerareIdUnico(), quem: 'SPOTIFY', valor: '', vezes: 'FIXA' }
+        ],
+        tales: [
+          { id: gerareIdUnico(), quem: 'SPOTIFY', valor: '', vezes: 'FIXA' }
+        ],
+        recebimentos: {}
+      };
+    }
+    function mesAnteriorComDados(ano, mesIdx) {
+      let a = ano;
+      let m = mesIdx;
+      for (let i = 0; i < 12; i++) {
+        const p = shiftMes(a, m, -1);
+        a = p.ano;
+        m = p.mes;
+        const est = dadosApp[getChaveMes(a, m)];
+        if (est) return est;
+      }
+      return null;
+    }
+    function herdarItens(lista) {
+      const out = [];
+      (Array.isArray(lista) ? lista : []).forEach((i) => {
+        if (!i) return;
+        const vezes = String(i.vezes || '').trim().toUpperCase();
+        const nome = String(i.quem || '').trim();
+        const par = vezes.match(/^(\d+)\/(\d+)$/);
+        if (par) {
+          const atual = parseInt(par[1], 10);
+          const total = parseInt(par[2], 10);
+          if (!nome || atual >= total) return;
+          const novo = { id: gerareIdUnico(), quem: i.quem || '', valor: i.valor || '', vezes: (atual + 1) + '/' + total };
+          if (i.dividir) novo.dividir = i.dividir;
+          out.push(novo);
+        } else if (vezes.indexOf('FIXA') > -1 || vezes.indexOf('FIXO') > -1) {
+          if (!nome) return;
+          const novo = { id: gerareIdUnico(), quem: i.quem || '', valor: '', vezes: 'FIXA' };
+          if (i.dividir) novo.dividir = i.dividir;
+          out.push(novo);
+        }
+      });
+      return out;
+    }
+    function herdarParcelasCasa(lista) {
+      const out = [];
+      (Array.isArray(lista) ? lista : []).forEach((i) => {
+        if (!i) return;
+        const par = String(i.parcela || '').trim().match(/^(\d+)\/(\d+)$/);
+        if (!par) return;
+        const atual = parseInt(par[1], 10);
+        const total = parseInt(par[2], 10);
+        if (atual >= total) return;
+        out.push({ id: gerareIdUnico(), parcela: (atual + 1) + '/' + total, valor: i.valor || '' });
+      });
+      return out;
+    }
     function obterOuCriarEstruturaMes(ano, mesIdx) {
       const chave = getChaveMes(ano, mesIdx);
       if (!dadosApp[chave]) {
-        dadosApp[chave] = {
-          casa: [
-            { id: gerareIdUnico(), quem: 'ÁGUA', valor: '', vezes: 'FIXA', seriesId: 'ser_agua' },
-            { id: gerareIdUnico(), quem: 'LUZ', valor: '', vezes: 'FIXA', seriesId: 'ser_luz' },
-            { id: gerareIdUnico(), quem: 'INTERNET', valor: '', vezes: 'FIXA', seriesId: 'ser_net' }
-          ],
-          diversos: [
-            { id: gerareIdUnico(), quem: 'PAI', valor: '', vezes: 'FIXA', dividir: '/2', seriesId: 'ser_pai' }
-          ],
-          parcelaCasa: [
-            { id: gerareIdUnico(), parcela: '56/180', valor: '', seriesId: 'ser_parc_casa' }
-          ],
-          cartoes: {
-            bbYuri: [{ id: gerareIdUnico(), quem: 'YURI BB', valor: '', vezes: '' }],
-            bbAline: [{ id: gerareIdUnico(), quem: 'ALINE BB', valor: '', vezes: '' }],
-            portoYuri: [{ id: gerareIdUnico(), quem: 'YURI PORTO', valor: '', vezes: '' }],
-            portoAline: [{ id: gerareIdUnico(), quem: 'ALINE PORTO', valor: '', vezes: '' }],
-            picpayYuri: [{ id: gerareIdUnico(), quem: 'YURI PICPAY', valor: '', vezes: '' }]
-          },
-          aline: [],
-          mae: [
-            { id: gerareIdUnico(), quem: 'SPOTIFY', valor: '', vezes: 'FIXA', seriesId: 'ser_spotify_mae' }
-          ],
-          tales: [
-            { id: gerareIdUnico(), quem: 'SPOTIFY', valor: '', vezes: 'FIXA', seriesId: 'ser_spotify_tales' }
-          ],
-          recebimentos: {}
-        };
+        const anterior = mesAnteriorComDados(ano, mesIdx);
+        if (anterior) {
+          dadosApp[chave] = {
+            casa: herdarItens(anterior.casa),
+            diversos: herdarItens(anterior.diversos),
+            parcelaCasa: herdarParcelasCasa(anterior.parcelaCasa),
+            cartoes: esqueletoCartoes(),
+            aline: herdarItens(anterior.aline),
+            mae: herdarItens(anterior.mae),
+            tales: herdarItens(anterior.tales),
+            recebimentos: {}
+          };
+        } else {
+          dadosApp[chave] = esqueletoPadrao();
+        }
       }
       const est = dadosApp[chave];
       if (!est.cartoes) est.cartoes = {};
@@ -1401,6 +1479,12 @@
       const d = new Date(iso);
       if (isNaN(d.getTime())) return '';
       return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+    }
+    function horaCurta(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     }
     /* ---------- CÁLCULOS ---------- */
     function resultadoDiversos(item) {
@@ -1849,76 +1933,21 @@
         atualizarTotaisGerais();
       }
     }
+    // Editar VEZES agora afeta somente o mês aberto. Os meses seguintes herdam
+    // o nome quando forem abertos, sem valor.
     function onChangeItemPropagado(aba, idx, campo, val) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est[aba] && est[aba][idx]) {
-        const item = est[aba][idx];
-        item[campo] = val;
-        if (!item.seriesId) item.seriesId = gerareIdUnico();
+        est[aba][idx][campo] = val;
         salvarDadosStorage();
-        propagarSerie(aba, item);
       }
     }
     function onChangeParcelaCasa(idx, val) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est.parcelaCasa && est.parcelaCasa[idx]) {
-        const item = est.parcelaCasa[idx];
-        item.parcela = val;
-        if (!item.seriesId) item.seriesId = gerareIdUnico();
+        est.parcelaCasa[idx].parcela = val;
         salvarDadosStorage();
-        propagarSerie('parcelaCasa', item);
       }
-    }
-    /* ---------- REPLICAÇÃO DE SÉRIE ---------- */
-    // Parcela (3/6): replica nome, rótulo e valor, porque a parcela costuma ser igual.
-    // FIXA (recorrente): replica apenas o nome e o marcador. O VALOR nunca é copiado,
-    // porque contas como água e luz mudam a cada mês.
-    function propagarSerie(aba, itemOrigem) {
-      if (!itemOrigem || !itemOrigem.seriesId) return;
-      const textoVezes = String(itemOrigem.vezes || itemOrigem.parcela || '').trim().toUpperCase();
-      const matchParcela = textoVezes.match(/^(\d+)\/(\d+)$/);
-      let mLocal = mesIndexAtual;
-      let aLocal = anoAtual;
-      if (matchParcela) {
-        const pAtual = parseInt(matchParcela[1], 10);
-        const pTotal = parseInt(matchParcela[2], 10);
-        for (let step = 1; step <= (pTotal - pAtual); step++) {
-          mLocal++;
-          if (mLocal > 11) { mLocal = 0; aLocal++; }
-          if (aLocal > 2035) break;
-          const estFutura = obterOuCriarEstruturaMes(aLocal, mLocal);
-          let itemFuturo = (estFutura[aba] || []).filter((i) => i.seriesId === itemOrigem.seriesId)[0];
-          if (!itemFuturo) {
-            itemFuturo = { id: gerareIdUnico(), seriesId: itemOrigem.seriesId };
-            estFutura[aba].push(itemFuturo);
-          }
-          itemFuturo.quem = itemOrigem.quem || itemOrigem.nome || '';
-          itemFuturo.valor = itemOrigem.valor || '';
-          if (aba === 'parcelaCasa') {
-            itemFuturo.parcela = `${pAtual + step}/${pTotal}`;
-          } else {
-            itemFuturo.vezes = `${pAtual + step}/${pTotal}`;
-          }
-          marcarMesSujo(aLocal, mLocal);
-        }
-      } else if (textoVezes.includes('FIXA') || textoVezes.includes('FIXO')) {
-        for (let step = 1; step <= 24; step++) {
-          mLocal++;
-          if (mLocal > 11) { mLocal = 0; aLocal++; }
-          if (aLocal > 2035) break;
-          const estFutura = obterOuCriarEstruturaMes(aLocal, mLocal);
-          let itemFuturo = (estFutura[aba] || []).filter((i) => i.seriesId === itemOrigem.seriesId)[0];
-          if (!itemFuturo) {
-            itemFuturo = { id: gerareIdUnico(), seriesId: itemOrigem.seriesId, valor: '' };
-            estFutura[aba].push(itemFuturo);
-          }
-          itemFuturo.quem = itemOrigem.quem || '';
-          itemFuturo.vezes = 'FIXA';
-          if (itemFuturo.valor === undefined) itemFuturo.valor = '';
-          marcarMesSujo(aLocal, mLocal);
-        }
-      }
-      salvarDadosStorage();
     }
     function onChangeSubCartao(chaveSub, idx, campo, val) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
@@ -1938,9 +1967,7 @@
     function onChangeSubCartaoPropagado(chaveSub, idx, campo, val) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est.cartoes[chaveSub] && est.cartoes[chaveSub][idx]) {
-        const item = est.cartoes[chaveSub][idx];
-        item[campo] = val;
-        if (!item.seriesId) item.seriesId = gerareIdUnico();
+        est.cartoes[chaveSub][idx][campo] = val;
         salvarDadosStorage();
       }
     }
@@ -1956,14 +1983,6 @@
       salvarDadosStorage();
       renderizarTodasAbas();
       atualizarTotaisGerais();
-      if (aba === 'aline') {
-        const novo = est[aba][est[aba].length - 1];
-        const alvo = document.querySelector('[data-campo-extra="aline"][data-id="' + novo.id + '"]');
-        if (alvo) {
-          if (alvo.scrollIntoView) alvo.scrollIntoView({ block: 'center', behavior: 'smooth' });
-          alvo.focus();
-        }
-      }
     }
     function duplicarItem(aba, idx) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
@@ -2373,13 +2392,13 @@
       }
       if (sincronizando) {
         dot.className = 'dot bg-sky-400 pulse-soft';
-        label.innerText = 'Sincronizando';
+        label.innerText = 'Sincronizando…';
         return;
       }
       let em = null;
       try { em = localStorage.getItem(CHAVE_ULTIMA_SYNC); } catch (e) {}
       dot.className = 'dot bg-emerald-400';
-      label.innerText = em ? 'Sincronizado' : 'Sincronizar';
+      label.innerText = em ? 'Sincronizado ' + horaCurta(em) : 'Sincronizar';
     }
     function atualizarInfoSync() {
       const el = document.getElementById('info-sync');
@@ -2560,6 +2579,54 @@
       e.target.value = '';
     }
     /* ---------- LIMPEZA ---------- */
+    function mesTemValores(est) {
+      if (!est || typeof est !== 'object') return false;
+      const temValor = (lista) => Array.isArray(lista) && lista.some((i) => i && String(i.valor == null ? '' : i.valor).trim() !== '');
+      if (temValor(est.casa)) return true;
+      if (temValor(est.diversos)) return true;
+      if (temValor(est.parcelaCasa)) return true;
+      if (temValor(est.aline)) return true;
+      if (temValor(est.mae)) return true;
+      if (temValor(est.tales)) return true;
+      const cartoes = est.cartoes || {};
+      if (SUBS_CARTAO.some((k) => temValor(cartoes[k]))) return true;
+      const rec = est.recebimentos || {};
+      const temRec = Object.keys(rec).some((k) => (parseFloat(rec[k] && rec[k].valor) || 0) > 0);
+      if (temRec) return true;
+      return false;
+    }
+    function limparMesesVazios() {
+      const chaveAtual = getChaveMes(anoAtual, mesIndexAtual);
+      const alvos = [];
+      Object.keys(dadosApp).forEach((k) => {
+        if (!/^\d{4}-\d{1,2}$/.test(k)) return;
+        if (k === chaveAtual) return;
+        if (!mesTemValores(dadosApp[k])) alvos.push(k);
+      });
+      if (!alvos.length) {
+        mostrarToast('Nenhum mês vazio para limpar.');
+        return;
+      }
+      const exemplo = alvos.slice(0, 6).map((k) => {
+        const p = k.split('-');
+        return MESES[parseInt(p[1], 10)].nome.slice(0, 3) + '/' + p[0];
+      }).join(', ');
+      abrirModalConfirmacao(
+        'Limpar ' + alvos.length + ' mês(es) vazio(s)?',
+        'Meses sem nenhum valor preenchido serão removidos deste aparelho e do servidor: ' + exemplo + (alvos.length > 6 ? '…' : '') + '. O mês aberto agora não é afetado.',
+        () => {
+          alvos.forEach((k) => {
+            const p = k.split('-');
+            marcarMesExcluido(parseInt(p[0], 10), parseInt(p[1], 10));
+          });
+          salvarMetaStorage();
+          try { localStorage.setItem(CHAVE_STORAGE, JSON.stringify(dadosApp)); } catch (e) {}
+          agendarSync();
+          carregarEstadoAtual();
+          mostrarToast(alvos.length + ' mês(es) vazio(s) removido(s).');
+        }
+      );
+    }
     function solicitarLimpezaMes() {
       const mNome = MESES[mesIndexAtual].nome;
       abrirModalConfirmacao(
