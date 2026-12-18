@@ -155,6 +155,24 @@
     .graf-toque {
       cursor: pointer;
     }
+    .btn-div2 {
+      width: 100%;
+      border-radius: .55rem;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 800;
+      padding: .42rem .2rem;
+      line-height: 1;
+      transition: all .15s ease;
+    }
+    .btn-div2[aria-pressed="true"] {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(37, 99, 235, .7);
+    }
     /* ---------- MODO ESCURO ---------- */
     html.escuro body {
       background-color: #0b1220;
@@ -202,6 +220,16 @@
     }
     html.escuro .linha-item:hover {
       background-color: #16223a;
+    }
+    html.escuro .btn-div2 {
+      background: #0d1526;
+      border-color: #243044;
+      color: #64748b;
+    }
+    html.escuro .btn-div2[aria-pressed="true"] {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
     }
     html.escuro #seletor-grafico {
       background: #0d1526;
@@ -509,7 +537,7 @@
           <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
             DIVERSOS
           </h2>
-          <p class="text-[11px] text-slate-500 mt-0.5">Divisão por 2 opcional (digite /2 na coluna)</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Toque em ÷2 na coluna para dividir o item por dois</p>
         </div>
         <button onclick="adicionarItem('diversos')" class="shrink-0 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-blue-600/20 transition">
           + ADICIONAR
@@ -522,7 +550,7 @@
               <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
               <th class="py-2 px-1 w-28 font-extrabold">VALOR</th>
               <th class="py-2 px-1 w-24 font-extrabold">VEZES</th>
-              <th class="py-2 px-1 w-24 font-extrabold text-blue-600">DIVIDIR</th>
+              <th class="py-2 px-1 w-16 font-extrabold text-blue-600 text-center">÷ 2</th>
               <th class="py-2 px-1 w-28 text-right font-extrabold text-emerald-600">RESULTADO</th>
               <th class="py-2 px-1 w-16"></th>
             </tr>
@@ -693,7 +721,7 @@
           <span id="aline-casa" class="tabular-nums shrink-0">R$ 0,00</span>
         </div>
         <div class="flex justify-between gap-2 text-[11px] font-bold text-slate-600">
-          <span>Diversos — apenas itens com /2</span>
+          <span>Diversos — apenas itens com ÷2</span>
           <span id="aline-diversos" class="tabular-nums shrink-0">R$ 0,00</span>
         </div>
         <div class="flex justify-between gap-2 text-[11px] font-bold text-slate-600">
@@ -743,7 +771,7 @@
         Enviar mensagem para a Aline
       </button>
       <p class="text-[10px] text-slate-400 leading-relaxed">
-        A aba soma a parte dela nos cartões BB e Porto, a metade da Casa, os itens de Diversos marcados com /2, a metade da Parcela da Casa e os lançamentos extras. O botão usa o compartilhamento do Android; se ele não estiver disponível, copia o texto para você colar no WhatsApp.
+        A aba soma a parte dela nos cartões BB e Porto, a metade da Casa, os itens de Diversos marcados com ÷2, a metade da Parcela da Casa e os lançamentos extras. O botão usa o compartilhamento do Android; se ele não estiver disponível, copia o texto para você colar no WhatsApp.
       </p>
     </section>
     <section id="aba-conteudo-mae" class="aba-painel hidden card p-4 sm:p-5 space-y-3 border-l-4 border-l-purple-500">
@@ -891,35 +919,7 @@
     </div>
   </div>
   <div id="modal-login" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="modal-anim bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-3">
-      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-        <div>
-          <h3 id="titulo-login" class="font-black text-base text-slate-800">Entrar</h3>
-          <p id="desc-login" class="text-[10px] text-slate-500 mt-0.5">Acesse para sincronizar entre aparelhos.</p>
-        </div>
-        <button onclick="fecharModalLogin()" class="btn-ico">✕</button>
-      </div>
-      <div id="login-erro" class="hidden bg-red-50 border border-red-200 text-red-700 text-[11px] rounded-xl px-3 py-2 leading-relaxed"></div>
-      <div class="space-y-1.5">
-        <label for="login-email" class="block text-[9px] font-extrabold uppercase text-slate-400 tracking-widest">E-mail</label>
-        <input type="email" id="login-email" name="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" class="inp">
-      </div>
-      <div class="space-y-1.5">
-        <label for="login-senha" class="block text-[9px] font-extrabold uppercase text-slate-400 tracking-widest">Senha</label>
-        <input type="password" id="login-senha" name="senha" autocomplete="current-password" placeholder="mínimo 6 caracteres" class="inp">
-      </div>
-      <div class="flex gap-2 pt-1">
-        <button onclick="fecharModalLogin()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-xl text-[11px] transition">
-          Cancelar
-        </button>
-        <button id="btn-login-acao" onclick="executarLogin()" class="flex-1 py-2 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-xl text-[11px] transition">
-          Entrar
-        </button>
-      </div>
-      <button id="btn-login-alternar" onclick="alternarModoLogin()" data-modo="entrar" class="w-full py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-extrabold rounded-xl text-[11px] transition">
-        Criar uma conta
-      </button>
-    </div>
+    <div id="modal-login-caixa" class="modal-anim bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-3"></div>
   </div>
   <div id="modal-confirmacao" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div class="modal-anim bg-white rounded-3xl max-w-xs sm:max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-4 text-center">
@@ -941,7 +941,7 @@
     <span id="toast-message">Notificação</span>
   </div>
   <script>
-    const VERSAO_APP = 'v13';
+    const VERSAO_APP = 'v15';
     const MESES = [
       { id: '0', nome: 'JANEIRO', proximo: 'FEVEREIRO' },
       { id: '1', nome: 'FEVEREIRO', proximo: 'MARÇO' },
@@ -1491,10 +1491,14 @@
       return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     }
     /* ---------- CÁLCULOS ---------- */
+    // Qualquer valor preenchido em "dividir" significa metade. Cobre o "/2"
+    // novo e também dados antigos gravados de outra forma.
+    function dividirAtivo(item) {
+      return String((item && item.dividir) || '').trim() !== '';
+    }
     function resultadoDiversos(item) {
       const vNum = parseFloat(item.valor) || 0;
-      const isDiv = String(item.dividir || '').includes('/2');
-      return isDiv ? vNum / 2 : vNum;
+      return dividirAtivo(item) ? vNum / 2 : vNum;
     }
     function detalharAline(est) {
       const e = est || {};
@@ -1529,7 +1533,7 @@
       });
       (e.diversos || []).forEach((i) => {
         const v = parseFloat(i.valor) || 0;
-        if (v > 0 && String(i.dividir || '').includes('/2')) push('diversos', i.quem || 'Item diverso', v, v / 2);
+        if (v > 0 && dividirAtivo(i)) push('diversos', i.quem || 'Item diverso', v, v / 2);
       });
       (e.parcelaCasa || []).forEach((i) => {
         const v = parseFloat(i.valor) || 0;
@@ -1552,7 +1556,7 @@
       const diversos = (e.diversos || []).reduce((acc, i) => acc + resultadoDiversos(i), 0);
       const diversosMetade = (e.diversos || []).reduce((acc, i) => {
         const v = parseFloat(i.valor) || 0;
-        return acc + (String(i.dividir || '').includes('/2') ? v / 2 : 0);
+        return acc + (dividirAtivo(i) ? v / 2 : 0);
       }, 0);
       const parcela = (e.parcelaCasa || []).reduce((acc, i) => acc + ((parseFloat(i.valor) || 0) / 2), 0);
       const cartoesYuri = soma(cartoes.bbYuri) + soma(cartoes.portoYuri) + soma(cartoes.picpayYuri);
@@ -1758,12 +1762,12 @@
         </td>
       `);
       renderTabelaSimples('diversos', est.diversos, (item, idx) => {
-        const isDiv = String(item.dividir || '').includes('/2');
+        const isDiv = dividirAtivo(item);
         return `
           <td class="py-1 px-1"><input type="text" name="div-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('diversos', ${idx}, 'quem', this.value)" placeholder="Ex: Pai" class="inp"></td>
           <td class="py-1 px-1"><input type="number" name="div-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('diversos', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
           <td class="py-1 px-1"><input type="text" name="div-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('diversos', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
-          <td class="py-1 px-1"><input type="text" name="div-metade-${idx}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" maxlength="3" value="${escapeHtml(item.dividir||'')}" oninput="onChangeDividir('diversos', ${idx}, this.value, this)" placeholder="/2" class="inp text-blue-700 font-extrabold text-center"></td>
+          <td class="py-1 px-1 text-center"><button type="button" onclick="alternarDividir('diversos', ${idx})" class="btn-div2" aria-pressed="${isDiv ? 'true' : 'false'}" title="Dividir por 2">÷2</button></td>
           <td class="py-1 px-1 text-right"><span class="badge-res inline-flex rounded-lg ${isDiv ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'} font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda(resultadoDiversos(item))}</span></td>
           <td class="py-1 px-1">
             <div class="flex items-center justify-end gap-0.5">
@@ -1869,7 +1873,10 @@
         parcela: 'aline-parcela',
         extras: 'aline-extras'
       };
-      d.grupos.forEach((g) => { set(mapa[g.chave], formatarMoeda(g.total)); });
+      d.grupos.forEach((g) => {
+        const alvo = mapa[g.chave];
+        if (alvo) set(alvo, formatarMoeda(g.total));
+      });
       const tbody = document.getElementById('tabela-aline-calculo');
       if (!tbody) return;
       tbody.innerHTML = '';
@@ -1924,26 +1931,15 @@
         atualizarTotaisGerais();
       }
     }
-    // Só dígitos e barra são aceitos no campo DIVIDIR. Se o preenchimento
-    // automático do navegador inserir algo, o texto é limpo aqui.
-    function onChangeDividir(aba, idx, val, inputEl) {
+    function alternarDividir(aba, idx) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
-      if (est[aba] && est[aba][idx]) {
-        const bruto = String(val == null ? '' : val);
-        const limpo = bruto.replace(/[^0-9/]/g, '').slice(0, 3);
-        if (limpo !== bruto && inputEl) inputEl.value = limpo;
-        est[aba][idx].dividir = limpo;
-        salvarDadosStorage();
-        const tr = inputEl ? inputEl.closest('tr') : null;
-        if (tr) {
-          const badge = tr.querySelector('.badge-res');
-          if (badge) badge.innerText = formatarMoeda(resultadoDiversos(est[aba][idx]));
-        }
-        atualizarTotaisGerais();
-      }
+      if (!est[aba] || !est[aba][idx]) return;
+      const item = est[aba][idx];
+      item.dividir = dividirAtivo(item) ? '' : '/2';
+      salvarDadosStorage();
+      renderizarTodasAbas();
+      atualizarTotaisGerais();
     }
-    // Editar VEZES agora afeta somente o mês aberto. Os meses seguintes herdam
-    // o nome quando forem abertos, sem valor.
     function onChangeItemPropagado(aba, idx, campo, val) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est[aba] && est[aba][idx]) {
@@ -2438,9 +2434,35 @@
       }
       await sincronizar();
     }
+    // O formulário de login é criado só quando o modal abre e destruído ao
+    // fechar. Sem campo de senha na página em repouso, o gerenciador de senhas
+    // do navegador deixa de tratar o app como formulário de acesso.
     function abrirModalLogin() {
-      const erro = document.getElementById('login-erro');
-      if (erro) erro.classList.add('hidden');
+      const caixa = document.getElementById('modal-login-caixa');
+      if (caixa) {
+        caixa.innerHTML =
+          '<div class="flex justify-between items-center border-b border-slate-100 pb-3">' +
+            '<div>' +
+              '<h3 id="titulo-login" class="font-black text-base text-slate-800">Entrar</h3>' +
+              '<p id="desc-login" class="text-[10px] text-slate-500 mt-0.5">Acesse para sincronizar entre aparelhos.</p>' +
+            '</div>' +
+            '<button type="button" onclick="fecharModalLogin()" class="btn-ico">✕</button>' +
+          '</div>' +
+          '<div id="login-erro" class="hidden bg-red-50 border border-red-200 text-red-700 text-[11px] rounded-xl px-3 py-2 leading-relaxed"></div>' +
+          '<div class="space-y-1.5">' +
+            '<label for="login-email" class="block text-[9px] font-extrabold uppercase text-slate-400 tracking-widest">E-mail</label>' +
+            '<input type="email" id="login-email" name="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" class="inp">' +
+          '</div>' +
+          '<div class="space-y-1.5">' +
+            '<label for="login-senha" class="block text-[9px] font-extrabold uppercase text-slate-400 tracking-widest">Senha</label>' +
+            '<input type="password" id="login-senha" name="senha" autocomplete="current-password" placeholder="mínimo 6 caracteres" class="inp">' +
+          '</div>' +
+          '<div class="flex gap-2 pt-1">' +
+            '<button type="button" onclick="fecharModalLogin()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-xl text-[11px] transition">Cancelar</button>' +
+            '<button type="button" id="btn-login-acao" onclick="executarLogin()" class="flex-1 py-2 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-xl text-[11px] transition">Entrar</button>' +
+          '</div>' +
+          '<button type="button" id="btn-login-alternar" onclick="alternarModoLogin()" data-modo="entrar" class="w-full py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-extrabold rounded-xl text-[11px] transition">Criar uma conta</button>';
+      }
       const modal = document.getElementById('modal-login');
       if (modal) modal.classList.remove('hidden');
       atualizarInfoSync();
@@ -2448,6 +2470,8 @@
     function fecharModalLogin() {
       const modal = document.getElementById('modal-login');
       if (modal) modal.classList.add('hidden');
+      const caixa = document.getElementById('modal-login-caixa');
+      if (caixa) caixa.innerHTML = '';
     }
     function alternarModoLogin() {
       const btn = document.getElementById('btn-login-alternar');
@@ -2495,7 +2519,6 @@
         } else {
           await entrar(email, senha);
         }
-        document.getElementById('login-senha').value = '';
         fecharModalLogin();
         atualizarStatusSync();
         atualizarInfoSync();
