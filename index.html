@@ -44,8 +44,8 @@
     .card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 1.4rem;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 18px 40px -30px rgba(15, 23, 42, .55);
+      border-radius: 1.1rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .035), 0 14px 32px -28px rgba(15, 23, 42, .5);
       transition: background-color .25s ease, border-color .25s ease;
     }
     .card-lift {
@@ -53,15 +53,16 @@
     }
     .card-lift:hover {
       transform: translateY(-2px);
-      box-shadow: 0 2px 4px rgba(15, 23, 42, .05), 0 26px 50px -32px rgba(15, 23, 42, .6);
+      box-shadow: 0 2px 4px rgba(15, 23, 42, .05), 0 22px 44px -32px rgba(15, 23, 42, .6);
     }
     .inp {
       width: 100%;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: .6rem;
-      padding: .42rem .55rem;
-      font-size: .78rem;
+      border-radius: .5rem;
+      padding: .34rem .5rem;
+      font-size: .75rem;
+      line-height: 1.35;
       color: #0f172a;
       transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
       outline: none;
@@ -80,14 +81,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: .5rem;
+      width: 24px;
+      height: 24px;
+      border-radius: .45rem;
       border: 1px solid transparent;
       color: #94a3b8;
       background: transparent;
       transition: all .15s ease;
-      font-size: 12px;
+      font-size: 11px;
       line-height: 1;
     }
     .btn-ico:hover {
@@ -101,17 +102,17 @@
       border-color: #fecaca;
     }
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       display: inline-block;
       flex: 0 0 auto;
     }
     .fade-up {
-      animation: fadeUp .32s ease both;
+      animation: fadeUp .3s ease both;
     }
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(7px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .pulse-soft {
@@ -131,10 +132,10 @@
       background-color: #f8fafc;
     }
     .modal-anim {
-      animation: modalIn .22s ease both;
+      animation: modalIn .2s ease both;
     }
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(10px) scale(.985); }
+      from { opacity: 0; transform: translateY(8px) scale(.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     #seletor-grafico {
@@ -143,8 +144,8 @@
       color: #475569;
       font-weight: 800;
       font-size: 10px;
-      border-radius: .55rem;
-      padding: .35rem .45rem;
+      border-radius: .5rem;
+      padding: .3rem .4rem;
       outline: none;
       cursor: pointer;
       transition: background-color .25s ease, border-color .25s ease, color .25s ease;
@@ -157,13 +158,13 @@
     }
     .btn-div2 {
       width: 100%;
-      border-radius: .55rem;
+      border-radius: .5rem;
       border: 1px solid #e2e8f0;
       background: #f8fafc;
       color: #94a3b8;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      padding: .42rem .2rem;
+      padding: .36rem .2rem;
       line-height: 1;
       transition: all .15s ease;
     }
@@ -175,15 +176,15 @@
     }
     #texto-msg {
       width: 100%;
-      min-height: 240px;
+      min-height: 200px;
       resize: vertical;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
-      line-height: 1.55;
+      line-height: 1.5;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: .75rem;
-      padding: .75rem;
+      border-radius: .7rem;
+      padding: .65rem .7rem;
       color: #0f172a;
       outline: none;
     }
@@ -208,45 +209,45 @@
       }
       .tab-dados tr {
         border: 1px solid #e2e8f0;
-        border-radius: 1rem;
-        padding: .55rem .7rem .5rem;
-        margin-bottom: .55rem;
+        border-radius: .85rem;
+        padding: .5rem .6rem .45rem;
+        margin-bottom: .5rem;
       }
       .tab-dados tbody tr:last-child {
         margin-bottom: 0;
       }
       .tab-dados td {
-        padding: .2rem 0 !important;
+        padding: .15rem 0 !important;
         border-bottom: none !important;
         text-align: left !important;
       }
       .tab-dados td[data-rotulo]::before {
         content: attr(data-rotulo);
         display: block;
-        font-size: 9px;
+        font-size: 8.5px;
         font-weight: 800;
-        letter-spacing: .05em;
+        letter-spacing: .06em;
         text-transform: uppercase;
         color: #94a3b8;
-        margin-bottom: .1rem;
+        margin-bottom: .05rem;
       }
       .tab-dados td[colspan] {
         border: none !important;
-        padding: .5rem 0 !important;
+        padding: .45rem 0 !important;
       }
       .tab-dados td.col-dividir .btn-div2 {
-        max-width: 96px;
+        max-width: 84px;
       }
       .tab-dados td.col-acao {
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        gap: .4rem;
-        padding-top: .5rem !important;
+        gap: .35rem;
+        padding-top: .4rem !important;
       }
       .tab-dados td.col-acao .btn-ico {
-        width: 32px;
-        height: 32px;
+        width: 30px;
+        height: 30px;
         border-color: #e2e8f0;
         background: #f8fafc;
       }
@@ -272,7 +273,7 @@
     html.escuro .card {
       background: #101a2b;
       border-color: #1e293b;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 40px -30px rgba(0, 0, 0, .9);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 32px -28px rgba(0, 0, 0, .85);
     }
     html.escuro .card-lift:hover {
       border-color: #334155;
@@ -464,81 +465,81 @@
     })();
   </script>
 </head>
-<body class="text-slate-800 min-h-screen pb-28 sm:pb-10 antialiased selection:bg-red-500 selection:text-white">
+<body class="text-slate-800 min-h-screen pb-24 sm:pb-8 antialiased selection:bg-red-500 selection:text-white">
   <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-lg shadow-slate-900/20">
-    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="min-w-0">
-        <h1 class="font-black text-base sm:text-lg leading-tight text-slate-50 tracking-tight">
+        <h1 class="font-black text-[15px] sm:text-base leading-tight text-slate-50 tracking-tight">
           Controle Financeiro Geral
         </h1>
-        <p id="subtitulo-vencimento" class="text-[10px] text-red-400 font-extrabold tracking-widest uppercase mt-0.5">
+        <p id="subtitulo-vencimento" class="text-[9.5px] text-red-400 font-extrabold tracking-widest uppercase mt-0.5">
           MÊS JANEIRO - VENCIMENTO MÊS FEVEREIRO
         </p>
       </div>
       <div class="flex items-center gap-1.5 flex-wrap">
-        <div class="flex items-center bg-slate-800/80 border border-slate-700 rounded-xl px-2 py-1">
-          <span class="text-[10px] text-slate-400 font-semibold mr-1.5 hidden sm:inline uppercase tracking-wide">Ano</span>
-          <select id="seletor-ano" name="ano" onchange="alterarAno(this.value)" class="bg-transparent text-amber-300 font-extrabold text-xs outline-none cursor-pointer">
+        <div class="flex items-center bg-slate-800/80 border border-slate-700 rounded-lg px-2 py-1">
+          <span class="text-[9px] text-slate-400 font-semibold mr-1 hidden sm:inline uppercase tracking-wide">Ano</span>
+          <select id="seletor-ano" name="ano" onchange="alterarAno(this.value)" class="bg-transparent text-amber-300 font-extrabold text-[11px] outline-none cursor-pointer">
           </select>
         </div>
-        <button onclick="alternarTema()" id="btn-tema" class="w-8 h-8 bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-amber-300 rounded-xl text-sm font-bold flex items-center justify-center transition border border-slate-700" title="Tema escuro" aria-label="Alternar tema">☾</button>
-        <button onclick="aoClicarSincronizar()" id="btn-sync" class="px-2.5 py-1.5 bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-slate-200 rounded-xl text-[11px] font-bold flex items-center gap-1.5 transition border border-slate-700" title="Sincronização">
+        <button onclick="alternarTema()" id="btn-tema" class="w-8 h-8 bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-amber-300 rounded-lg text-[13px] font-bold flex items-center justify-center transition border border-slate-700" title="Tema escuro" aria-label="Alternar tema">☾</button>
+        <button onclick="aoClicarSincronizar()" id="btn-sync" class="px-2 py-1.5 bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-slate-200 rounded-lg text-[10.5px] font-bold flex items-center gap-1.5 transition border border-slate-700" title="Sincronização">
           <span id="sync-dot" class="dot bg-slate-500"></span>
           <span id="sync-label">Local</span>
         </button>
-        <button onclick="solicitarLimpezaMes()" class="px-2.5 py-1.5 bg-red-950/70 hover:bg-red-900 active:scale-95 text-red-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition border border-red-800/80" title="Limpar mês atual">
+        <button onclick="solicitarLimpezaMes()" class="px-2 py-1.5 bg-red-950/70 hover:bg-red-900 active:scale-95 text-red-200 rounded-lg text-[10.5px] font-bold flex items-center gap-1 transition border border-red-800/80" title="Limpar mês atual">
           <span>Limpar Mês</span>
         </button>
-        <button onclick="abrirModalBackup()" class="px-2.5 py-1.5 bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-slate-200 rounded-xl text-[11px] font-bold transition border border-slate-700" title="Backup / Dados">
+        <button onclick="abrirModalBackup()" class="px-2 py-1.5 bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-slate-200 rounded-lg text-[10.5px] font-bold transition border border-slate-700" title="Backup / Dados">
           <span>Backup</span>
         </button>
       </div>
     </div>
     <div class="bg-slate-800/95 border-t border-slate-700/60 backdrop-blur-sm">
       <div class="max-w-7xl mx-auto px-1 flex items-center justify-between gap-1">
-        <button onclick="mudarMesRelativo(-1)" class="p-2 text-slate-400 hover:text-white active:scale-95 transition font-bold text-sm shrink-0">◄</button>
-        <div id="lista-meses" class="flex overflow-x-auto scrollbar-none py-2 gap-1.5 px-1 items-center flex-nowrap scroll-smooth w-full">
+        <button onclick="mudarMesRelativo(-1)" class="p-1.5 text-slate-400 hover:text-white active:scale-95 transition font-bold text-[13px] shrink-0">◄</button>
+        <div id="lista-meses" class="flex overflow-x-auto scrollbar-none py-1.5 gap-1 px-0.5 items-center flex-nowrap scroll-smooth w-full">
         </div>
-        <button onclick="mudarMesRelativo(1)" class="p-2 text-slate-400 hover:text-white active:scale-95 transition font-bold text-sm shrink-0">►</button>
+        <button onclick="mudarMesRelativo(1)" class="p-1.5 text-slate-400 hover:text-white active:scale-95 transition font-bold text-[13px] shrink-0">►</button>
       </div>
     </div>
   </header>
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 mt-4 space-y-4">
-    <section class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-xl shadow-slate-900/25 fade-up">
-      <div class="flex flex-wrap items-center justify-between gap-4">
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 mt-3 space-y-3">
+    <section class="rounded-2xl p-3.5 sm:p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg shadow-slate-900/25 fade-up">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="min-w-0">
-          <p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-slate-400">Total a pagar no mês</p>
-          <p id="resumo-total-mes" class="text-2xl sm:text-3xl font-black tabular-nums leading-tight mt-0.5">R$ 0,00</p>
-          <p id="resumo-vencimento" class="text-[11px] text-amber-300 font-bold mt-1">Vence em —</p>
-          <p class="text-[10px] text-slate-400 mt-1.5 leading-snug">
+          <p class="text-[9px] font-extrabold uppercase tracking-[.16em] text-slate-400">Total a pagar no mês</p>
+          <p id="resumo-total-mes" class="text-[23px] sm:text-2xl font-black tabular-nums leading-tight mt-0.5">R$ 0,00</p>
+          <p id="resumo-vencimento" class="text-[10.5px] text-amber-300 font-bold mt-0.5">Vence em —</p>
+          <p class="text-[9.5px] text-slate-400 mt-1 leading-snug">
             A receber: <span id="resumo-aline" class="font-bold tabular-nums text-fuchsia-300">Aline R$ 0,00</span> ·
             <span id="resumo-mae" class="font-bold tabular-nums">Mãe R$ 0,00</span> ·
             <span id="resumo-tales" class="font-bold tabular-nums">Tales R$ 0,00</span>
           </p>
-          <p id="resumo-areceber" class="text-[11px] font-extrabold text-sky-300 mt-1 tabular-nums">Total a receber R$ 0,00</p>
+          <p id="resumo-areceber" class="text-[10.5px] font-extrabold text-sky-300 mt-0.5 tabular-nums">Total a receber R$ 0,00</p>
         </div>
-        <div class="flex items-center gap-4">
-          <div class="relative w-20 h-20 shrink-0">
-            <div id="resumo-donut" class="w-20 h-20 rounded-full transition-all duration-500" style="background:conic-gradient(#e2e8f0 0 100%)"></div>
-            <div class="absolute inset-[9px] rounded-full bg-slate-900"></div>
+        <div class="flex items-center gap-3">
+          <div class="relative w-16 h-16 shrink-0">
+            <div id="resumo-donut" class="w-16 h-16 rounded-full transition-all duration-500" style="background:conic-gradient(#e2e8f0 0 100%)"></div>
+            <div class="absolute inset-[7px] rounded-full bg-slate-900"></div>
           </div>
-          <div class="space-y-1 min-w-[152px]">
-            <div class="flex items-center gap-2 text-[10px]">
+          <div class="space-y-0.5 min-w-[126px]">
+            <div class="flex items-center gap-1.5 text-[9.5px]">
               <span class="dot bg-emerald-400"></span>
               <span class="text-slate-300 flex-1">Casa</span>
               <span id="resumo-casa" class="font-bold tabular-nums">R$ 0,00</span>
             </div>
-            <div class="flex items-center gap-2 text-[10px]">
+            <div class="flex items-center gap-1.5 text-[9.5px]">
               <span class="dot bg-blue-400"></span>
               <span class="text-slate-300 flex-1">Diversos</span>
               <span id="resumo-diversos" class="font-bold tabular-nums">R$ 0,00</span>
             </div>
-            <div class="flex items-center gap-2 text-[10px]">
+            <div class="flex items-center gap-1.5 text-[9.5px]">
               <span class="dot bg-violet-400"></span>
               <span class="text-slate-300 flex-1">Parcela</span>
               <span id="resumo-parcela" class="font-bold tabular-nums">R$ 0,00</span>
             </div>
-            <div class="flex items-center gap-2 text-[10px]">
+            <div class="flex items-center gap-1.5 text-[9.5px]">
               <span class="dot bg-amber-400"></span>
               <span class="text-slate-300 flex-1">Cartões</span>
               <span id="resumo-cartoes" class="font-bold tabular-nums">R$ 0,00</span>
@@ -547,11 +548,11 @@
         </div>
       </div>
     </section>
-    <section class="card p-4 sm:p-5 space-y-3">
+    <section class="card p-3.5 sm:p-4 space-y-2">
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0">
-          <h2 class="text-[10px] font-black uppercase tracking-[.18em] text-slate-400">Tendência do ano</h2>
-          <p id="evolucao-resumo" class="text-[11px] text-slate-500 mt-0.5 leading-snug">Geral · média R$ 0,00/mês</p>
+          <h2 class="text-[9px] font-black uppercase tracking-[.16em] text-slate-400">Tendência do ano</h2>
+          <p id="evolucao-resumo" class="text-[10.5px] text-slate-500 mt-0.5 leading-snug">Geral · média R$ 0,00/mês</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <select id="seletor-grafico" name="grafico" onchange="alterarGrafico(this.value)" aria-label="Grupo do gráfico">
@@ -569,496 +570,496 @@
       </div>
       <div id="evolucao-corpo">
         <div id="evolucao-grafico"></div>
-        <p class="text-[9px] text-slate-400 mt-1.5 leading-snug">
+        <p class="text-[8.5px] text-slate-400 mt-1 leading-snug">
           Linha cheia = valor do mês · tracejado = média dos 12 meses · toque em um mês para abrir os lançamentos dele.
         </p>
       </div>
     </section>
-    <nav class="flex overflow-x-auto scrollbar-none gap-1.5 pb-1">
-      <button onclick="alternarAba('casa')" id="tab-btn-casa" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white text-red-600 border border-red-200 shadow-sm">
-        CASA<span id="badge-casa" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
+    <nav class="flex overflow-x-auto scrollbar-none gap-1 pb-0.5">
+      <button onclick="alternarAba('casa')" id="tab-btn-casa" class="aba-btn tab-btn px-3 py-1.5 rounded-xl font-extrabold text-[10.5px] whitespace-nowrap bg-white text-red-600 border border-red-200 shadow-sm">
+        CASA<span id="badge-casa" class="ml-1 text-[8.5px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
       </button>
-      <button onclick="alternarAba('diversos')" id="tab-btn-diversos" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
-        DIVERSOS<span id="badge-diversos" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
+      <button onclick="alternarAba('diversos')" id="tab-btn-diversos" class="aba-btn tab-btn px-3 py-1.5 rounded-xl font-extrabold text-[10.5px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
+        DIVERSOS<span id="badge-diversos" class="ml-1 text-[8.5px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
       </button>
-      <button onclick="alternarAba('parcelaCasa')" id="tab-btn-parcelaCasa" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
-        PARCELA DA CASA<span id="badge-parcelaCasa" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
+      <button onclick="alternarAba('parcelaCasa')" id="tab-btn-parcelaCasa" class="aba-btn tab-btn px-3 py-1.5 rounded-xl font-extrabold text-[10.5px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
+        PARCELA DA CASA<span id="badge-parcelaCasa" class="ml-1 text-[8.5px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
       </button>
-      <button onclick="alternarAba('cartoes')" id="tab-btn-cartoes" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
-        CARTÕES<span id="badge-cartoes" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
+      <button onclick="alternarAba('cartoes')" id="tab-btn-cartoes" class="aba-btn tab-btn px-3 py-1.5 rounded-xl font-extrabold text-[10.5px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
+        CARTÕES<span id="badge-cartoes" class="ml-1 text-[8.5px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
       </button>
-      <button onclick="alternarAba('aline')" id="tab-btn-aline" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
-        ALINE<span id="badge-aline" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-700">0</span>
+      <button onclick="alternarAba('aline')" id="tab-btn-aline" class="aba-btn tab-btn px-3 py-1.5 rounded-xl font-extrabold text-[10.5px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
+        ALINE<span id="badge-aline" class="ml-1 text-[8.5px] font-black px-1.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-700">0</span>
       </button>
-      <button onclick="alternarAba('mae')" id="tab-btn-mae" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
-        MÃE<span id="badge-mae" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
+      <button onclick="alternarAba('mae')" id="tab-btn-mae" class="aba-btn tab-btn px-3 py-1.5 rounded-xl font-extrabold text-[10.5px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
+        MÃE<span id="badge-mae" class="ml-1 text-[8.5px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
       </button>
-      <button onclick="alternarAba('tales')" id="tab-btn-tales" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
-        TALES<span id="badge-tales" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
+      <button onclick="alternarAba('tales')" id="tab-btn-tales" class="aba-btn tab-btn px-3 py-1.5 rounded-xl font-extrabold text-[10.5px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
+        TALES<span id="badge-tales" class="ml-1 text-[8.5px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
       </button>
     </nav>
-    <section id="aba-conteudo-casa" class="aba-painel card p-4 sm:p-5 space-y-3 border-l-4 border-l-emerald-500 fade-up">
-      <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
+    <section id="aba-conteudo-casa" class="aba-painel card p-3.5 sm:p-4 space-y-2.5 border-l-4 border-l-emerald-500 fade-up">
+      <div class="flex justify-between items-start gap-2 border-b border-slate-100 pb-2.5">
         <div>
-          <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
+          <h2 class="text-base font-black text-slate-800 tracking-tight uppercase">
             CASA
           </h2>
-          <p class="text-[11px] text-slate-500 mt-0.5">Despesas da casa com divisão por 2 automática</p>
+          <p class="text-[10.5px] text-slate-500 mt-0.5">Despesas da casa com divisão por 2 automática</p>
         </div>
-        <button onclick="adicionarItem('casa')" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-emerald-600/20 transition">
+        <button onclick="adicionarItem('casa')" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-[9.5px] px-2.5 py-1.5 rounded-lg shadow-sm shadow-emerald-600/20 transition">
           + ADICIONAR
         </button>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs tab-dados">
+        <table class="w-full text-left text-[11px] tab-dados">
           <thead>
-            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
-              <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
-              <th class="py-2 px-1 w-28 font-extrabold">VALOR</th>
-              <th class="py-2 px-1 w-24 font-extrabold">VEZES</th>
-              <th class="py-2 px-1 w-32 text-right font-extrabold text-emerald-600">VALOR / 2</th>
-              <th class="py-2 px-1 w-16"></th>
+            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[8.5px] tracking-wide">
+              <th class="py-1.5 px-1 font-extrabold">QUEM / O QUE</th>
+              <th class="py-1.5 px-1 w-28 font-extrabold">VALOR</th>
+              <th class="py-1.5 px-1 w-24 font-extrabold">VEZES</th>
+              <th class="py-1.5 px-1 w-32 text-right font-extrabold text-emerald-600">VALOR / 2</th>
+              <th class="py-1.5 px-1 w-14"></th>
             </tr>
           </thead>
           <tbody id="tabela-casa" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
-      <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 flex justify-between items-center text-emerald-900 font-extrabold text-xs">
+      <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 flex justify-between items-center text-emerald-900 font-extrabold text-[10.5px]">
         <span class="uppercase tracking-wide">Sua parte na casa</span>
-        <span id="subtotal-casa" class="text-base tabular-nums">R$ 0,00</span>
+        <span id="subtotal-casa" class="text-[13.5px] tabular-nums">R$ 0,00</span>
       </div>
     </section>
-    <section id="aba-conteudo-diversos" class="aba-painel hidden card p-4 sm:p-5 space-y-3 border-l-4 border-l-blue-500">
-      <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
+    <section id="aba-conteudo-diversos" class="aba-painel hidden card p-3.5 sm:p-4 space-y-2.5 border-l-4 border-l-blue-500">
+      <div class="flex justify-between items-start gap-2 border-b border-slate-100 pb-2.5">
         <div>
-          <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
+          <h2 class="text-base font-black text-slate-800 tracking-tight uppercase">
             DIVERSOS
           </h2>
-          <p class="text-[11px] text-slate-500 mt-0.5">Toque em ÷2 na coluna para dividir o item por dois</p>
+          <p class="text-[10.5px] text-slate-500 mt-0.5">Toque em ÷2 na coluna para dividir o item por dois</p>
         </div>
-        <button onclick="adicionarItem('diversos')" class="shrink-0 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-blue-600/20 transition">
+        <button onclick="adicionarItem('diversos')" class="shrink-0 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-extrabold text-[9.5px] px-2.5 py-1.5 rounded-lg shadow-sm shadow-blue-600/20 transition">
           + ADICIONAR
         </button>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs tab-dados">
+        <table class="w-full text-left text-[11px] tab-dados">
           <thead>
-            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
-              <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
-              <th class="py-2 px-1 w-28 font-extrabold">VALOR</th>
-              <th class="py-2 px-1 w-24 font-extrabold">VEZES</th>
-              <th class="py-2 px-1 w-16 font-extrabold text-blue-600 text-center">÷ 2</th>
-              <th class="py-2 px-1 w-28 text-right font-extrabold text-emerald-600">RESULTADO</th>
-              <th class="py-2 px-1 w-16"></th>
+            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[8.5px] tracking-wide">
+              <th class="py-1.5 px-1 font-extrabold">QUEM / O QUE</th>
+              <th class="py-1.5 px-1 w-28 font-extrabold">VALOR</th>
+              <th class="py-1.5 px-1 w-24 font-extrabold">VEZES</th>
+              <th class="py-1.5 px-1 w-14 font-extrabold text-blue-600 text-center">÷ 2</th>
+              <th class="py-1.5 px-1 w-28 text-right font-extrabold text-emerald-600">RESULTADO</th>
+              <th class="py-1.5 px-1 w-14"></th>
             </tr>
           </thead>
           <tbody id="tabela-diversos" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
-      <div class="bg-blue-50 p-3 rounded-2xl border border-blue-200 flex justify-between items-center text-blue-900 font-extrabold text-xs">
+      <div class="bg-blue-50 p-2.5 rounded-xl border border-blue-200 flex justify-between items-center text-blue-900 font-extrabold text-[10.5px]">
         <span class="uppercase tracking-wide">Sua parte em diversos</span>
-        <span id="subtotal-diversos" class="text-base tabular-nums">R$ 0,00</span>
+        <span id="subtotal-diversos" class="text-[13.5px] tabular-nums">R$ 0,00</span>
       </div>
     </section>
-    <section id="aba-conteudo-parcelaCasa" class="aba-painel hidden card p-4 sm:p-5 space-y-3 border-l-4 border-l-violet-500">
-      <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
+    <section id="aba-conteudo-parcelaCasa" class="aba-painel hidden card p-3.5 sm:p-4 space-y-2.5 border-l-4 border-l-violet-500">
+      <div class="flex justify-between items-start gap-2 border-b border-slate-100 pb-2.5">
         <div>
-          <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
+          <h2 class="text-base font-black text-slate-800 tracking-tight uppercase">
             PARCELA DA CASA
           </h2>
-          <p class="text-[11px] text-slate-500 mt-0.5">Parcelas avançando mês a mês (ex: 56/180) e divisão por 2</p>
+          <p class="text-[10.5px] text-slate-500 mt-0.5">Parcelas avançando mês a mês (ex: 56/180) e divisão por 2</p>
         </div>
-        <button onclick="adicionarItem('parcelaCasa')" class="shrink-0 bg-violet-600 hover:bg-violet-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-violet-600/20 transition">
+        <button onclick="adicionarItem('parcelaCasa')" class="shrink-0 bg-violet-600 hover:bg-violet-700 active:scale-95 text-white font-extrabold text-[9.5px] px-2.5 py-1.5 rounded-lg shadow-sm shadow-violet-600/20 transition">
           + ADICIONAR
         </button>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs tab-dados">
+        <table class="w-full text-left text-[11px] tab-dados">
           <thead>
-            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
-              <th class="py-2 px-1 w-40 font-extrabold">PARCELA (EX: 56/180)</th>
-              <th class="py-2 px-1 w-28 font-extrabold">VALOR</th>
-              <th class="py-2 px-1 w-32 text-right font-extrabold text-emerald-600">VALOR / 2</th>
-              <th class="py-2 px-1 w-16"></th>
+            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[8.5px] tracking-wide">
+              <th class="py-1.5 px-1 w-40 font-extrabold">PARCELA (EX: 56/180)</th>
+              <th class="py-1.5 px-1 w-28 font-extrabold">VALOR</th>
+              <th class="py-1.5 px-1 w-32 text-right font-extrabold text-emerald-600">VALOR / 2</th>
+              <th class="py-1.5 px-1 w-14"></th>
             </tr>
           </thead>
           <tbody id="tabela-parcelaCasa" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
-      <div class="bg-violet-50 p-3 rounded-2xl border border-violet-200 flex justify-between items-center text-violet-900 font-extrabold text-xs">
+      <div class="bg-violet-50 p-2.5 rounded-xl border border-violet-200 flex justify-between items-center text-violet-900 font-extrabold text-[10.5px]">
         <span class="uppercase tracking-wide">Sua parte na parcela</span>
-        <span id="subtotal-parcelaCasa" class="text-base tabular-nums">R$ 0,00</span>
+        <span id="subtotal-parcelaCasa" class="text-[13.5px] tabular-nums">R$ 0,00</span>
       </div>
     </section>
-    <section id="aba-conteudo-cartoes" class="aba-painel hidden space-y-4">
-      <div class="card p-4 sm:p-5 border-l-4 border-l-amber-500">
-        <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
+    <section id="aba-conteudo-cartoes" class="aba-painel hidden space-y-3">
+      <div class="card p-3.5 sm:p-4 border-l-4 border-l-amber-500">
+        <h2 class="text-base font-black text-slate-800 tracking-tight uppercase">
           CARTÕES DE CRÉDITO
         </h2>
-        <p class="text-[11px] text-slate-500 mt-0.5">Faturas Banco do Brasil, Porto Seguros e PicPay</p>
-        <p class="text-[10px] text-amber-700 font-bold mt-1.5 leading-snug">
+        <p class="text-[10.5px] text-slate-500 mt-0.5">Faturas Banco do Brasil, Porto Seguros e PicPay</p>
+        <p class="text-[9.5px] text-amber-700 font-bold mt-1 leading-snug">
           A fatura é o valor cheio que sai da sua conta. A parte da Aline não entra no seu total a pagar — ela é cobrada na aba ALINE.
         </p>
       </div>
-      <div class="card p-4 sm:p-5 space-y-3 border-l-4 border-l-blue-700">
-        <div class="bg-gradient-to-r from-blue-900 to-blue-800 text-white p-3 rounded-2xl">
-          <div class="flex justify-between items-center">
-            <span class="font-extrabold text-[11px] uppercase tracking-wide">Cartão Banco do Brasil</span>
-            <span id="subtotal-cartao-bb" class="text-amber-300 text-sm font-extrabold tabular-nums">R$ 0,00</span>
+      <div class="card p-3.5 sm:p-4 space-y-2.5 border-l-4 border-l-blue-700">
+        <div class="bg-gradient-to-r from-blue-900 to-blue-800 text-white p-2.5 rounded-xl">
+          <div class="flex justify-between items-center gap-2">
+            <span class="font-extrabold text-[10px] uppercase tracking-wide">Cartão Banco do Brasil</span>
+            <span id="subtotal-cartao-bb" class="text-amber-300 text-[12.5px] font-extrabold tabular-nums">R$ 0,00</span>
           </div>
-          <p class="text-[9px] text-blue-200 font-bold mt-1">
+          <p class="text-[8.5px] text-blue-200 font-bold mt-0.5">
             Fatura total · seu <span id="cartao-bb-seu">R$ 0,00</span> · Aline <span id="cartao-bb-aline">R$ 0,00</span>
           </p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2 card-lift">
-            <div class="flex justify-between items-center border-b border-slate-200/70 pb-1.5">
-              <span class="font-extrabold text-[11px] text-blue-800 uppercase tracking-wide">Yuri (BB)</span>
-              <button onclick="adicionarSubCartao('bbYuri')" class="text-[10px] font-extrabold text-blue-600 hover:text-blue-800 transition">+ Adicionar</button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-1.5 card-lift">
+            <div class="flex justify-between items-center border-b border-slate-200/70 pb-1">
+              <span class="font-extrabold text-[10px] text-blue-800 uppercase tracking-wide">Yuri (BB)</span>
+              <button onclick="adicionarSubCartao('bbYuri')" class="text-[9.5px] font-extrabold text-blue-600 hover:text-blue-800 transition">+ Adicionar</button>
             </div>
             <div id="cont-bbYuri" class="space-y-1"></div>
           </div>
-          <div class="bg-fuchsia-50 p-3 rounded-2xl border border-fuchsia-200 space-y-2 card-lift">
-            <div class="flex justify-between items-center border-b border-fuchsia-200 pb-1.5">
-              <span class="font-extrabold text-[11px] text-fuchsia-800 uppercase tracking-wide">Aline (BB) <span class="text-[8px] normal-case font-bold text-fuchsia-600">a receber</span></span>
-              <button onclick="adicionarSubCartao('bbAline')" class="text-[10px] font-extrabold text-fuchsia-700 hover:text-fuchsia-900 transition">+ Adicionar</button>
+          <div class="bg-fuchsia-50 p-2.5 rounded-xl border border-fuchsia-200 space-y-1.5 card-lift">
+            <div class="flex justify-between items-center border-b border-fuchsia-200 pb-1">
+              <span class="font-extrabold text-[10px] text-fuchsia-800 uppercase tracking-wide">Aline (BB) <span class="text-[7.5px] normal-case font-bold text-fuchsia-600">a receber</span></span>
+              <button onclick="adicionarSubCartao('bbAline')" class="text-[9.5px] font-extrabold text-fuchsia-700 hover:text-fuchsia-900 transition">+ Adicionar</button>
             </div>
             <div id="cont-bbAline" class="space-y-1"></div>
           </div>
         </div>
       </div>
-      <div class="card p-4 sm:p-5 space-y-3 border-l-4 border-l-sky-600">
-        <div class="bg-gradient-to-r from-sky-900 to-sky-800 text-white p-3 rounded-2xl">
-          <div class="flex justify-between items-center">
-            <span class="font-extrabold text-[11px] uppercase tracking-wide">Cartão Porto Seguros</span>
-            <span id="subtotal-cartao-porto" class="text-cyan-300 text-sm font-extrabold tabular-nums">R$ 0,00</span>
+      <div class="card p-3.5 sm:p-4 space-y-2.5 border-l-4 border-l-sky-600">
+        <div class="bg-gradient-to-r from-sky-900 to-sky-800 text-white p-2.5 rounded-xl">
+          <div class="flex justify-between items-center gap-2">
+            <span class="font-extrabold text-[10px] uppercase tracking-wide">Cartão Porto Seguros</span>
+            <span id="subtotal-cartao-porto" class="text-cyan-300 text-[12.5px] font-extrabold tabular-nums">R$ 0,00</span>
           </div>
-          <p class="text-[9px] text-sky-200 font-bold mt-1">
+          <p class="text-[8.5px] text-sky-200 font-bold mt-0.5">
             Fatura total · seu <span id="cartao-porto-seu">R$ 0,00</span> · Aline <span id="cartao-porto-aline">R$ 0,00</span>
           </p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2 card-lift">
-            <div class="flex justify-between items-center border-b border-slate-200/70 pb-1.5">
-              <span class="font-extrabold text-[11px] text-blue-800 uppercase tracking-wide">Yuri (Porto)</span>
-              <button onclick="adicionarSubCartao('portoYuri')" class="text-[10px] font-extrabold text-blue-600 hover:text-blue-800 transition">+ Adicionar</button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-1.5 card-lift">
+            <div class="flex justify-between items-center border-b border-slate-200/70 pb-1">
+              <span class="font-extrabold text-[10px] text-blue-800 uppercase tracking-wide">Yuri (Porto)</span>
+              <button onclick="adicionarSubCartao('portoYuri')" class="text-[9.5px] font-extrabold text-blue-600 hover:text-blue-800 transition">+ Adicionar</button>
             </div>
             <div id="cont-portoYuri" class="space-y-1"></div>
           </div>
-          <div class="bg-fuchsia-50 p-3 rounded-2xl border border-fuchsia-200 space-y-2 card-lift">
-            <div class="flex justify-between items-center border-b border-fuchsia-200 pb-1.5">
-              <span class="font-extrabold text-[11px] text-fuchsia-800 uppercase tracking-wide">Aline (Porto) <span class="text-[8px] normal-case font-bold text-fuchsia-600">a receber</span></span>
-              <button onclick="adicionarSubCartao('portoAline')" class="text-[10px] font-extrabold text-fuchsia-700 hover:text-fuchsia-900 transition">+ Adicionar</button>
+          <div class="bg-fuchsia-50 p-2.5 rounded-xl border border-fuchsia-200 space-y-1.5 card-lift">
+            <div class="flex justify-between items-center border-b border-fuchsia-200 pb-1">
+              <span class="font-extrabold text-[10px] text-fuchsia-800 uppercase tracking-wide">Aline (Porto) <span class="text-[7.5px] normal-case font-bold text-fuchsia-600">a receber</span></span>
+              <button onclick="adicionarSubCartao('portoAline')" class="text-[9.5px] font-extrabold text-fuchsia-700 hover:text-fuchsia-900 transition">+ Adicionar</button>
             </div>
             <div id="cont-portoAline" class="space-y-1"></div>
           </div>
         </div>
       </div>
-      <div class="card p-4 sm:p-5 space-y-3 border-l-4 border-l-emerald-600">
-        <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white p-3 rounded-2xl flex justify-between items-center uppercase tracking-wide">
-          <span class="font-extrabold text-[11px]">Cartão PicPay</span>
-          <span id="subtotal-cartao-picpay" class="text-emerald-300 text-sm font-extrabold tabular-nums">R$ 0,00</span>
+      <div class="card p-3.5 sm:p-4 space-y-2.5 border-l-4 border-l-emerald-600">
+        <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white p-2.5 rounded-xl flex justify-between items-center uppercase tracking-wide gap-2">
+          <span class="font-extrabold text-[10px]">Cartão PicPay</span>
+          <span id="subtotal-cartao-picpay" class="text-emerald-300 text-[12.5px] font-extrabold tabular-nums">R$ 0,00</span>
         </div>
-        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
-          <div class="flex justify-between items-center mb-1.5 border-b border-slate-200/70 pb-1.5">
-            <span class="font-extrabold text-[11px] text-slate-700 uppercase tracking-wide">Yuri (PicPay)</span>
-            <button onclick="adicionarSubCartao('picpayYuri')" class="text-[10px] font-extrabold text-emerald-700 hover:text-emerald-900 transition">+ Adicionar</button>
+        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+          <div class="flex justify-between items-center mb-1 border-b border-slate-200/70 pb-1">
+            <span class="font-extrabold text-[10px] text-slate-700 uppercase tracking-wide">Yuri (PicPay)</span>
+            <button onclick="adicionarSubCartao('picpayYuri')" class="text-[9.5px] font-extrabold text-emerald-700 hover:text-emerald-900 transition">+ Adicionar</button>
           </div>
           <div id="cont-picpayYuri" class="space-y-1"></div>
         </div>
       </div>
-      <div class="bg-slate-900 text-white p-3.5 rounded-2xl shadow-lg shadow-slate-900/20">
-        <div class="flex justify-between items-center font-extrabold text-xs">
+      <div class="bg-slate-900 text-white p-3 rounded-xl shadow-lg shadow-slate-900/20">
+        <div class="flex justify-between items-center font-extrabold text-[11px] gap-2">
           <span class="uppercase tracking-wide">Fatura total dos cartões</span>
-          <span id="subtotal-cartoes-tudo" class="text-amber-300 text-base tabular-nums">R$ 0,00</span>
+          <span id="subtotal-cartoes-tudo" class="text-amber-300 text-[14px] tabular-nums">R$ 0,00</span>
         </div>
-        <p class="text-[9px] text-slate-400 mt-1">
+        <p class="text-[8.5px] text-slate-400 mt-0.5">
           Sua parte <span id="subtotal-cartoes-seu" class="font-bold text-slate-200">R$ 0,00</span> ·
           Aline <span id="subtotal-cartoes-aline" class="font-bold text-fuchsia-300">R$ 0,00</span> (a receber)
         </p>
       </div>
     </section>
-    <section id="aba-conteudo-aline" class="aba-painel hidden card p-4 sm:p-5 space-y-3 border-l-4 border-l-fuchsia-500">
-      <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
+    <section id="aba-conteudo-aline" class="aba-painel hidden card p-3.5 sm:p-4 space-y-2.5 border-l-4 border-l-fuchsia-500">
+      <div class="flex justify-between items-start gap-2 border-b border-slate-100 pb-2.5">
         <div class="min-w-0">
-          <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
+          <h2 class="text-base font-black text-slate-800 tracking-tight uppercase">
             ALINE
           </h2>
-          <p class="text-[11px] text-slate-500 mt-0.5">Recebimento — o que a Aline devolve todo mês</p>
+          <p class="text-[10.5px] text-slate-500 mt-0.5">Recebimento — o que a Aline devolve todo mês</p>
         </div>
-        <button onclick="adicionarItem('aline')" class="shrink-0 bg-fuchsia-600 hover:bg-fuchsia-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-fuchsia-600/20 transition">
+        <button onclick="adicionarItem('aline')" class="shrink-0 bg-fuchsia-600 hover:bg-fuchsia-700 active:scale-95 text-white font-extrabold text-[9.5px] px-2.5 py-1.5 rounded-lg shadow-sm shadow-fuchsia-600/20 transition">
           + ADICIONAR
         </button>
       </div>
-      <div class="bg-fuchsia-50 p-3 rounded-2xl border border-fuchsia-200 flex justify-between items-center text-fuchsia-900 font-extrabold text-xs">
+      <div class="bg-fuchsia-50 px-2.5 py-2 rounded-xl border border-fuchsia-200 flex justify-between items-center text-fuchsia-900 font-extrabold text-[10.5px]">
         <span class="uppercase tracking-wide">Total a receber</span>
-        <span id="subtotal-aline" class="text-lg tabular-nums">R$ 0,00</span>
+        <span id="subtotal-aline" class="text-[15px] tabular-nums">R$ 0,00</span>
       </div>
-      <div class="rounded-2xl border border-fuchsia-200 bg-fuchsia-50 p-3 space-y-2">
+      <div class="rounded-xl border border-fuchsia-200 bg-fuchsia-50 p-2.5 space-y-1.5">
         <div class="flex items-center justify-between gap-2">
-          <div>
-            <p class="text-[9px] font-extrabold uppercase tracking-widest text-fuchsia-700">Pagamento recebido</p>
-            <p id="rec-aline-status" class="text-[11px] font-extrabold text-fuchsia-900">Não recebido</p>
+          <div class="min-w-0">
+            <p class="text-[8.5px] font-extrabold uppercase tracking-widest text-fuchsia-700">Pagamento recebido</p>
+            <p id="rec-aline-status" class="text-[10.5px] font-extrabold text-fuchsia-900">Não recebido</p>
           </div>
-          <p id="rec-aline-falta" class="text-[11px] font-extrabold tabular-nums text-fuchsia-900 shrink-0">—</p>
+          <p id="rec-aline-falta" class="text-[10.5px] font-extrabold tabular-nums text-fuchsia-900 shrink-0">—</p>
         </div>
         <div class="flex items-center gap-1.5">
           <input id="rec-aline-input" name="recebido-aline" type="number" step="0.01" inputmode="decimal" autocomplete="off" oninput="onInputRecebido('aline', this.value)" placeholder="0,00" class="inp inp-num flex-1" aria-label="Valor recebido da Aline">
-          <button onclick="marcarRecebidoTudo('aline')" class="shrink-0 bg-fuchsia-600 hover:bg-fuchsia-700 active:scale-95 text-white text-[10px] font-extrabold px-3 py-2 rounded-xl transition">Receber tudo</button>
+          <button onclick="marcarRecebidoTudo('aline')" class="shrink-0 bg-fuchsia-600 hover:bg-fuchsia-700 active:scale-95 text-white text-[9px] font-extrabold px-2.5 py-1.5 rounded-lg transition">Receber tudo</button>
           <button onclick="limparRecebido('aline')" class="btn-ico perigo shrink-0" title="Limpar recebimento" aria-label="Limpar recebimento">✕</button>
         </div>
       </div>
-      <div class="space-y-1.5 rounded-2xl border border-slate-200 p-3">
-        <div class="flex justify-between gap-2 text-[11px] font-bold text-slate-600">
+      <div class="space-y-1 rounded-xl border border-slate-200 p-2.5">
+        <div class="flex justify-between gap-2 text-[10.5px] font-bold text-slate-600">
           <span>Cartões (BB + Porto)</span>
           <span id="aline-cartoes" class="tabular-nums shrink-0">R$ 0,00</span>
         </div>
-        <div class="flex justify-between gap-2 text-[11px] font-bold text-slate-600">
+        <div class="flex justify-between gap-2 text-[10.5px] font-bold text-slate-600">
           <span>Casa — metade</span>
           <span id="aline-casa" class="tabular-nums shrink-0">R$ 0,00</span>
         </div>
-        <div class="flex justify-between gap-2 text-[11px] font-bold text-slate-600">
+        <div class="flex justify-between gap-2 text-[10.5px] font-bold text-slate-600">
           <span>Diversos — apenas itens com ÷2</span>
           <span id="aline-diversos" class="tabular-nums shrink-0">R$ 0,00</span>
         </div>
-        <div class="flex justify-between gap-2 text-[11px] font-bold text-slate-600">
+        <div class="flex justify-between gap-2 text-[10.5px] font-bold text-slate-600">
           <span>Parcela da casa — metade</span>
           <span id="aline-parcela" class="tabular-nums shrink-0">R$ 0,00</span>
         </div>
-        <div class="flex justify-between gap-2 text-[11px] font-extrabold text-fuchsia-700 border-t border-slate-200 pt-1.5">
+        <div class="flex justify-between gap-2 text-[10.5px] font-extrabold text-fuchsia-700 border-t border-slate-200 pt-1">
           <span>Lançamentos extras</span>
           <span id="aline-extras" class="tabular-nums shrink-0">R$ 0,00</span>
         </div>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
+        <table class="w-full text-left text-[11px]">
           <thead>
-            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
-              <th class="py-2 px-1 font-extrabold">ITEM</th>
-              <th class="py-2 px-1 w-24 text-right font-extrabold">VALOR</th>
-              <th class="py-2 px-1 w-24 text-right font-extrabold text-fuchsia-600">A RECEBER</th>
+            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[8.5px] tracking-wide">
+              <th class="py-1.5 px-1 font-extrabold">ITEM</th>
+              <th class="py-1.5 px-1 w-24 text-right font-extrabold">VALOR</th>
+              <th class="py-1.5 px-1 w-24 text-right font-extrabold text-fuchsia-600">A RECEBER</th>
             </tr>
           </thead>
           <tbody id="tabela-aline-calculo" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
-      <div class="border-t border-slate-200 pt-3 space-y-2">
+      <div class="border-t border-slate-200 pt-2.5 space-y-1.5">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <p class="text-[10px] font-extrabold uppercase tracking-widest text-fuchsia-700">Lançamentos extras</p>
-            <p class="text-[10px] text-slate-500 leading-snug">Algo que ela deve e não está em outra aba. Soma no total a receber.</p>
+            <p class="text-[9px] font-extrabold uppercase tracking-widest text-fuchsia-700">Lançamentos extras</p>
+            <p class="text-[9.5px] text-slate-500 leading-snug">Algo que ela deve e não está em outra aba. Soma no total a receber.</p>
           </div>
-          <button onclick="adicionarItem('aline')" class="shrink-0 bg-fuchsia-600 hover:bg-fuchsia-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl transition">+ Adicionar</button>
+          <button onclick="adicionarItem('aline')" class="shrink-0 bg-fuchsia-600 hover:bg-fuchsia-700 active:scale-95 text-white font-extrabold text-[9.5px] px-2.5 py-1.5 rounded-lg transition">+ Adicionar</button>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs tab-dados">
+          <table class="w-full text-left text-[11px] tab-dados">
             <thead>
-              <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
-                <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
-                <th class="py-2 px-1 w-28 font-extrabold">VALOR</th>
-                <th class="py-2 px-1 w-24 font-extrabold">VEZES</th>
-                <th class="py-2 px-1 w-16"></th>
+              <tr class="border-b border-slate-100 text-slate-400 uppercase text-[8.5px] tracking-wide">
+                <th class="py-1.5 px-1 font-extrabold">QUEM / O QUE</th>
+                <th class="py-1.5 px-1 w-28 font-extrabold">VALOR</th>
+                <th class="py-1.5 px-1 w-24 font-extrabold">VEZES</th>
+                <th class="py-1.5 px-1 w-14"></th>
               </tr>
             </thead>
             <tbody id="tabela-aline" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
-      <button onclick="copiarMensagemAline()" class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white rounded-xl font-extrabold text-[11px] transition shadow-lg shadow-slate-900/20">
+      <button onclick="copiarMensagemAline()" class="w-full py-2 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white rounded-lg font-extrabold text-[10.5px] transition shadow-sm shadow-slate-900/20">
         Copiar mensagem para a Aline
       </button>
-      <p class="text-[10px] text-slate-400 leading-relaxed">
+      <p class="text-[9.5px] text-slate-400 leading-relaxed">
         A aba soma a parte dela nos cartões BB e Porto, a metade da Casa, os itens de Diversos marcados com ÷2, a metade da Parcela da Casa e os lançamentos extras. O botão copia o texto — depois é só colar no WhatsApp. Se o navegador bloquear a cópia, o texto aparece numa caixa para você selecionar e copiar.
       </p>
     </section>
-    <section id="aba-conteudo-mae" class="aba-painel hidden card p-4 sm:p-5 space-y-3 border-l-4 border-l-purple-500">
-      <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
+    <section id="aba-conteudo-mae" class="aba-painel hidden card p-3.5 sm:p-4 space-y-2.5 border-l-4 border-l-purple-500">
+      <div class="flex justify-between items-start gap-2 border-b border-slate-100 pb-2.5">
         <div>
-          <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
+          <h2 class="text-base font-black text-slate-800 tracking-tight uppercase">
             MÃE
           </h2>
-          <p class="text-[11px] text-slate-500 mt-0.5">Valores a receber (não entram no total do mês)</p>
+          <p class="text-[10.5px] text-slate-500 mt-0.5">Valores a receber (não entram no total do mês)</p>
         </div>
-        <button onclick="adicionarItem('mae')" class="shrink-0 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-purple-600/20 transition">
+        <button onclick="adicionarItem('mae')" class="shrink-0 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-extrabold text-[9.5px] px-2.5 py-1.5 rounded-lg shadow-sm shadow-purple-600/20 transition">
           + ADICIONAR
         </button>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs tab-dados">
+        <table class="w-full text-left text-[11px] tab-dados">
           <thead>
-            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
-              <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
-              <th class="py-2 px-1 w-28 font-extrabold">VALOR A RECEBER</th>
-              <th class="py-2 px-1 w-24 font-extrabold">VEZES</th>
-              <th class="py-2 px-1 w-16"></th>
+            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[8.5px] tracking-wide">
+              <th class="py-1.5 px-1 font-extrabold">QUEM / O QUE</th>
+              <th class="py-1.5 px-1 w-28 font-extrabold">VALOR A RECEBER</th>
+              <th class="py-1.5 px-1 w-24 font-extrabold">VEZES</th>
+              <th class="py-1.5 px-1 w-14"></th>
             </tr>
           </thead>
           <tbody id="tabela-mae" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
-      <div class="bg-purple-50 p-3 rounded-2xl border border-purple-200 flex justify-between items-center text-purple-900 font-extrabold text-xs">
+      <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 flex justify-between items-center text-purple-900 font-extrabold text-[10.5px]">
         <span class="uppercase tracking-wide">A receber da mãe</span>
-        <span id="subtotal-mae" class="text-base tabular-nums">R$ 0,00</span>
+        <span id="subtotal-mae" class="text-[13.5px] tabular-nums">R$ 0,00</span>
       </div>
-      <div class="rounded-2xl border border-purple-200 bg-purple-50 p-3 space-y-2">
+      <div class="rounded-xl border border-purple-200 bg-purple-50 p-2.5 space-y-1.5">
         <div class="flex items-center justify-between gap-2">
-          <div>
-            <p class="text-[9px] font-extrabold uppercase tracking-widest text-purple-700">Pagamento recebido</p>
-            <p id="rec-mae-status" class="text-[11px] font-extrabold text-purple-900">Não recebido</p>
+          <div class="min-w-0">
+            <p class="text-[8.5px] font-extrabold uppercase tracking-widest text-purple-700">Pagamento recebido</p>
+            <p id="rec-mae-status" class="text-[10.5px] font-extrabold text-purple-900">Não recebido</p>
           </div>
-          <p id="rec-mae-falta" class="text-[11px] font-extrabold tabular-nums text-purple-900 shrink-0">—</p>
+          <p id="rec-mae-falta" class="text-[10.5px] font-extrabold tabular-nums text-purple-900 shrink-0">—</p>
         </div>
         <div class="flex items-center gap-1.5">
           <input id="rec-mae-input" name="recebido-mae" type="number" step="0.01" inputmode="decimal" autocomplete="off" oninput="onInputRecebido('mae', this.value)" placeholder="0,00" class="inp inp-num flex-1" aria-label="Valor recebido da mãe">
-          <button onclick="marcarRecebidoTudo('mae')" class="shrink-0 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white text-[10px] font-extrabold px-3 py-2 rounded-xl transition">Receber tudo</button>
+          <button onclick="marcarRecebidoTudo('mae')" class="shrink-0 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white text-[9px] font-extrabold px-2.5 py-1.5 rounded-lg transition">Receber tudo</button>
           <button onclick="limparRecebido('mae')" class="btn-ico perigo shrink-0" title="Limpar recebimento" aria-label="Limpar recebimento">✕</button>
         </div>
       </div>
     </section>
-    <section id="aba-conteudo-tales" class="aba-painel hidden card p-4 sm:p-5 space-y-3 border-l-4 border-l-indigo-500">
-      <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
+    <section id="aba-conteudo-tales" class="aba-painel hidden card p-3.5 sm:p-4 space-y-2.5 border-l-4 border-l-indigo-500">
+      <div class="flex justify-between items-start gap-2 border-b border-slate-100 pb-2.5">
         <div>
-          <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
+          <h2 class="text-base font-black text-slate-800 tracking-tight uppercase">
             TALES
           </h2>
-          <p class="text-[11px] text-slate-500 mt-0.5">Valores a receber (não entram no total do mês)</p>
+          <p class="text-[10.5px] text-slate-500 mt-0.5">Valores a receber (não entram no total do mês)</p>
         </div>
-        <button onclick="adicionarItem('tales')" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-indigo-600/20 transition">
+        <button onclick="adicionarItem('tales')" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-extrabold text-[9.5px] px-2.5 py-1.5 rounded-lg shadow-sm shadow-indigo-600/20 transition">
           + ADICIONAR
         </button>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs tab-dados">
+        <table class="w-full text-left text-[11px] tab-dados">
           <thead>
-            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
-              <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
-              <th class="py-2 px-1 w-28 font-extrabold">VALOR A RECEBER</th>
-              <th class="py-2 px-1 w-24 font-extrabold">VEZES</th>
-              <th class="py-2 px-1 w-16"></th>
+            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[8.5px] tracking-wide">
+              <th class="py-1.5 px-1 font-extrabold">QUEM / O QUE</th>
+              <th class="py-1.5 px-1 w-28 font-extrabold">VALOR A RECEBER</th>
+              <th class="py-1.5 px-1 w-24 font-extrabold">VEZES</th>
+              <th class="py-1.5 px-1 w-14"></th>
             </tr>
           </thead>
           <tbody id="tabela-tales" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
-      <div class="bg-indigo-50 p-3 rounded-2xl border border-indigo-200 flex justify-between items-center text-indigo-900 font-extrabold text-xs">
+      <div class="bg-indigo-50 p-2.5 rounded-xl border border-indigo-200 flex justify-between items-center text-indigo-900 font-extrabold text-[10.5px]">
         <span class="uppercase tracking-wide">A receber do Tales</span>
-        <span id="subtotal-tales" class="text-base tabular-nums">R$ 0,00</span>
+        <span id="subtotal-tales" class="text-[13.5px] tabular-nums">R$ 0,00</span>
       </div>
-      <div class="rounded-2xl border border-indigo-200 bg-indigo-50 p-3 space-y-2">
+      <div class="rounded-xl border border-indigo-200 bg-indigo-50 p-2.5 space-y-1.5">
         <div class="flex items-center justify-between gap-2">
-          <div>
-            <p class="text-[9px] font-extrabold uppercase tracking-widest text-indigo-700">Pagamento recebido</p>
-            <p id="rec-tales-status" class="text-[11px] font-extrabold text-indigo-900">Não recebido</p>
+          <div class="min-w-0">
+            <p class="text-[8.5px] font-extrabold uppercase tracking-widest text-indigo-700">Pagamento recebido</p>
+            <p id="rec-tales-status" class="text-[10.5px] font-extrabold text-indigo-900">Não recebido</p>
           </div>
-          <p id="rec-tales-falta" class="text-[11px] font-extrabold tabular-nums text-indigo-900 shrink-0">—</p>
+          <p id="rec-tales-falta" class="text-[10.5px] font-extrabold tabular-nums text-indigo-900 shrink-0">—</p>
         </div>
         <div class="flex items-center gap-1.5">
           <input id="rec-tales-input" name="recebido-tales" type="number" step="0.01" inputmode="decimal" autocomplete="off" oninput="onInputRecebido('tales', this.value)" placeholder="0,00" class="inp inp-num flex-1" aria-label="Valor recebido do Tales">
-          <button onclick="marcarRecebidoTudo('tales')" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-[10px] font-extrabold px-3 py-2 rounded-xl transition">Receber tudo</button>
+          <button onclick="marcarRecebidoTudo('tales')" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-[9px] font-extrabold px-2.5 py-1.5 rounded-lg transition">Receber tudo</button>
           <button onclick="limparRecebido('tales')" class="btn-ico perigo shrink-0" title="Limpar recebimento" aria-label="Limpar recebimento">✕</button>
         </div>
       </div>
     </section>
   </main>
-  <div class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-slate-900/95 backdrop-blur-md text-white border-t border-slate-700/60 px-4 py-2.5 flex items-center justify-between shadow-2xl shadow-slate-900/40">
+  <div class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-slate-900/95 backdrop-blur-md text-white border-t border-slate-700/60 px-3.5 py-2 flex items-center justify-between shadow-2xl shadow-slate-900/40">
     <div class="min-w-0">
-      <p id="barra-aba-nome" class="text-[9px] uppercase tracking-widest font-extrabold text-slate-400">CASA</p>
-      <p class="text-[10px] text-slate-300 font-semibold">Total a pagar</p>
+      <p id="barra-aba-nome" class="text-[8.5px] uppercase tracking-widest font-extrabold text-slate-400">CASA</p>
+      <p class="text-[9.5px] text-slate-300 font-semibold">Total a pagar</p>
     </div>
-    <p id="barra-total-mes" class="text-base font-black text-amber-300 tabular-nums">R$ 0,00</p>
+    <p id="barra-total-mes" class="text-[15px] font-black text-amber-300 tabular-nums">R$ 0,00</p>
   </div>
   <div id="modal-backup" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="modal-anim bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-100 space-y-4 max-h-[88vh] overflow-y-auto">
-      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-        <h3 class="font-black text-base text-slate-800">
+    <div class="modal-anim bg-white rounded-2xl max-w-md w-full p-4 shadow-2xl border border-slate-100 space-y-3 max-h-[88vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
+        <h3 class="font-black text-[15px] text-slate-800">
           Backup e Dados
         </h3>
         <button onclick="fecharModalBackup()" class="btn-ico">✕</button>
       </div>
-      <p class="text-[11px] text-slate-600 leading-relaxed">
+      <p class="text-[10.5px] text-slate-600 leading-relaxed">
         Os dados ficam salvos no navegador deste aparelho e, quando você entra com uma conta, também no servidor. Exporte um JSON para ter uma cópia extra.
       </p>
-      <div class="space-y-2 pt-1">
-        <button onclick="exportarDados()" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white rounded-xl font-extrabold text-[11px] transition shadow-lg shadow-red-600/20">
+      <div class="space-y-1.5 pt-0.5">
+        <button onclick="exportarDados()" class="w-full py-2 px-3 bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white rounded-lg font-extrabold text-[10.5px] transition shadow-sm shadow-red-600/20">
           Exportar backup (JSON)
         </button>
-        <label class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 rounded-xl font-extrabold text-[11px] flex items-center justify-center cursor-pointer transition">
+        <label class="w-full py-2 px-3 bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 rounded-lg font-extrabold text-[10.5px] flex items-center justify-center cursor-pointer transition">
           Importar backup
           <input type="file" id="arquivo-importar" name="arquivo-backup" accept=".json" onchange="importarDados(event)" class="hidden">
         </label>
       </div>
-      <div class="border-t border-slate-100 pt-3 space-y-2">
-        <p class="text-[9px] uppercase font-extrabold text-slate-400 tracking-widest">Sincronização</p>
-        <button onclick="abrirModalLogin()" id="btn-abrir-login" class="w-full py-2 px-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-extrabold text-[11px] transition text-center">
+      <div class="border-t border-slate-100 pt-2.5 space-y-1.5">
+        <p class="text-[8.5px] uppercase font-extrabold text-slate-400 tracking-widest">Sincronização</p>
+        <button onclick="abrirModalLogin()" id="btn-abrir-login" class="w-full py-1.5 px-3 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-extrabold text-[10.5px] transition text-center">
           Entrar para sincronizar
         </button>
-        <button onclick="aoClicarSincronizar()" class="w-full py-2 px-3 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded-xl font-extrabold text-[11px] transition text-center">
+        <button onclick="aoClicarSincronizar()" class="w-full py-1.5 px-3 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded-lg font-extrabold text-[10.5px] transition text-center">
           Sincronizar agora
         </button>
-        <button onclick="sairDaConta()" id="btn-sair-conta" class="w-full py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-extrabold text-[11px] transition text-center hidden">
+        <button onclick="sairDaConta()" id="btn-sair-conta" class="w-full py-1.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-extrabold text-[10.5px] transition text-center hidden">
           Sair da conta
         </button>
       </div>
-      <div class="border-t border-slate-100 pt-3 space-y-2">
-        <button onclick="limparMesesVazios()" class="w-full py-2 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl font-extrabold text-[11px] transition text-center">
+      <div class="border-t border-slate-100 pt-2.5 space-y-1.5">
+        <button onclick="limparMesesVazios()" class="w-full py-1.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-lg font-extrabold text-[10.5px] transition text-center">
           Limpar meses vazios
         </button>
-        <button onclick="solicitarLimpezaAno()" class="w-full py-2 px-3 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-xl font-extrabold text-[11px] transition text-center">
+        <button onclick="solicitarLimpezaAno()" class="w-full py-1.5 px-3 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-lg font-extrabold text-[10.5px] transition text-center">
           Apagar apenas o ano selecionado
         </button>
-        <button onclick="solicitarLimpezaGeral()" class="w-full py-2 px-3 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl font-extrabold text-[11px] transition text-center">
+        <button onclick="solicitarLimpezaGeral()" class="w-full py-1.5 px-3 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg font-extrabold text-[10.5px] transition text-center">
           Resetar TODOS os dados
         </button>
       </div>
-      <p id="info-sync" class="text-[10px] text-slate-400 leading-relaxed border-t border-slate-100 pt-2">
+      <p id="info-sync" class="text-[9.5px] text-slate-400 leading-relaxed border-t border-slate-100 pt-2">
         Nenhum backup registrado.
       </p>
     </div>
   </div>
   <div id="modal-login" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div id="modal-login-caixa" class="modal-anim bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-3"></div>
+    <div id="modal-login-caixa" class="modal-anim bg-white rounded-2xl max-w-sm w-full p-4 shadow-2xl border border-slate-100 space-y-2.5"></div>
   </div>
   <div id="modal-texto" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="modal-anim bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-100 space-y-3 max-h-[88vh] overflow-y-auto">
-      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+    <div class="modal-anim bg-white rounded-2xl max-w-md w-full p-4 shadow-2xl border border-slate-100 space-y-2.5 max-h-[88vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
         <div>
-          <h3 class="font-black text-base text-slate-800">Mensagem da Aline</h3>
-          <p class="text-[10px] text-slate-500 mt-0.5">Selecione o texto abaixo e copie com Ctrl+C, ou toque em Copiar.</p>
+          <h3 class="font-black text-[15px] text-slate-800">Mensagem da Aline</h3>
+          <p class="text-[9.5px] text-slate-500 mt-0.5">Selecione o texto abaixo e copie com Ctrl+C, ou toque em Copiar.</p>
         </div>
         <button onclick="fecharModalTexto()" class="btn-ico">✕</button>
       </div>
       <textarea id="texto-msg" name="texto-mensagem" autocomplete="off" spellcheck="false" aria-label="Mensagem para copiar"></textarea>
-      <div class="flex gap-2 pt-1">
-        <button onclick="fecharModalTexto()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-xl text-[11px] transition">
+      <div class="flex gap-1.5 pt-0.5">
+        <button onclick="fecharModalTexto()" class="flex-1 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-lg text-[10.5px] transition">
           Fechar
         </button>
-        <button onclick="copiarDoModal()" class="flex-1 py-2 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-xl text-[11px] transition">
+        <button onclick="copiarDoModal()" class="flex-1 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-lg text-[10.5px] transition">
           Copiar
         </button>
       </div>
     </div>
   </div>
   <div id="modal-confirmacao" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="modal-anim bg-white rounded-3xl max-w-xs sm:max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-4 text-center">
+    <div class="modal-anim bg-white rounded-2xl max-w-xs sm:max-w-sm w-full p-4 shadow-2xl border border-slate-100 space-y-3 text-center">
       <div>
-        <h4 id="titulo-confirmacao" class="font-black text-slate-800 text-base">Confirmar ação</h4>
-        <p id="mensagem-confirmacao" class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">Deseja realmente continuar?</p>
+        <h4 id="titulo-confirmacao" class="font-black text-slate-800 text-[15px]">Confirmar ação</h4>
+        <p id="mensagem-confirmacao" class="text-[10.5px] text-slate-500 mt-1 leading-relaxed">Deseja realmente continuar?</p>
       </div>
-      <div class="flex gap-2 pt-1">
-        <button onclick="fecharModalConfirmacao()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-xl text-[11px] transition">
+      <div class="flex gap-1.5 pt-0.5">
+        <button onclick="fecharModalConfirmacao()" class="flex-1 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-lg text-[10.5px] transition">
           Cancelar
         </button>
-        <button id="btn-executar-confirmacao" class="flex-1 py-2 bg-red-600 hover:bg-red-700 text-white font-extrabold rounded-xl text-[11px] transition">
+        <button id="btn-executar-confirmacao" class="flex-1 py-1.5 bg-red-600 hover:bg-red-700 text-white font-extrabold rounded-lg text-[10.5px] transition">
           Confirmar
         </button>
       </div>
     </div>
   </div>
-  <div id="toast" class="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[11px] font-semibold px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50">
+  <div id="toast" class="fixed bottom-16 sm:bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10.5px] font-semibold px-3.5 py-2 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50">
     <span id="toast-message">Notificação</span>
   </div>
   <script>
-    const VERSAO_APP = 'v17';
+    const VERSAO_APP = 'v18';
     const MESES = [
       { id: '0', nome: 'JANEIRO', proximo: 'FEVEREIRO' },
       { id: '1', nome: 'FEVEREIRO', proximo: 'MARÇO' },
@@ -1153,7 +1154,7 @@
         const g = localStorage.getItem(CHAVE_GRAFICO);
         if (g && NOMES_GRUPO[g]) grupoGrafico = g;
       } catch (e) {}
-      const sel = document.getElementById('seletор-grafico') || document.getElementById('seletor-grafico');
+      const sel = document.getElementById('seletor-grafico');
       if (sel) sel.value = grupoGrafico;
     }
     function temaEscuroAtivo() {
@@ -1476,9 +1477,9 @@
       MESES.forEach((m, idx) => {
         const btn = document.createElement('button');
         btn.id = `btn-mes-${idx}`;
-        btn.className = `mes-pill px-3 py-1.5 rounded-xl font-extrabold text-[11px] whitespace-nowrap shrink-0 transition ${
+        btn.className = `mes-pill px-2.5 py-1 rounded-lg font-extrabold text-[10.5px] whitespace-nowrap shrink-0 transition ${
           idx === mesIndexAtual
-            ? 'bg-red-600 text-white shadow-lg shadow-red-900/40 scale-[1.04]'
+            ? 'bg-red-600 text-white shadow-md shadow-red-900/40'
             : 'text-slate-300 hover:bg-slate-700 hover:text-white'
         }`;
         btn.innerText = m.nome;
@@ -1810,11 +1811,11 @@
       const maiorMedia = series.reduce((acc, s) => Math.max(acc, s.media), 0);
       const topo = Math.max(max, maiorMedia, 1) * 1.16;
       const W = 340;
-      const H = 158;
+      const H = 146;
       const padL = 10;
       const padR = 10;
-      const padT = 16;
-      const padB = 26;
+      const padT = 14;
+      const padB = 24;
       const innerW = W - padL - padR;
       const innerH = H - padT - padB;
       const passo = innerW / 11;
@@ -1831,15 +1832,15 @@
           svg += '<path d="' + dArea + '" fill="' + s.cor + '" opacity="0.10"/>';
         }
         svg += '<line x1="' + padL + '" y1="' + py(s.media).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + py(s.media).toFixed(1) + '" stroke="' + s.cor + '" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>';
-        svg += '<path d="' + dLinha + '" fill="none" stroke="' + s.cor + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+        svg += '<path d="' + dLinha + '" fill="none" stroke="' + s.cor + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
         s.valores.forEach((v, i) => {
           const ativo = i === mesIndexAtual;
-          svg += '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(v).toFixed(1) + '" r="' + (ativo ? 4 : 2.5) + '" fill="' + s.cor + '"' + (ativo ? ' stroke="#f59e0b" stroke-width="2"' : '') + '/>';
+          svg += '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(v).toFixed(1) + '" r="' + (ativo ? 3.6 : 2.3) + '" fill="' + s.cor + '"' + (ativo ? ' stroke="#f59e0b" stroke-width="2"' : '') + '/>';
         });
       });
       MESES.forEach((m, i) => {
         const ativo = i === mesIndexAtual;
-        svg += '<text x="' + px(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="7.5" font-weight="800" fill="' + (ativo ? '#dc2626' : '#94a3b8') + '">' + m.nome.slice(0, 3) + '</text>';
+        svg += '<text x="' + px(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="7" font-weight="800" fill="' + (ativo ? '#dc2626' : '#94a3b8') + '">' + m.nome.slice(0, 3) + '</text>';
       });
       let toques = '';
       MESES.forEach((m, i) => {
@@ -1847,11 +1848,11 @@
         const titulo = series.map((s) => s.nome + ': ' + formatarMoeda(s.valores[i])).join(' · ');
         toques += '<rect class="graf-toque" x="' + x.toFixed(1) + '" y="0" width="' + passo.toFixed(1) + '" height="' + H + '" fill="transparent" onclick="selecionarMes(' + i + ')"><title>' + m.nome + ' de ' + anoAtual + ' — ' + titulo + '</title></rect>';
       });
-      let legenda = '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">';
+      let legenda = '<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-1">';
       series.forEach((s) => {
-        legenda += '<span class="inline-flex items-center gap-1 text-[9px] font-extrabold text-slate-500"><span class="inline-block w-3 h-[3px] rounded-full" style="background:' + s.cor + '"></span>' + escapeHtml(s.nome) + ' <span class="text-slate-400 font-bold">média ' + formatarMoeda(s.media) + '</span></span>';
+        legenda += '<span class="inline-flex items-center gap-1 text-[8.5px] font-extrabold text-slate-500"><span class="inline-block w-2.5 h-[3px] rounded-full" style="background:' + s.cor + '"></span>' + escapeHtml(s.nome) + ' <span class="text-slate-400 font-bold">média ' + formatarMoeda(s.media) + '</span></span>';
       });
-      legenda += '<span class="inline-flex items-center gap-1 text-[9px] font-bold text-slate-400"><span class="inline-block w-4 border-t border-dashed border-slate-400"></span>média dos 12 meses</span>';
+      legenda += '<span class="inline-flex items-center gap-1 text-[8.5px] font-bold text-slate-400"><span class="inline-block w-3.5 border-t border-dashed border-slate-400"></span>média dos 12 meses</span>';
       legenda += '</div>';
       cont.innerHTML = legenda + '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-auto select-none" role="img" aria-label="Tendência em ' + anoAtual + '">' + svg + toques + '</svg>';
       const resumo = document.getElementById('evolucao-resumo');
@@ -1867,11 +1868,11 @@
     function renderizarTodasAbas() {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       renderTabelaSimples('casa', est.casa, (item, idx) => `
-        <td class="py-1 px-1" data-rotulo="Quem / o que"><input type="text" name="casa-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('casa', ${idx}, 'quem', this.value)" placeholder="Ex: Água" class="inp"></td>
-        <td class="py-1 px-1" data-rotulo="Valor"><input type="number" name="casa-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('casa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1" data-rotulo="Vezes"><input type="text" name="casa-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('casa', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
-        <td class="py-1 px-1 text-right" data-rotulo="Valor / 2"><span class="badge-res inline-flex rounded-lg bg-emerald-50 text-emerald-700 font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
-        <td class="py-1 px-1 col-acao">
+        <td class="py-0.5 px-1" data-rotulo="Quem / o que"><input type="text" name="casa-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('casa', ${idx}, 'quem', this.value)" placeholder="Ex: Água" class="inp"></td>
+        <td class="py-0.5 px-1" data-rotulo="Valor"><input type="number" name="casa-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('casa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-0.5 px-1" data-rotulo="Vezes"><input type="text" name="casa-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('casa', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-0.5 px-1 text-right" data-rotulo="Valor / 2"><span class="badge-res inline-flex rounded-md bg-emerald-50 text-emerald-700 font-extrabold px-1.5 py-1 text-[10.5px] tabular-nums">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
+        <td class="py-0.5 px-1 col-acao">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('casa', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
             <button onclick="removerItem('casa', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
@@ -1881,12 +1882,12 @@
       renderTabelaSimples('diversos', est.diversos, (item, idx) => {
         const isDiv = dividirAtivo(item);
         return `
-          <td class="py-1 px-1" data-rotulo="Quem / o que"><input type="text" name="div-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('diversos', ${idx}, 'quem', this.value)" placeholder="Ex: Pai" class="inp"></td>
-          <td class="py-1 px-1" data-rotulo="Valor"><input type="number" name="div-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('diversos', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-          <td class="py-1 px-1" data-rotulo="Vezes"><input type="text" name="div-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('diversos', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
-          <td class="py-1 px-1 text-center col-dividir" data-rotulo="Dividir"><button type="button" onclick="alternarDividir('diversos', ${idx})" class="btn-div2" aria-pressed="${isDiv ? 'true' : 'false'}" title="Dividir por 2">÷2</button></td>
-          <td class="py-1 px-1 text-right" data-rotulo="Resultado"><span class="badge-res inline-flex rounded-lg ${isDiv ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'} font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda(resultadoDiversos(item))}</span></td>
-          <td class="py-1 px-1 col-acao">
+          <td class="py-0.5 px-1" data-rotulo="Quem / o que"><input type="text" name="div-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('diversos', ${idx}, 'quem', this.value)" placeholder="Ex: Pai" class="inp"></td>
+          <td class="py-0.5 px-1" data-rotulo="Valor"><input type="number" name="div-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('diversos', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+          <td class="py-0.5 px-1" data-rotulo="Vezes"><input type="text" name="div-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('diversos', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+          <td class="py-0.5 px-1 text-center col-dividir" data-rotulo="Dividir"><button type="button" onclick="alternarDividir('diversos', ${idx})" class="btn-div2" aria-pressed="${isDiv ? 'true' : 'false'}" title="Dividir por 2">÷2</button></td>
+          <td class="py-0.5 px-1 text-right" data-rotulo="Resultado"><span class="badge-res inline-flex rounded-md ${isDiv ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'} font-extrabold px-1.5 py-1 text-[10.5px] tabular-nums">${formatarMoeda(resultadoDiversos(item))}</span></td>
+          <td class="py-0.5 px-1 col-acao">
             <div class="flex items-center justify-end gap-0.5">
               <button onclick="duplicarItem('diversos', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
               <button onclick="removerItem('diversos', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
@@ -1895,10 +1896,10 @@
         `;
       });
       renderTabelaSimples('parcelaCasa', est.parcelaCasa, (item, idx) => `
-        <td class="py-1 px-1" data-rotulo="Parcela"><input type="text" name="parcela-${idx}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" maxlength="8" value="${escapeHtml(item.parcela||'')}" oninput="onChangeParcelaCasa(${idx}, this.value)" placeholder="56/180" class="inp font-extrabold text-slate-700"></td>
-        <td class="py-1 px-1" data-rotulo="Valor"><input type="number" name="parcela-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('parcelaCasa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1 text-right" data-rotulo="Valor / 2"><span class="badge-res inline-flex rounded-lg bg-emerald-50 text-emerald-700 font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
-        <td class="py-1 px-1 col-acao">
+        <td class="py-0.5 px-1" data-rotulo="Parcela"><input type="text" name="parcela-${idx}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" maxlength="8" value="${escapeHtml(item.parcela||'')}" oninput="onChangeParcelaCasa(${idx}, this.value)" placeholder="56/180" class="inp font-extrabold text-slate-700"></td>
+        <td class="py-0.5 px-1" data-rotulo="Valor"><input type="number" name="parcela-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('parcelaCasa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-0.5 px-1 text-right" data-rotulo="Valor / 2"><span class="badge-res inline-flex rounded-md bg-emerald-50 text-emerald-700 font-extrabold px-1.5 py-1 text-[10.5px] tabular-nums">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
+        <td class="py-0.5 px-1 col-acao">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('parcelaCasa', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
             <button onclick="removerItem('parcelaCasa', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
@@ -1907,10 +1908,10 @@
       `);
       SUBS_CARTAO.forEach((k) => renderSubCartao(k, (est.cartoes || {})[k]));
       renderTabelaSimples('aline', est.aline, (item, idx) => `
-        <td class="py-1 px-1" data-rotulo="Quem / o que"><input type="text" name="aline-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('aline', ${idx}, 'quem', this.value)" placeholder="Ex: Empréstimo" class="inp"></td>
-        <td class="py-1 px-1" data-rotulo="Valor"><input type="number" name="aline-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('aline', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1" data-rotulo="Vezes"><input type="text" name="aline-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('aline', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
-        <td class="py-1 px-1 col-acao">
+        <td class="py-0.5 px-1" data-rotulo="Quem / o que"><input type="text" name="aline-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('aline', ${idx}, 'quem', this.value)" placeholder="Ex: Empréstimo" class="inp"></td>
+        <td class="py-0.5 px-1" data-rotulo="Valor"><input type="number" name="aline-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('aline', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-0.5 px-1" data-rotulo="Vezes"><input type="text" name="aline-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('aline', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-0.5 px-1 col-acao">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('aline', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
             <button onclick="removerItem('aline', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
@@ -1918,10 +1919,10 @@
         </td>
       `);
       renderTabelaSimples('mae', est.mae, (item, idx) => `
-        <td class="py-1 px-1" data-rotulo="Quem / o que"><input type="text" name="mae-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('mae', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
-        <td class="py-1 px-1" data-rotulo="Valor a receber"><input type="number" name="mae-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('mae', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1" data-rotulo="Vezes"><input type="text" name="mae-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('mae', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
-        <td class="py-1 px-1 col-acao">
+        <td class="py-0.5 px-1" data-rotulo="Quem / o que"><input type="text" name="mae-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('mae', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
+        <td class="py-0.5 px-1" data-rotulo="Valor a receber"><input type="number" name="mae-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('mae', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-0.5 px-1" data-rotulo="Vezes"><input type="text" name="mae-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('mae', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-0.5 px-1 col-acao">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('mae', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
             <button onclick="removerItem('mae', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
@@ -1929,10 +1930,10 @@
         </td>
       `);
       renderTabelaSimples('tales', est.tales, (item, idx) => `
-        <td class="py-1 px-1" data-rotulo="Quem / o que"><input type="text" name="tales-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('tales', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
-        <td class="py-1 px-1" data-rotulo="Valor a receber"><input type="number" name="tales-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('tales', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1" data-rotulo="Vezes"><input type="text" name="tales-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('tales', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
-        <td class="py-1 px-1 col-acao">
+        <td class="py-0.5 px-1" data-rotulo="Quem / o que"><input type="text" name="tales-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('tales', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
+        <td class="py-0.5 px-1" data-rotulo="Valor a receber"><input type="number" name="tales-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('tales', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-0.5 px-1" data-rotulo="Vezes"><input type="text" name="tales-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('tales', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-0.5 px-1 col-acao">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('tales', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
             <button onclick="removerItem('tales', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
@@ -1945,7 +1946,7 @@
       if (!tbody) return;
       tbody.innerHTML = '';
       if (!lista || lista.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400 italic text-[11px]">Nenhum item lançado neste mês.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-5 text-center text-slate-400 italic text-[10.5px]">Nenhum item lançado neste mês.</td></tr>`;
         return;
       }
       lista.forEach((item, idx) => {
@@ -1960,16 +1961,16 @@
       if (!cont) return;
       cont.innerHTML = '';
       if (!lista || lista.length === 0) {
-        cont.innerHTML = `<div class="text-[10px] text-slate-400 italic py-1.5">Sem itens.</div>`;
+        cont.innerHTML = `<div class="text-[9.5px] text-slate-400 italic py-1">Sem itens.</div>`;
         return;
       }
       lista.forEach((item, idx) => {
         const div = document.createElement('div');
-        div.className = 'flex items-center gap-1.5';
+        div.className = 'flex items-center gap-1';
         div.innerHTML = `
           <input type="text" name="${chaveSub}-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem||'')}" oninput="onChangeSubCartao('${chaveSub}', ${idx}, 'quem', this.value)" placeholder="Quem / O que" class="inp flex-1">
           <input type="number" name="${chaveSub}-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeSubCartaoVal('${chaveSub}', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num w-20">
-          <input type="text" name="${chaveSub}-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeSubCartaoPropagado('${chaveSub}', ${idx}, 'vezes', this.value)" placeholder="Vezes" class="inp w-16 text-slate-500">
+          <input type="text" name="${chaveSub}-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeSubCartaoPropagado('${chaveSub}', ${idx}, 'vezes', this.value)" placeholder="Vezes" class="inp w-14 text-slate-500">
           <button onclick="duplicarSubCartao('${chaveSub}', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
           <button onclick="removerSubCartao('${chaveSub}', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
         `;
@@ -1999,22 +2000,22 @@
       tbody.innerHTML = '';
       const visiveis = d.grupos.filter((g) => g.chave !== 'extras' && g.itens.length > 0);
       if (!visiveis.length) {
-        tbody.innerHTML = '<tr><td colspan="3" class="py-6 text-center text-slate-400 italic text-[11px]">Nada calculado neste mês.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="3" class="py-5 text-center text-slate-400 italic text-[10.5px]">Nada calculado neste mês.</td></tr>';
         return;
       }
       visiveis.forEach((g) => {
         const cab = document.createElement('tr');
         cab.className = 'bg-fuchsia-50/70';
-        cab.innerHTML = '<td colspan="3" class="px-2 py-1 text-[9px] font-extrabold uppercase tracking-wide text-fuchsia-700">' + escapeHtml(g.titulo) + ' — ' + formatarMoeda(g.total) + '</td>';
+        cab.innerHTML = '<td colspan="3" class="px-1.5 py-1 text-[8.5px] font-extrabold uppercase tracking-wide text-fuchsia-700">' + escapeHtml(g.titulo) + ' — ' + formatarMoeda(g.total) + '</td>';
         tbody.appendChild(cab);
         g.itens.forEach((it) => {
           const tr = document.createElement('tr');
           tr.className = 'linha-item';
-          const detalhe = it.devido !== it.valor ? ' <span class="text-[9px] text-slate-400 font-bold">(metade)</span>' : '';
+          const detalhe = it.devido !== it.valor ? ' <span class="text-[8.5px] text-slate-400 font-bold">(metade)</span>' : '';
           tr.innerHTML = `
-            <td class="py-1.5 px-1 text-[11px] font-bold text-slate-700">${escapeHtml(it.nome)}${detalhe}</td>
-            <td class="py-1.5 px-1 text-right tabular-nums text-[11px] text-slate-500">${formatarMoeda(it.valor)}</td>
-            <td class="py-1.5 px-1 text-right tabular-nums text-[11px] font-extrabold text-fuchsia-700">${formatarMoeda(it.devido)}</td>
+            <td class="py-1 px-1 text-[10.5px] font-bold text-slate-700">${escapeHtml(it.nome)}${detalhe}</td>
+            <td class="py-1 px-1 text-right tabular-nums text-[10.5px] text-slate-500">${formatarMoeda(it.valor)}</td>
+            <td class="py-1 px-1 text-right tabular-nums text-[10.5px] font-extrabold text-fuchsia-700">${formatarMoeda(it.devido)}</td>
           `;
           tbody.appendChild(tr);
         });
@@ -2604,27 +2605,27 @@
       const caixa = document.getElementById('modal-login-caixa');
       if (caixa) {
         caixa.innerHTML =
-          '<div class="flex justify-between items-center border-b border-slate-100 pb-3">' +
+          '<div class="flex justify-between items-center border-b border-slate-100 pb-2.5">' +
             '<div>' +
-              '<h3 id="titulo-login" class="font-black text-base text-slate-800">Entrar</h3>' +
-              '<p id="desc-login" class="text-[10px] text-slate-500 mt-0.5">Acesse para sincronizar entre aparelhos.</p>' +
+              '<h3 id="titulo-login" class="font-black text-[15px] text-slate-800">Entrar</h3>' +
+              '<p id="desc-login" class="text-[9.5px] text-slate-500 mt-0.5">Acesse para sincronizar entre aparelhos.</p>' +
             '</div>' +
             '<button type="button" onclick="fecharModalLogin()" class="btn-ico">✕</button>' +
           '</div>' +
-          '<div id="login-erro" class="hidden bg-red-50 border border-red-200 text-red-700 text-[11px] rounded-xl px-3 py-2 leading-relaxed"></div>' +
-          '<div class="space-y-1.5">' +
-            '<label for="login-email" class="block text-[9px] font-extrabold uppercase text-slate-400 tracking-widest">E-mail</label>' +
+          '<div id="login-erro" class="hidden bg-red-50 border border-red-200 text-red-700 text-[10.5px] rounded-lg px-2.5 py-1.5 leading-relaxed"></div>' +
+          '<div class="space-y-1">' +
+            '<label for="login-email" class="block text-[8.5px] font-extrabold uppercase text-slate-400 tracking-widest">E-mail</label>' +
             '<input type="email" id="login-email" name="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" class="inp">' +
           '</div>' +
-          '<div class="space-y-1.5">' +
-            '<label for="login-senha" class="block text-[9px] font-extrabold uppercase text-slate-400 tracking-widest">Senha</label>' +
+          '<div class="space-y-1">' +
+            '<label for="login-senha" class="block text-[8.5px] font-extrabold uppercase text-slate-400 tracking-widest">Senha</label>' +
             '<input type="password" id="login-senha" name="senha" autocomplete="current-password" placeholder="mínimo 6 caracteres" class="inp">' +
           '</div>' +
-          '<div class="flex gap-2 pt-1">' +
-            '<button type="button" onclick="fecharModalLogin()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-xl text-[11px] transition">Cancelar</button>' +
-            '<button type="button" id="btn-login-acao" onclick="executarLogin()" class="flex-1 py-2 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-xl text-[11px] transition">Entrar</button>' +
+          '<div class="flex gap-1.5 pt-0.5">' +
+            '<button type="button" onclick="fecharModalLogin()" class="flex-1 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-lg text-[10.5px] transition">Cancelar</button>' +
+            '<button type="button" id="btn-login-acao" onclick="executarLogin()" class="flex-1 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-lg text-[10.5px] transition">Entrar</button>' +
           '</div>' +
-          '<button type="button" id="btn-login-alternar" onclick="alternarModoLogin()" data-modo="entrar" class="w-full py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-extrabold rounded-xl text-[11px] transition">Criar uma conta</button>';
+          '<button type="button" id="btn-login-alternar" onclick="alternarModoLogin()" data-modo="entrar" class="w-full py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-extrabold rounded-lg text-[10.5px] transition">Criar uma conta</button>';
       }
       const modal = document.getElementById('modal-login');
       if (modal) modal.classList.remove('hidden');
