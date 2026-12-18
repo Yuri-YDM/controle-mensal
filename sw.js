@@ -1,5 +1,5 @@
 // sw.js — troque a VERSAO a cada publicação
-const VERSAO = 'v18';
+const VERSAO = 'v19';
 const CACHE = `controle-geral-${VERSAO}`;
 const ESSENCIAIS = ['./', './index.html', './manifest.json', './icon.svg'];
 
