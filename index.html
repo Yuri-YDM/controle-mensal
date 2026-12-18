@@ -353,7 +353,7 @@
       <div class="flex items-center gap-1.5 flex-wrap">
         <div class="flex items-center bg-slate-800/80 border border-slate-700 rounded-xl px-2 py-1">
           <span class="text-[10px] text-slate-400 font-semibold mr-1.5 hidden sm:inline uppercase tracking-wide">Ano</span>
-          <select id="seletor-ano" onchange="alterarAno(this.value)" class="bg-transparent text-amber-300 font-extrabold text-xs outline-none cursor-pointer">
+          <select id="seletor-ano" name="ano" onchange="alterarAno(this.value)" class="bg-transparent text-amber-300 font-extrabold text-xs outline-none cursor-pointer">
           </select>
         </div>
         <button onclick="alternarTema()" id="btn-tema" class="w-8 h-8 bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-amber-300 rounded-xl text-sm font-bold flex items-center justify-center transition border border-slate-700" title="Tema escuro" aria-label="Alternar tema">☾</button>
@@ -429,7 +429,7 @@
           <p id="evolucao-resumo" class="text-[11px] text-slate-500 mt-0.5 leading-snug">Geral · média R$ 0,00/mês</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <select id="seletor-grafico" onchange="alterarGrafico(this.value)" aria-label="Grupo do gráfico">
+          <select id="seletor-grafico" name="grafico" onchange="alterarGrafico(this.value)" aria-label="Grupo do gráfico">
             <option value="total">Pagar × receber</option>
             <option value="casa">Casa</option>
             <option value="diversos">Diversos</option>
@@ -678,7 +678,7 @@
           <p id="rec-aline-falta" class="text-[11px] font-extrabold tabular-nums text-fuchsia-900 shrink-0">—</p>
         </div>
         <div class="flex items-center gap-1.5">
-          <input id="rec-aline-input" type="number" step="0.01" inputmode="decimal" oninput="onInputRecebido('aline', this.value)" placeholder="0,00" class="inp inp-num flex-1" aria-label="Valor recebido da Aline">
+          <input id="rec-aline-input" name="recebido-aline" type="number" step="0.01" inputmode="decimal" autocomplete="off" oninput="onInputRecebido('aline', this.value)" placeholder="0,00" class="inp inp-num flex-1" aria-label="Valor recebido da Aline">
           <button onclick="marcarRecebidoTudo('aline')" class="shrink-0 bg-fuchsia-600 hover:bg-fuchsia-700 active:scale-95 text-white text-[10px] font-extrabold px-3 py-2 rounded-xl transition">Receber tudo</button>
           <button onclick="limparRecebido('aline')" class="btn-ico perigo shrink-0" title="Limpar recebimento" aria-label="Limpar recebimento">✕</button>
         </div>
@@ -784,7 +784,7 @@
           <p id="rec-mae-falta" class="text-[11px] font-extrabold tabular-nums text-purple-900 shrink-0">—</p>
         </div>
         <div class="flex items-center gap-1.5">
-          <input id="rec-mae-input" type="number" step="0.01" inputmode="decimal" oninput="onInputRecebido('mae', this.value)" placeholder="0,00" class="inp inp-num flex-1" aria-label="Valor recebido da mãe">
+          <input id="rec-mae-input" name="recebido-mae" type="number" step="0.01" inputmode="decimal" autocomplete="off" oninput="onInputRecebido('mae', this.value)" placeholder="0,00" class="inp inp-num flex-1" aria-label="Valor recebido da mãe">
           <button onclick="marcarRecebidoTudo('mae')" class="shrink-0 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white text-[10px] font-extrabold px-3 py-2 rounded-xl transition">Receber tudo</button>
           <button onclick="limparRecebido('mae')" class="btn-ico perigo shrink-0" title="Limpar recebimento" aria-label="Limpar recebimento">✕</button>
         </div>
@@ -828,7 +828,7 @@
           <p id="rec-tales-falta" class="text-[11px] font-extrabold tabular-nums text-indigo-900 shrink-0">—</p>
         </div>
         <div class="flex items-center gap-1.5">
-          <input id="rec-tales-input" type="number" step="0.01" inputmode="decimal" oninput="onInputRecebido('tales', this.value)" placeholder="0,00" class="inp inp-num flex-1" aria-label="Valor recebido do Tales">
+          <input id="rec-tales-input" name="recebido-tales" type="number" step="0.01" inputmode="decimal" autocomplete="off" oninput="onInputRecebido('tales', this.value)" placeholder="0,00" class="inp inp-num flex-1" aria-label="Valor recebido do Tales">
           <button onclick="marcarRecebidoTudo('tales')" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-[10px] font-extrabold px-3 py-2 rounded-xl transition">Receber tudo</button>
           <button onclick="limparRecebido('tales')" class="btn-ico perigo shrink-0" title="Limpar recebimento" aria-label="Limpar recebimento">✕</button>
         </div>
@@ -859,7 +859,7 @@
         </button>
         <label class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 rounded-xl font-extrabold text-[11px] flex items-center justify-center cursor-pointer transition">
           Importar backup
-          <input type="file" id="arquivo-importar" accept=".json" onchange="importarDados(event)" class="hidden">
+          <input type="file" id="arquivo-importar" name="arquivo-backup" accept=".json" onchange="importarDados(event)" class="hidden">
         </label>
       </div>
       <div class="border-t border-slate-100 pt-3 space-y-2">
@@ -901,12 +901,12 @@
       </div>
       <div id="login-erro" class="hidden bg-red-50 border border-red-200 text-red-700 text-[11px] rounded-xl px-3 py-2 leading-relaxed"></div>
       <div class="space-y-1.5">
-        <label class="block text-[9px] font-extrabold uppercase text-slate-400 tracking-widest">E-mail</label>
-        <input type="email" id="login-email" autocomplete="email" inputmode="email" placeholder="seu@email.com" class="inp">
+        <label for="login-email" class="block text-[9px] font-extrabold uppercase text-slate-400 tracking-widest">E-mail</label>
+        <input type="email" id="login-email" name="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" class="inp">
       </div>
       <div class="space-y-1.5">
-        <label class="block text-[9px] font-extrabold uppercase text-slate-400 tracking-widest">Senha</label>
-        <input type="password" id="login-senha" autocomplete="current-password" placeholder="mínimo 6 caracteres" class="inp">
+        <label for="login-senha" class="block text-[9px] font-extrabold uppercase text-slate-400 tracking-widest">Senha</label>
+        <input type="password" id="login-senha" name="senha" autocomplete="current-password" placeholder="mínimo 6 caracteres" class="inp">
       </div>
       <div class="flex gap-2 pt-1">
         <button onclick="fecharModalLogin()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-xl text-[11px] transition">
@@ -941,7 +941,7 @@
     <span id="toast-message">Notificação</span>
   </div>
   <script>
-    const VERSAO_APP = 'v12';
+    const VERSAO_APP = 'v13';
     const MESES = [
       { id: '0', nome: 'JANEIRO', proximo: 'FEVEREIRO' },
       { id: '1', nome: 'FEVEREIRO', proximo: 'MARÇO' },
@@ -1127,8 +1127,6 @@
     function getChaveMes(ano, mesIdx) {
       return `${ano}-${mesIdx}`;
     }
-    // ARITMÉTICA DE MÊS/ANO — usada pela herança de itens recorrentes.
-    // Estava faltando na versão anterior e travava a inicialização inteira.
     function shiftMes(ano, mes, delta) {
       const t = ano * 12 + mes + delta;
       return { ano: Math.floor(t / 12), mes: ((t % 12) + 12) % 12 };
@@ -1748,9 +1746,9 @@
     function renderizarTodasAbas() {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       renderTabelaSimples('casa', est.casa, (item, idx) => `
-        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('casa', ${idx}, 'quem', this.value)" placeholder="Ex: Água" class="inp"></td>
-        <td class="py-1 px-1"><input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('casa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('casa', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-1 px-1"><input type="text" name="casa-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('casa', ${idx}, 'quem', this.value)" placeholder="Ex: Água" class="inp"></td>
+        <td class="py-1 px-1"><input type="number" name="casa-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('casa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1"><input type="text" name="casa-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('casa', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
         <td class="py-1 px-1 text-right"><span class="badge-res inline-flex rounded-lg bg-emerald-50 text-emerald-700 font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
         <td class="py-1 px-1">
           <div class="flex items-center justify-end gap-0.5">
@@ -1762,10 +1760,10 @@
       renderTabelaSimples('diversos', est.diversos, (item, idx) => {
         const isDiv = String(item.dividir || '').includes('/2');
         return `
-          <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('diversos', ${idx}, 'quem', this.value)" placeholder="Ex: Pai" class="inp"></td>
-          <td class="py-1 px-1"><input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('diversos', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-          <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('diversos', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
-          <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.dividir||'')}" oninput="onChangeDividir('diversos', ${idx}, this.value, this)" placeholder="/2" class="inp text-blue-700 font-extrabold text-center"></td>
+          <td class="py-1 px-1"><input type="text" name="div-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('diversos', ${idx}, 'quem', this.value)" placeholder="Ex: Pai" class="inp"></td>
+          <td class="py-1 px-1"><input type="number" name="div-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('diversos', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+          <td class="py-1 px-1"><input type="text" name="div-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('diversos', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+          <td class="py-1 px-1"><input type="text" name="div-metade-${idx}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" maxlength="3" value="${escapeHtml(item.dividir||'')}" oninput="onChangeDividir('diversos', ${idx}, this.value, this)" placeholder="/2" class="inp text-blue-700 font-extrabold text-center"></td>
           <td class="py-1 px-1 text-right"><span class="badge-res inline-flex rounded-lg ${isDiv ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'} font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda(resultadoDiversos(item))}</span></td>
           <td class="py-1 px-1">
             <div class="flex items-center justify-end gap-0.5">
@@ -1776,8 +1774,8 @@
         `;
       });
       renderTabelaSimples('parcelaCasa', est.parcelaCasa, (item, idx) => `
-        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.parcela||'')}" oninput="onChangeParcelaCasa(${idx}, this.value)" placeholder="56/180" class="inp font-extrabold text-slate-700"></td>
-        <td class="py-1 px-1"><input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('parcelaCasa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1"><input type="text" name="parcela-${idx}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" maxlength="8" value="${escapeHtml(item.parcela||'')}" oninput="onChangeParcelaCasa(${idx}, this.value)" placeholder="56/180" class="inp font-extrabold text-slate-700"></td>
+        <td class="py-1 px-1"><input type="number" name="parcela-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('parcelaCasa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
         <td class="py-1 px-1 text-right"><span class="badge-res inline-flex rounded-lg bg-emerald-50 text-emerald-700 font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
         <td class="py-1 px-1">
           <div class="flex items-center justify-end gap-0.5">
@@ -1788,9 +1786,9 @@
       `);
       SUBS_CARTAO.forEach((k) => renderSubCartao(k, (est.cartoes || {})[k]));
       renderTabelaSimples('aline', est.aline, (item, idx) => `
-        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('aline', ${idx}, 'quem', this.value)" placeholder="Ex: Empréstimo" class="inp"></td>
-        <td class="py-1 px-1"><input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('aline', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('aline', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-1 px-1"><input type="text" name="aline-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('aline', ${idx}, 'quem', this.value)" placeholder="Ex: Empréstimo" class="inp"></td>
+        <td class="py-1 px-1"><input type="number" name="aline-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('aline', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1"><input type="text" name="aline-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('aline', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
         <td class="py-1 px-1">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('aline', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
@@ -1799,9 +1797,9 @@
         </td>
       `);
       renderTabelaSimples('mae', est.mae, (item, idx) => `
-        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('mae', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
-        <td class="py-1 px-1"><input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('mae', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('mae', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-1 px-1"><input type="text" name="mae-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('mae', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
+        <td class="py-1 px-1"><input type="number" name="mae-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('mae', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1"><input type="text" name="mae-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('mae', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
         <td class="py-1 px-1">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('mae', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
@@ -1810,9 +1808,9 @@
         </td>
       `);
       renderTabelaSimples('tales', est.tales, (item, idx) => `
-        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('tales', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
-        <td class="py-1 px-1"><input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('tales', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
-        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('tales', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-1 px-1"><input type="text" name="tales-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem)}" oninput="onChangeItem('tales', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
+        <td class="py-1 px-1"><input type="number" name="tales-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('tales', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1"><input type="text" name="tales-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('tales', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
         <td class="py-1 px-1">
           <div class="flex items-center justify-end gap-0.5">
             <button onclick="duplicarItem('tales', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
@@ -1848,9 +1846,9 @@
         const div = document.createElement('div');
         div.className = 'flex items-center gap-1.5';
         div.innerHTML = `
-          <input type="text" value="${escapeHtml(item.quem||'')}" oninput="onChangeSubCartao('${chaveSub}', ${idx}, 'quem', this.value)" placeholder="Quem / O que" class="inp flex-1">
-          <input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeSubCartaoVal('${chaveSub}', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num w-20">
-          <input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeSubCartaoPropagado('${chaveSub}', ${idx}, 'vezes', this.value)" placeholder="Vezes" class="inp w-16 text-slate-500">
+          <input type="text" name="${chaveSub}-quem-${idx}" autocomplete="off" autocapitalize="sentences" spellcheck="false" value="${escapeHtml(item.quem||'')}" oninput="onChangeSubCartao('${chaveSub}', ${idx}, 'quem', this.value)" placeholder="Quem / O que" class="inp flex-1">
+          <input type="number" name="${chaveSub}-valor-${idx}" autocomplete="off" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeSubCartaoVal('${chaveSub}', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num w-20">
+          <input type="text" name="${chaveSub}-vezes-${idx}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escapeHtml(item.vezes||'')}" oninput="onChangeSubCartaoPropagado('${chaveSub}', ${idx}, 'vezes', this.value)" placeholder="Vezes" class="inp w-16 text-slate-500">
           <button onclick="duplicarSubCartao('${chaveSub}', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
           <button onclick="removerSubCartao('${chaveSub}', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
         `;
@@ -1926,12 +1924,17 @@
         atualizarTotaisGerais();
       }
     }
+    // Só dígitos e barra são aceitos no campo DIVIDIR. Se o preenchimento
+    // automático do navegador inserir algo, o texto é limpo aqui.
     function onChangeDividir(aba, idx, val, inputEl) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est[aba] && est[aba][idx]) {
-        est[aba][idx].dividir = val;
+        const bruto = String(val == null ? '' : val);
+        const limpo = bruto.replace(/[^0-9/]/g, '').slice(0, 3);
+        if (limpo !== bruto && inputEl) inputEl.value = limpo;
+        est[aba][idx].dividir = limpo;
         salvarDadosStorage();
-        const tr = inputEl.closest('tr');
+        const tr = inputEl ? inputEl.closest('tr') : null;
         if (tr) {
           const badge = tr.querySelector('.badge-res');
           if (badge) badge.innerText = formatarMoeda(resultadoDiversos(est[aba][idx]));
