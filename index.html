@@ -4,17 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Controle Financeiro Geral</title>
-  <!-- Tailwind CSS CDN -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="manifest.json">
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fontes Google Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * {
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #f1f5f9;
+      background-image:
+        radial-gradient(900px 420px at 50% -8%, #e2e8f0 0%, rgba(226,232,240,0) 62%),
+        radial-gradient(700px 320px at 100% 0%, #ede9fe 0%, rgba(237,233,254,0) 55%);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      transition: background-color .25s ease, color .25s ease;
     }
     .scrollbar-none::-webkit-scrollbar {
       display: none;
@@ -23,442 +35,910 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    .custom-shadow {
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+    #lista-meses {
+      scroll-snap-type: x proximity;
+    }
+    .mes-pill {
+      scroll-snap-align: center;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1.4rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 18px 40px -30px rgba(15, 23, 42, .55);
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+    .card-lift {
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 2px 4px rgba(15, 23, 42, .05), 0 26px 50px -32px rgba(15, 23, 42, .6);
+    }
+    .inp {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: .6rem;
+      padding: .42rem .55rem;
+      font-size: .78rem;
+      color: #0f172a;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+      outline: none;
+    }
+    .inp:focus {
+      background: #ffffff;
+      border-color: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, .16);
+    }
+    .inp-num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .btn-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: .5rem;
+      border: 1px solid transparent;
+      color: #94a3b8;
+      background: transparent;
+      transition: all .15s ease;
+      font-size: 12px;
+      line-height: 1;
+    }
+    .btn-ico:hover {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #e2e8f0;
+    }
+    .btn-ico.perigo:hover {
+      background: #fef2f2;
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+      flex: 0 0 auto;
+    }
+    .fade-up {
+      animation: fadeUp .32s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-soft {
+      animation: pulseSoft 1.4s ease-in-out infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .35; }
+    }
+    .tab-btn {
+      transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .linha-item {
+      transition: background-color .15s ease;
+    }
+    .linha-item:hover {
+      background-color: #f8fafc;
+    }
+    .modal-anim {
+      animation: modalIn .22s ease both;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #seletor-grafico {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      font-weight: 800;
+      font-size: 10px;
+      border-radius: .55rem;
+      padding: .35rem .45rem;
+      outline: none;
+      cursor: pointer;
+      transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+    }
+    .graf-grid {
+      stroke: #e2e8f0;
+    }
+    .graf-toque {
+      cursor: pointer;
+    }
+    /* ---------- MODO ESCURO ---------- */
+    html.escuro body {
+      background-color: #0b1220;
+      background-image:
+        radial-gradient(900px 420px at 50% -8%, #16233a 0%, rgba(22, 35, 58, 0) 62%),
+        radial-gradient(700px 320px at 100% 0%, #221c53 0%, rgba(34, 28, 83, 0) 55%);
+      color: #e2e8f0;
+    }
+    html.escuro .card {
+      background: #101a2b;
+      border-color: #1e293b;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 40px -30px rgba(0, 0, 0, .9);
+    }
+    html.escuro .card-lift:hover {
+      border-color: #334155;
+    }
+    html.escuro .graf-grid {
+      stroke: #1e293b;
+    }
+    html.escuro .inp {
+      background: #0d1526;
+      border-color: #243044;
+      color: #e2e8f0;
+    }
+    html.escuro .inp::placeholder {
+      color: #475569;
+    }
+    html.escuro .inp:focus {
+      background: #0f1a2b;
+      border-color: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, .14);
+    }
+    html.escuro .btn-ico {
+      color: #64748b;
+    }
+    html.escuro .btn-ico:hover {
+      background: #1e293b;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+    html.escuro .btn-ico.perigo:hover {
+      background: rgba(127, 29, 29, .35);
+      color: #fca5a5;
+      border-color: rgba(185, 28, 28, .5);
+    }
+    html.escuro .linha-item:hover {
+      background-color: #16223a;
+    }
+    html.escuro #seletor-grafico {
+      background: #0d1526;
+      border-color: #243044;
+      color: #cbd5e1;
+    }
+    html.escuro .bg-white {
+      background-color: #101a2b !important;
+    }
+    html.escuro .bg-white\/60 {
+      background-color: rgba(30, 41, 59, .6) !important;
+    }
+    html.escuro .bg-slate-50 {
+      background-color: #0d1526 !important;
+    }
+    html.escuro .bg-slate-100 {
+      background-color: #16233a !important;
+    }
+    html.escuro .bg-slate-200,
+    html.escuro .bg-slate-200\/80 {
+      background-color: #1e293b !important;
+    }
+    html.escuro .text-slate-800,
+    html.escuro .text-slate-700 {
+      color: #e2e8f0 !important;
+    }
+    html.escuro .text-slate-600,
+    html.escuro .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    html.escuro .text-slate-400 {
+      color: #64748b !important;
+    }
+    html.escuro .text-red-600 {
+      color: #f87171 !important;
+    }
+    html.escuro .border-slate-200,
+    html.escuro .border-slate-100 {
+      border-color: #1e293b !important;
+    }
+    html.escuro .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #1a2436 !important;
+    }
+    html.escuro .bg-emerald-50 {
+      background-color: #0c2a22 !important;
+    }
+    html.escuro .border-emerald-200 {
+      border-color: #17614a !important;
+    }
+    html.escuro .text-emerald-900 {
+      color: #a7f3d0 !important;
+    }
+    html.escuro .text-emerald-700,
+    html.escuro .text-emerald-800 {
+      color: #6ee7b7 !important;
+    }
+    html.escuro .bg-blue-50 {
+      background-color: #0d2135 !important;
+    }
+    html.escuro .border-blue-200 {
+      border-color: #1e4a6d !important;
+    }
+    html.escuro .text-blue-900 {
+      color: #bfdbfe !important;
+    }
+    html.escuro .text-blue-700 {
+      color: #93c5fd !important;
+    }
+    html.escuro .bg-violet-50 {
+      background-color: #191533 !important;
+    }
+    html.escuro .border-violet-200 {
+      border-color: #4c3f7a !important;
+    }
+    html.escuro .text-violet-900 {
+      color: #ddd6fe !important;
+    }
+    html.escuro .bg-purple-50 {
+      background-color: #1a1430 !important;
+    }
+    html.escuro .border-purple-200 {
+      border-color: #4c3575 !important;
+    }
+    html.escuro .text-purple-900 {
+      color: #e9d5ff !important;
+    }
+    html.escuro .bg-indigo-50 {
+      background-color: #151a3a !important;
+    }
+    html.escuro .border-indigo-200 {
+      border-color: #3f4a8a !important;
+    }
+    html.escuro .text-indigo-900 {
+      color: #c7d2fe !important;
+    }
+    html.escuro .bg-fuchsia-50 {
+      background-color: #2a0f2e !important;
+    }
+    html.escuro .border-fuchsia-200 {
+      border-color: #7a2b7f !important;
+    }
+    html.escuro .text-fuchsia-900 {
+      color: #f5d0fe !important;
+    }
+    html.escuro .text-fuchsia-700,
+    html.escuro .text-fuchsia-800 {
+      color: #f0abfc !important;
+    }
+    html.escuro .bg-fuchsia-50\/70 {
+      background-color: rgba(42, 15, 46, .7) !important;
+    }
+    html.escuro .bg-amber-50 {
+      background-color: #2a1f08 !important;
+    }
+    html.escuro .text-amber-800 {
+      color: #fcd34d !important;
+    }
+    html.escuro .bg-red-50 {
+      background-color: #2a1013 !important;
+    }
+    html.escuro .bg-sky-50 {
+      background-color: #0b2233 !important;
+    }
+    html.escuro .text-sky-800 {
+      color: #7dd3fc !important;
     }
   </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('controle_financeiro_geral_tema') === 'escuro') {
+          document.documentElement.classList.add('escuro');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen pb-20 antialiased selection:bg-red-500 selection:text-white">
-
-  <!-- CABEÇALHO FIXO NAVEGÁVEL -->
-  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      
-      <!-- TÍTULO E VENCIMENTO -->
-      <div>
-        <h1 class="font-extrabold text-base sm:text-lg leading-tight text-slate-100 tracking-tight">
+<body class="text-slate-800 min-h-screen pb-28 sm:pb-10 antialiased selection:bg-red-500 selection:text-white">
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-lg shadow-slate-900/20">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="font-black text-base sm:text-lg leading-tight text-slate-50 tracking-tight">
           Controle Financeiro Geral
         </h1>
-        <p id="subtitulo-vencimento" class="text-xs text-red-400 font-extrabold tracking-wide uppercase mt-0.5">
+        <p id="subtitulo-vencimento" class="text-[10px] text-red-400 font-extrabold tracking-widest uppercase mt-0.5">
           MÊS JANEIRO - VENCIMENTO MÊS FEVEREIRO
         </p>
       </div>
-      
-      <!-- SELETOR DE ANO & BOTÕES DE AÇÃO -->
-      <div class="flex items-center gap-2">
-        <div class="flex items-center bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1">
-          <span class="text-xs text-slate-400 font-medium mr-1.5 hidden sm:inline">Ano:</span>
-          <select id="seletor-ano" onchange="alterarAno(this.value)" class="bg-transparent text-amber-300 font-bold text-xs outline-none cursor-pointer">
-            <!-- Anos 2025 a 2035 via JS -->
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <div class="flex items-center bg-slate-800/80 border border-slate-700 rounded-xl px-2 py-1">
+          <span class="text-[10px] text-slate-400 font-semibold mr-1.5 hidden sm:inline uppercase tracking-wide">Ano</span>
+          <select id="seletor-ano" onchange="alterarAno(this.value)" class="bg-transparent text-amber-300 font-extrabold text-xs outline-none cursor-pointer">
           </select>
         </div>
-
-        <button onclick="solicitarLimpezaMes()" class="px-2.5 py-1.5 bg-red-950/70 hover:bg-red-900 active:scale-95 text-red-200 rounded-xl text-xs font-semibold flex items-center gap-1 transition border border-red-800/80" title="Limpar mês atual">
+        <button onclick="alternarTema()" id="btn-tema" class="w-8 h-8 bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-amber-300 rounded-xl text-sm font-bold flex items-center justify-center transition border border-slate-700" title="Tema escuro" aria-label="Alternar tema">☾</button>
+        <button onclick="aoClicarSincronizar()" id="btn-sync" class="px-2.5 py-1.5 bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-slate-200 rounded-xl text-[11px] font-bold flex items-center gap-1.5 transition border border-slate-700" title="Sincronização">
+          <span id="sync-dot" class="dot bg-slate-500"></span>
+          <span id="sync-label">Local</span>
+        </button>
+        <button onclick="solicitarLimpezaMes()" class="px-2.5 py-1.5 bg-red-950/70 hover:bg-red-900 active:scale-95 text-red-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition border border-red-800/80" title="Limpar mês atual">
           <span>Limpar Mês</span>
         </button>
-
-        <button onclick="abrirModalBackup()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 rounded-xl text-xs font-semibold transition border border-slate-700" title="Backup / Dados">
+        <button onclick="abrirModalBackup()" class="px-2.5 py-1.5 bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-slate-200 rounded-xl text-[11px] font-bold transition border border-slate-700" title="Backup / Dados">
           <span>Backup</span>
         </button>
       </div>
     </div>
-
-    <!-- SELETOR DE MESES COM SCROLL AUTOMÁTICO PARA GARANTIR DEZEMBRO -->
     <div class="bg-slate-800/95 border-t border-slate-700/60 backdrop-blur-sm">
       <div class="max-w-7xl mx-auto px-1 flex items-center justify-between gap-1">
         <button onclick="mudarMesRelativo(-1)" class="p-2 text-slate-400 hover:text-white active:scale-95 transition font-bold text-sm shrink-0">◄</button>
         <div id="lista-meses" class="flex overflow-x-auto scrollbar-none py-2 gap-1.5 px-1 items-center flex-nowrap scroll-smooth w-full">
-          <!-- Botões dos 12 Meses via JS -->
         </div>
         <button onclick="mudarMesRelativo(1)" class="p-2 text-slate-400 hover:text-white active:scale-95 transition font-bold text-sm shrink-0">►</button>
       </div>
     </div>
   </header>
-
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 mt-4 space-y-5">
-
-    <!-- CABEÇALHO DO MÊS E VENCIMENTO -->
-    <section class="bg-white rounded-2xl p-4 border border-slate-200 custom-shadow flex flex-col sm:flex-row justify-between items-center gap-2">
-      <div>
-        <h2 id="titulo-mes-cabecalho" class="text-base sm:text-lg font-black text-slate-800 uppercase tracking-tight">
-          MÊS JANEIRO, VENCIMENTO MÊS FEVEREIRO
-        </h2>
-      </div>
-      <div class="text-xs text-slate-500 font-medium">
-        Exercício: <strong id="ano-exercicio-tag" class="text-slate-800 font-bold">2026</strong>
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 mt-4 space-y-4">
+    <section class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-xl shadow-slate-900/25 fade-up">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="min-w-0">
+          <p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-slate-400">Total a pagar no mês</p>
+          <p id="resumo-total-mes" class="text-2xl sm:text-3xl font-black tabular-nums leading-tight mt-0.5">R$ 0,00</p>
+          <p id="resumo-vencimento" class="text-[11px] text-amber-300 font-bold mt-1">Vence em —</p>
+          <p class="text-[10px] text-slate-400 mt-1.5 leading-snug">
+            A receber: <span id="resumo-aline" class="font-bold tabular-nums text-fuchsia-300">Aline R$ 0,00</span> ·
+            <span id="resumo-mae" class="font-bold tabular-nums">Mãe R$ 0,00</span> ·
+            <span id="resumo-tales" class="font-bold tabular-nums">Tales R$ 0,00</span>
+          </p>
+          <p id="resumo-areceber" class="text-[11px] font-extrabold text-sky-300 mt-1 tabular-nums">Total a receber R$ 0,00</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="relative w-20 h-20 shrink-0">
+            <div id="resumo-donut" class="w-20 h-20 rounded-full transition-all duration-500" style="background:conic-gradient(#e2e8f0 0 100%)"></div>
+            <div class="absolute inset-[9px] rounded-full bg-slate-900"></div>
+          </div>
+          <div class="space-y-1 min-w-[152px]">
+            <div class="flex items-center gap-2 text-[10px]">
+              <span class="dot bg-emerald-400"></span>
+              <span class="text-slate-300 flex-1">Casa</span>
+              <span id="resumo-casa" class="font-bold tabular-nums">R$ 0,00</span>
+            </div>
+            <div class="flex items-center gap-2 text-[10px]">
+              <span class="dot bg-blue-400"></span>
+              <span class="text-slate-300 flex-1">Diversos</span>
+              <span id="resumo-diversos" class="font-bold tabular-nums">R$ 0,00</span>
+            </div>
+            <div class="flex items-center gap-2 text-[10px]">
+              <span class="dot bg-violet-400"></span>
+              <span class="text-slate-300 flex-1">Parcela</span>
+              <span id="resumo-parcela" class="font-bold tabular-nums">R$ 0,00</span>
+            </div>
+            <div class="flex items-center gap-2 text-[10px]">
+              <span class="dot bg-amber-400"></span>
+              <span class="text-slate-300 flex-1">Cartões</span>
+              <span id="resumo-cartoes" class="font-bold tabular-nums">R$ 0,00</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- GUIAS COM TÍTULOS EM VERMELHO (SEM A PALAVRA "ABA" E SEM EMOJIS) -->
-    <nav class="flex overflow-x-auto scrollbar-none gap-2 border-b border-slate-200 pb-2">
-      <button onclick="alternarAba('casa')" id="tab-btn-casa" class="aba-btn px-4 py-2.5 rounded-2xl font-extrabold text-sm text-red-600 bg-white border border-red-200 shadow-sm whitespace-nowrap transition">
-        CASA
+    <section class="card p-4 sm:p-5 space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <h2 class="text-[10px] font-black uppercase tracking-[.18em] text-slate-400">Tendência do ano</h2>
+          <p id="evolucao-resumo" class="text-[11px] text-slate-500 mt-0.5 leading-snug">Geral · média R$ 0,00/mês</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <select id="seletor-grafico" onchange="alterarGrafico(this.value)" aria-label="Grupo do gráfico">
+            <option value="total">Pagar × receber</option>
+            <option value="casa">Casa</option>
+            <option value="diversos">Diversos</option>
+            <option value="parcela">Parcela</option>
+            <option value="cartoes">Cartões</option>
+            <option value="aline">A receber Aline</option>
+            <option value="outros">Mãe + Tales</option>
+            <option value="aReceber">A receber total</option>
+          </select>
+          <button onclick="alternarEvolucao()" id="btn-evolucao" class="btn-ico" title="Mostrar ou ocultar o gráfico">−</button>
+        </div>
+      </div>
+      <div id="evolucao-corpo">
+        <div id="evolucao-grafico"></div>
+        <p class="text-[9px] text-slate-400 mt-1.5 leading-snug">
+          Linha cheia = valor do mês · tracejado = média dos 12 meses · toque em um mês para abrir os lançamentos dele.
+        </p>
+      </div>
+    </section>
+    <nav class="flex overflow-x-auto scrollbar-none gap-1.5 pb-1">
+      <button onclick="alternarAba('casa')" id="tab-btn-casa" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white text-red-600 border border-red-200 shadow-sm">
+        CASA<span id="badge-casa" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
       </button>
-      <button onclick="alternarAba('diversos')" id="tab-btn-diversos" class="aba-btn px-4 py-2.5 rounded-2xl font-extrabold text-sm text-red-600 bg-slate-200/80 hover:bg-white whitespace-nowrap transition">
-        DIVERSOS
+      <button onclick="alternarAba('diversos')" id="tab-btn-diversos" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
+        DIVERSOS<span id="badge-diversos" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
       </button>
-      <button onclick="alternarAba('parcelaCasa')" id="tab-btn-parcelaCasa" class="aba-btn px-4 py-2.5 rounded-2xl font-extrabold text-sm text-red-600 bg-slate-200/80 hover:bg-white whitespace-nowrap transition">
-        PARCELA DA CASA
+      <button onclick="alternarAba('parcelaCasa')" id="tab-btn-parcelaCasa" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
+        PARCELA DA CASA<span id="badge-parcelaCasa" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
       </button>
-      <button onclick="alternarAba('cartoes')" id="tab-btn-cartoes" class="aba-btn px-4 py-2.5 rounded-2xl font-extrabold text-sm text-red-600 bg-slate-200/80 hover:bg-white whitespace-nowrap transition">
-        CARTÕES
+      <button onclick="alternarAba('cartoes')" id="tab-btn-cartoes" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
+        CARTÕES<span id="badge-cartoes" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
       </button>
-      <button onclick="alternarAba('mae')" id="tab-btn-mae" class="aba-btn px-4 py-2.5 rounded-2xl font-extrabold text-sm text-red-600 bg-slate-200/80 hover:bg-white whitespace-nowrap transition">
-        MÃE
+      <button onclick="alternarAba('aline')" id="tab-btn-aline" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
+        ALINE<span id="badge-aline" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-700">0</span>
       </button>
-      <button onclick="alternarAba('tales')" id="tab-btn-tales" class="aba-btn px-4 py-2.5 rounded-2xl font-extrabold text-sm text-red-600 bg-slate-200/80 hover:bg-white whitespace-nowrap transition">
-        TALES
+      <button onclick="alternarAba('mae')" id="tab-btn-mae" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
+        MÃE<span id="badge-mae" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
+      </button>
+      <button onclick="alternarAba('tales')" id="tab-btn-tales" class="aba-btn tab-btn px-3.5 py-2 rounded-2xl font-extrabold text-[11px] whitespace-nowrap bg-white/60 text-slate-500 border border-slate-200 hover:bg-white">
+        TALES<span id="badge-tales" class="ml-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">0</span>
       </button>
     </nav>
-
-    <!-- CONTEÚDO DAS SEÇÕES -->
-
-    <!-- ========================================================================= -->
-    <!-- 1) CASA -->
-    <!-- ========================================================================= -->
-    <section id="aba-conteudo-casa" class="aba-painel bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 custom-shadow space-y-4">
-      <div class="flex justify-between items-center border-b pb-3">
+    <section id="aba-conteudo-casa" class="aba-painel card p-4 sm:p-5 space-y-3 border-l-4 border-l-emerald-500 fade-up">
+      <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
         <div>
-          <h2 class="text-xl font-black text-red-600 tracking-tight uppercase">
+          <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
             CASA
           </h2>
-          <p class="text-xs text-slate-500">Despesas da casa com divisão por 2 automática</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Despesas da casa com divisão por 2 automática</p>
         </div>
-        <button onclick="adicionarItem('casa')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl shadow transition">
-          + ADICIONAR ITEM
+        <button onclick="adicionarItem('casa')" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-emerald-600/20 transition">
+          + ADICIONAR
         </button>
       </div>
-
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead>
-            <tr class="border-b text-slate-500 uppercase text-[10px]">
-              <th class="py-2 px-1">QUEM / O QUE</th>
-              <th class="py-2 px-1 w-24">VALOR</th>
-              <th class="py-2 px-1 w-20">VEZES</th>
-              <th class="py-2 px-1 w-32 text-emerald-700 font-extrabold">RESULTADO (VALOR / 2)</th>
-              <th class="py-2 px-1 w-8 text-center"></th>
+            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
+              <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
+              <th class="py-2 px-1 w-28 font-extrabold">VALOR</th>
+              <th class="py-2 px-1 w-24 font-extrabold">VEZES</th>
+              <th class="py-2 px-1 w-32 text-right font-extrabold text-emerald-600">VALOR / 2</th>
+              <th class="py-2 px-1 w-16"></th>
             </tr>
           </thead>
           <tbody id="tabela-casa" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
-
-      <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 flex justify-between items-center text-emerald-950 font-bold text-sm">
-        <span>SUBTOTAL CASA (RESULTADO):</span>
-        <span id="subtotal-casa" class="text-base text-emerald-800">R$ 0,00</span>
+      <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 flex justify-between items-center text-emerald-900 font-extrabold text-xs">
+        <span class="uppercase tracking-wide">Sua parte na casa</span>
+        <span id="subtotal-casa" class="text-base tabular-nums">R$ 0,00</span>
       </div>
     </section>
-
-
-    <!-- ========================================================================= -->
-    <!-- 2) DIVERSOS -->
-    <!-- ========================================================================= -->
-    <section id="aba-conteudo-diversos" class="aba-painel hidden bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 custom-shadow space-y-4">
-      <div class="flex justify-between items-center border-b pb-3">
+    <section id="aba-conteudo-diversos" class="aba-painel hidden card p-4 sm:p-5 space-y-3 border-l-4 border-l-blue-500">
+      <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
         <div>
-          <h2 class="text-xl font-black text-red-600 tracking-tight uppercase">
+          <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
             DIVERSOS
           </h2>
-          <p class="text-xs text-slate-500">Com divisão por 2 opcional (se digitado /2 na coluna)</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Divisão por 2 opcional (digite /2 na coluna)</p>
         </div>
-        <button onclick="adicionarItem('diversos')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl shadow transition">
-          + ADICIONAR ITEM
+        <button onclick="adicionarItem('diversos')" class="shrink-0 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-blue-600/20 transition">
+          + ADICIONAR
         </button>
       </div>
-
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead>
-            <tr class="border-b text-slate-500 uppercase text-[10px]">
-              <th class="py-2 px-1">QUEM / O QUE</th>
-              <th class="py-2 px-1 w-24">VALOR</th>
-              <th class="py-2 px-1 w-20">VEZES</th>
-              <th class="py-2 px-1 w-24 text-blue-700 font-bold">DIVIDIR (/2)</th>
-              <th class="py-2 px-1 w-28 text-emerald-700 font-extrabold">RESULTADO</th>
-              <th class="py-2 px-1 w-8 text-center"></th>
+            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
+              <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
+              <th class="py-2 px-1 w-28 font-extrabold">VALOR</th>
+              <th class="py-2 px-1 w-24 font-extrabold">VEZES</th>
+              <th class="py-2 px-1 w-24 font-extrabold text-blue-600">DIVIDIR</th>
+              <th class="py-2 px-1 w-28 text-right font-extrabold text-emerald-600">RESULTADO</th>
+              <th class="py-2 px-1 w-16"></th>
             </tr>
           </thead>
           <tbody id="tabela-diversos" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
-
-      <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 flex justify-between items-center text-emerald-950 font-bold text-sm">
-        <span>SUBTOTAL DIVERSOS:</span>
-        <span id="subtotal-diversos" class="text-base text-emerald-800">R$ 0,00</span>
+      <div class="bg-blue-50 p-3 rounded-2xl border border-blue-200 flex justify-between items-center text-blue-900 font-extrabold text-xs">
+        <span class="uppercase tracking-wide">Sua parte em diversos</span>
+        <span id="subtotal-diversos" class="text-base tabular-nums">R$ 0,00</span>
       </div>
     </section>
-
-
-    <!-- ========================================================================= -->
-    <!-- 3) PARCELA DA CASA -->
-    <!-- ========================================================================= -->
-    <section id="aba-conteudo-parcelaCasa" class="aba-painel hidden bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 custom-shadow space-y-4">
-      <div class="flex justify-between items-center border-b pb-3">
+    <section id="aba-conteudo-parcelaCasa" class="aba-painel hidden card p-4 sm:p-5 space-y-3 border-l-4 border-l-violet-500">
+      <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
         <div>
-          <h2 class="text-xl font-black text-red-600 tracking-tight uppercase">
+          <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
             PARCELA DA CASA
           </h2>
-          <p class="text-xs text-slate-500">Contagem de parcelas avançando mês a mês (Ex: 56/180) e divisão por 2</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Parcelas avançando mês a mês (ex: 56/180) e divisão por 2</p>
         </div>
-        <button onclick="adicionarItem('parcelaCasa')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl shadow transition">
-          + ADICIONAR ITEM
+        <button onclick="adicionarItem('parcelaCasa')" class="shrink-0 bg-violet-600 hover:bg-violet-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-violet-600/20 transition">
+          + ADICIONAR
         </button>
       </div>
-
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead>
-            <tr class="border-b text-slate-500 uppercase text-[10px]">
-              <th class="py-2 px-1 w-36">PARCELA (EX: 56/180)</th>
-              <th class="py-2 px-1 w-28">VALOR</th>
-              <th class="py-2 px-1 w-32 text-emerald-700 font-extrabold">RESULTADO (VALOR / 2)</th>
-              <th class="py-2 px-1 w-8 text-center"></th>
+            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
+              <th class="py-2 px-1 w-40 font-extrabold">PARCELA (EX: 56/180)</th>
+              <th class="py-2 px-1 w-28 font-extrabold">VALOR</th>
+              <th class="py-2 px-1 w-32 text-right font-extrabold text-emerald-600">VALOR / 2</th>
+              <th class="py-2 px-1 w-16"></th>
             </tr>
           </thead>
           <tbody id="tabela-parcelaCasa" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
-
-      <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 flex justify-between items-center text-emerald-950 font-bold text-sm">
-        <span>SUBTOTAL PARCELA DA CASA (RESULTADO):</span>
-        <span id="subtotal-parcelaCasa" class="text-base text-emerald-800">R$ 0,00</span>
+      <div class="bg-violet-50 p-3 rounded-2xl border border-violet-200 flex justify-between items-center text-violet-900 font-extrabold text-xs">
+        <span class="uppercase tracking-wide">Sua parte na parcela</span>
+        <span id="subtotal-parcelaCasa" class="text-base tabular-nums">R$ 0,00</span>
       </div>
     </section>
-
-
-    <!-- ========================================================================= -->
-    <!-- 4) CARTÕES -->
-    <!-- ========================================================================= -->
-    <section id="aba-conteudo-cartoes" class="aba-painel hidden space-y-5">
-      
-      <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-sm">
-        <h2 class="text-xl font-black text-red-600 tracking-tight uppercase">
+    <section id="aba-conteudo-cartoes" class="aba-painel hidden space-y-4">
+      <div class="card p-4 sm:p-5 border-l-4 border-l-amber-500">
+        <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
           CARTÕES DE CRÉDITO
         </h2>
-        <p class="text-xs text-slate-500">Faturas Banco do Brasil, Porto Seguros e PicPay</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">Faturas Banco do Brasil, Porto Seguros e PicPay</p>
+        <p class="text-[10px] text-amber-700 font-bold mt-1.5 leading-snug">
+          A fatura é o valor cheio que sai da sua conta. A parte da Aline não entra no seu total a pagar — ela é cobrada na aba ALINE.
+        </p>
       </div>
-
-      <!-- SEÇÃO BB -->
-      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-blue-200 custom-shadow space-y-3">
-        <div class="bg-blue-900 text-white p-3 rounded-2xl font-bold text-sm flex justify-between items-center">
-          <span>CARTÃO BANCO DO BRASIL (BB)</span>
-          <span id="subtotal-cartao-bb" class="text-amber-300">R$ 0,00</span>
+      <div class="card p-4 sm:p-5 space-y-3 border-l-4 border-l-blue-700">
+        <div class="bg-gradient-to-r from-blue-900 to-blue-800 text-white p-3 rounded-2xl">
+          <div class="flex justify-between items-center">
+            <span class="font-extrabold text-[11px] uppercase tracking-wide">Cartão Banco do Brasil</span>
+            <span id="subtotal-cartao-bb" class="text-amber-300 text-sm font-extrabold tabular-nums">R$ 0,00</span>
+          </div>
+          <p class="text-[9px] text-blue-200 font-bold mt-1">
+            Fatura total · seu <span id="cartao-bb-seu">R$ 0,00</span> · Aline <span id="cartao-bb-aline">R$ 0,00</span>
+          </p>
         </div>
-        
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <!-- YURI BB -->
-          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
-            <div class="flex justify-between items-center border-b pb-1">
-              <span class="font-bold text-xs text-blue-800">YURI (BB)</span>
-              <button onclick="adicionarSubCartao('bbYuri')" class="text-[11px] font-bold text-blue-600 hover:underline">+ Adicionar Item</button>
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2 card-lift">
+            <div class="flex justify-between items-center border-b border-slate-200/70 pb-1.5">
+              <span class="font-extrabold text-[11px] text-blue-800 uppercase tracking-wide">Yuri (BB)</span>
+              <button onclick="adicionarSubCartao('bbYuri')" class="text-[10px] font-extrabold text-blue-600 hover:text-blue-800 transition">+ Adicionar</button>
             </div>
-            <div id="cont-bbYuri"></div>
+            <div id="cont-bbYuri" class="space-y-1"></div>
           </div>
-
-          <!-- ALINE BB -->
-          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
-            <div class="flex justify-between items-center border-b pb-1">
-              <span class="font-bold text-xs text-purple-800">ALINE (BB)</span>
-              <button onclick="adicionarSubCartao('bbAline')" class="text-[11px] font-bold text-purple-600 hover:underline">+ Adicionar Item</button>
+          <div class="bg-fuchsia-50 p-3 rounded-2xl border border-fuchsia-200 space-y-2 card-lift">
+            <div class="flex justify-between items-center border-b border-fuchsia-200 pb-1.5">
+              <span class="font-extrabold text-[11px] text-fuchsia-800 uppercase tracking-wide">Aline (BB) <span class="text-[8px] normal-case font-bold text-fuchsia-600">a receber</span></span>
+              <button onclick="adicionarSubCartao('bbAline')" class="text-[10px] font-extrabold text-fuchsia-700 hover:text-fuchsia-900 transition">+ Adicionar</button>
             </div>
-            <div id="cont-bbAline"></div>
+            <div id="cont-bbAline" class="space-y-1"></div>
           </div>
         </div>
       </div>
-
-      <!-- SEÇÃO PORTO -->
-      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-sky-200 custom-shadow space-y-3">
-        <div class="bg-sky-900 text-white p-3 rounded-2xl font-bold text-sm flex justify-between items-center">
-          <span>CARTÃO PORTO SEGUROS</span>
-          <span id="subtotal-cartao-porto" class="text-cyan-300">R$ 0,00</span>
+      <div class="card p-4 sm:p-5 space-y-3 border-l-4 border-l-sky-600">
+        <div class="bg-gradient-to-r from-sky-900 to-sky-800 text-white p-3 rounded-2xl">
+          <div class="flex justify-between items-center">
+            <span class="font-extrabold text-[11px] uppercase tracking-wide">Cartão Porto Seguros</span>
+            <span id="subtotal-cartao-porto" class="text-cyan-300 text-sm font-extrabold tabular-nums">R$ 0,00</span>
+          </div>
+          <p class="text-[9px] text-sky-200 font-bold mt-1">
+            Fatura total · seu <span id="cartao-porto-seu">R$ 0,00</span> · Aline <span id="cartao-porto-aline">R$ 0,00</span>
+          </p>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <!-- YURI PORTO -->
-          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
-            <div class="flex justify-between items-center border-b pb-1">
-              <span class="font-bold text-xs text-blue-800">YURI (PORTO)</span>
-              <button onclick="adicionarSubCartao('portoYuri')" class="text-[11px] font-bold text-blue-600 hover:underline">+ Adicionar Item</button>
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2 card-lift">
+            <div class="flex justify-between items-center border-b border-slate-200/70 pb-1.5">
+              <span class="font-extrabold text-[11px] text-blue-800 uppercase tracking-wide">Yuri (Porto)</span>
+              <button onclick="adicionarSubCartao('portoYuri')" class="text-[10px] font-extrabold text-blue-600 hover:text-blue-800 transition">+ Adicionar</button>
             </div>
-            <div id="cont-portoYuri"></div>
+            <div id="cont-portoYuri" class="space-y-1"></div>
           </div>
-
-          <!-- ALINE PORTO -->
-          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
-            <div class="flex justify-between items-center border-b pb-1">
-              <span class="font-bold text-xs text-purple-800">ALINE (PORTO)</span>
-              <button onclick="adicionarSubCartao('portoAline')" class="text-[11px] font-bold text-purple-600 hover:underline">+ Adicionar Item</button>
+          <div class="bg-fuchsia-50 p-3 rounded-2xl border border-fuchsia-200 space-y-2 card-lift">
+            <div class="flex justify-between items-center border-b border-fuchsia-200 pb-1.5">
+              <span class="font-extrabold text-[11px] text-fuchsia-800 uppercase tracking-wide">Aline (Porto) <span class="text-[8px] normal-case font-bold text-fuchsia-600">a receber</span></span>
+              <button onclick="adicionarSubCartao('portoAline')" class="text-[10px] font-extrabold text-fuchsia-700 hover:text-fuchsia-900 transition">+ Adicionar</button>
             </div>
-            <div id="cont-portoAline"></div>
+            <div id="cont-portoAline" class="space-y-1"></div>
           </div>
         </div>
       </div>
-
-      <!-- SEÇÃO PICPAY -->
-      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-emerald-200 custom-shadow space-y-3">
-        <div class="bg-emerald-900 text-white p-3 rounded-2xl font-bold text-sm flex justify-between items-center">
-          <span>CARTÃO PICPAY</span>
-          <span id="subtotal-cartao-picpay" class="text-emerald-300">R$ 0,00</span>
+      <div class="card p-4 sm:p-5 space-y-3 border-l-4 border-l-emerald-600">
+        <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white p-3 rounded-2xl flex justify-between items-center uppercase tracking-wide">
+          <span class="font-extrabold text-[11px]">Cartão PicPay</span>
+          <span id="subtotal-cartao-picpay" class="text-emerald-300 text-sm font-extrabold tabular-nums">R$ 0,00</span>
         </div>
-
-        <div class="space-y-3">
-          <!-- YURI PICPAY -->
-          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
-            <div class="flex justify-between items-center mb-1 border-b pb-1">
-              <span class="font-bold text-xs text-slate-700">YURI (PICPAY)</span>
-              <button onclick="adicionarSubCartao('picpayYuri')" class="text-[11px] font-bold text-emerald-700 hover:underline">+ Adicionar Item</button>
-            </div>
-            <div id="cont-picpayYuri"></div>
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+          <div class="flex justify-between items-center mb-1.5 border-b border-slate-200/70 pb-1.5">
+            <span class="font-extrabold text-[11px] text-slate-700 uppercase tracking-wide">Yuri (PicPay)</span>
+            <button onclick="adicionarSubCartao('picpayYuri')" class="text-[10px] font-extrabold text-emerald-700 hover:text-emerald-900 transition">+ Adicionar</button>
           </div>
+          <div id="cont-picpayYuri" class="space-y-1"></div>
         </div>
       </div>
-
-      <!-- TOTAL DA ABA CARTÕES -->
-      <div class="bg-slate-900 text-white p-3.5 rounded-2xl flex justify-between items-center font-bold text-sm">
-        <span>TOTAL GERAL CARTÕES:</span>
-        <span id="subtotal-cartoes-tudo" class="text-amber-300 text-base">R$ 0,00</span>
+      <div class="bg-slate-900 text-white p-3.5 rounded-2xl shadow-lg shadow-slate-900/20">
+        <div class="flex justify-between items-center font-extrabold text-xs">
+          <span class="uppercase tracking-wide">Fatura total dos cartões</span>
+          <span id="subtotal-cartoes-tudo" class="text-amber-300 text-base tabular-nums">R$ 0,00</span>
+        </div>
+        <p class="text-[9px] text-slate-400 mt-1">
+          Sua parte <span id="subtotal-cartoes-seu" class="font-bold text-slate-200">R$ 0,00</span> ·
+          Aline <span id="subtotal-cartoes-aline" class="font-bold text-fuchsia-300">R$ 0,00</span> (a receber)
+        </p>
       </div>
-
     </section>
-
-
-    <!-- ========================================================================= -->
-    <!-- 5) MÃE -->
-    <!-- ========================================================================= -->
-    <section id="aba-conteudo-mae" class="aba-painel hidden bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 custom-shadow space-y-4">
-      <div class="flex justify-between items-center border-b pb-3">
-        <div>
-          <h2 class="text-xl font-black text-red-600 tracking-tight uppercase">
-            MÃE
+    <section id="aba-conteudo-aline" class="aba-painel hidden card p-4 sm:p-5 space-y-3 border-l-4 border-l-fuchsia-500">
+      <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
+        <div class="min-w-0">
+          <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
+            ALINE
           </h2>
-          <p class="text-xs text-slate-500">Lançamentos específicos (Fora do Total Geral do Mês)</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Recebimento — o que a Aline devolve todo mês</p>
         </div>
-        <button onclick="adicionarItem('mae')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl shadow transition">
-          + ADICIONAR ITEM
+        <button onclick="adicionarItem('aline')" class="shrink-0 bg-fuchsia-600 hover:bg-fuchsia-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-fuchsia-600/20 transition">
+          + ADICIONAR
         </button>
       </div>
-
+      <div class="bg-fuchsia-50 p-3 rounded-2xl border border-fuchsia-200 flex justify-between items-center text-fuchsia-900 font-extrabold text-xs">
+        <span class="uppercase tracking-wide">Total a receber</span>
+        <span id="subtotal-aline" class="text-lg tabular-nums">R$ 0,00</span>
+      </div>
+      <div class="rounded-2xl border border-fuchsia-200 bg-fuchsia-50 p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[9px] font-extrabold uppercase tracking-widest text-fuchsia-700">Pagamento recebido</p>
+            <p id="rec-aline-status" class="text-[11px] font-extrabold text-fuchsia-900">Não recebido</p>
+          </div>
+          <p id="rec-aline-falta" class="text-[11px] font-extrabold tabular-nums text-fuchsia-900 shrink-0">—</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <input id="rec-aline-input" type="number" step="0.01" inputmode="decimal" oninput="onInputRecebido('aline', this.value)" placeholder="0,00" class="inp inp-num flex-1" aria-label="Valor recebido da Aline">
+          <button onclick="marcarRecebidoTudo('aline')" class="shrink-0 bg-fuchsia-600 hover:bg-fuchsia-700 active:scale-95 text-white text-[10px] font-extrabold px-3 py-2 rounded-xl transition">Receber tudo</button>
+          <button onclick="limparRecebido('aline')" class="btn-ico perigo shrink-0" title="Limpar recebimento" aria-label="Limpar recebimento">✕</button>
+        </div>
+      </div>
+      <div class="space-y-1.5 rounded-2xl border border-slate-200 p-3">
+        <div class="flex justify-between gap-2 text-[11px] font-bold text-slate-600">
+          <span>Cartões (BB + Porto)</span>
+          <span id="aline-cartoes" class="tabular-nums shrink-0">R$ 0,00</span>
+        </div>
+        <div class="flex justify-between gap-2 text-[11px] font-bold text-slate-600">
+          <span>Casa — metade</span>
+          <span id="aline-casa" class="tabular-nums shrink-0">R$ 0,00</span>
+        </div>
+        <div class="flex justify-between gap-2 text-[11px] font-bold text-slate-600">
+          <span>Diversos — apenas itens com /2</span>
+          <span id="aline-diversos" class="tabular-nums shrink-0">R$ 0,00</span>
+        </div>
+        <div class="flex justify-between gap-2 text-[11px] font-bold text-slate-600">
+          <span>Parcela da casa — metade</span>
+          <span id="aline-parcela" class="tabular-nums shrink-0">R$ 0,00</span>
+        </div>
+        <div class="flex justify-between gap-2 text-[11px] font-extrabold text-fuchsia-700 border-t border-slate-200 pt-1.5">
+          <span>Lançamentos extras</span>
+          <span id="aline-extras" class="tabular-nums shrink-0">R$ 0,00</span>
+        </div>
+      </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead>
-            <tr class="border-b text-slate-500 uppercase text-[10px]">
-              <th class="py-2 px-1">QUEM / O QUE</th>
-              <th class="py-2 px-1 w-28">VALOR</th>
-              <th class="py-2 px-1 w-24">VEZES</th>
-              <th class="py-2 px-1 w-8 text-center"></th>
+            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
+              <th class="py-2 px-1 font-extrabold">ITEM</th>
+              <th class="py-2 px-1 w-24 text-right font-extrabold">VALOR</th>
+              <th class="py-2 px-1 w-24 text-right font-extrabold text-fuchsia-600">A RECEBER</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-aline-calculo" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+      <div class="border-t border-slate-200 pt-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[10px] font-extrabold uppercase tracking-widest text-fuchsia-700">Lançamentos extras</p>
+            <p class="text-[10px] text-slate-500 leading-snug">Algo que ela deve e não está em outra aba. Soma no total a receber.</p>
+          </div>
+          <button onclick="adicionarItem('aline')" class="shrink-0 bg-fuchsia-600 hover:bg-fuchsia-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl transition">+ Adicionar</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
+                <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
+                <th class="py-2 px-1 w-28 font-extrabold">VALOR</th>
+                <th class="py-2 px-1 w-24 font-extrabold">VEZES</th>
+                <th class="py-2 px-1 w-16"></th>
+              </tr>
+            </thead>
+            <tbody id="tabela-aline" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+      <button onclick="exportarAlineMensagem()" class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white rounded-xl font-extrabold text-[11px] transition shadow-lg shadow-slate-900/20">
+        Enviar mensagem para a Aline
+      </button>
+      <p class="text-[10px] text-slate-400 leading-relaxed">
+        A aba soma a parte dela nos cartões BB e Porto, a metade da Casa, os itens de Diversos marcados com /2, a metade da Parcela da Casa e os lançamentos extras. O botão usa o compartilhamento do Android; se ele não estiver disponível, copia o texto para você colar no WhatsApp.
+      </p>
+    </section>
+    <section id="aba-conteudo-mae" class="aba-painel hidden card p-4 sm:p-5 space-y-3 border-l-4 border-l-purple-500">
+      <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
+            MÃE
+          </h2>
+          <p class="text-[11px] text-slate-500 mt-0.5">Valores a receber (não entram no total do mês)</p>
+        </div>
+        <button onclick="adicionarItem('mae')" class="shrink-0 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-purple-600/20 transition">
+          + ADICIONAR
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
+              <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
+              <th class="py-2 px-1 w-28 font-extrabold">VALOR A RECEBER</th>
+              <th class="py-2 px-1 w-24 font-extrabold">VEZES</th>
+              <th class="py-2 px-1 w-16"></th>
             </tr>
           </thead>
           <tbody id="tabela-mae" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
-
-      <div class="bg-purple-50 p-3 rounded-2xl border border-purple-200 flex justify-between items-center text-purple-950 font-bold text-sm">
-        <span>TOTAL MÃE (FORA DO TOTAL GERAL MENSAL):</span>
-        <span id="subtotal-mae" class="text-base text-purple-800">R$ 0,00</span>
+      <div class="bg-purple-50 p-3 rounded-2xl border border-purple-200 flex justify-between items-center text-purple-900 font-extrabold text-xs">
+        <span class="uppercase tracking-wide">A receber da mãe</span>
+        <span id="subtotal-mae" class="text-base tabular-nums">R$ 0,00</span>
+      </div>
+      <div class="rounded-2xl border border-purple-200 bg-purple-50 p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[9px] font-extrabold uppercase tracking-widest text-purple-700">Pagamento recebido</p>
+            <p id="rec-mae-status" class="text-[11px] font-extrabold text-purple-900">Não recebido</p>
+          </div>
+          <p id="rec-mae-falta" class="text-[11px] font-extrabold tabular-nums text-purple-900 shrink-0">—</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <input id="rec-mae-input" type="number" step="0.01" inputmode="decimal" oninput="onInputRecebido('mae', this.value)" placeholder="0,00" class="inp inp-num flex-1" aria-label="Valor recebido da mãe">
+          <button onclick="marcarRecebidoTudo('mae')" class="shrink-0 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white text-[10px] font-extrabold px-3 py-2 rounded-xl transition">Receber tudo</button>
+          <button onclick="limparRecebido('mae')" class="btn-ico perigo shrink-0" title="Limpar recebimento" aria-label="Limpar recebimento">✕</button>
+        </div>
       </div>
     </section>
-
-
-    <!-- ========================================================================= -->
-    <!-- 6) TALES -->
-    <!-- ========================================================================= -->
-    <section id="aba-conteudo-tales" class="aba-painel hidden bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 custom-shadow space-y-4">
-      <div class="flex justify-between items-center border-b pb-3">
+    <section id="aba-conteudo-tales" class="aba-painel hidden card p-4 sm:p-5 space-y-3 border-l-4 border-l-indigo-500">
+      <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
         <div>
-          <h2 class="text-xl font-black text-red-600 tracking-tight uppercase">
+          <h2 class="text-lg font-black text-slate-800 tracking-tight uppercase">
             TALES
           </h2>
-          <p class="text-xs text-slate-500">Lançamentos específicos (Fora do Total Geral do Mês)</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Valores a receber (não entram no total do mês)</p>
         </div>
-        <button onclick="adicionarItem('tales')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl shadow transition">
-          + ADICIONAR ITEM
+        <button onclick="adicionarItem('tales')" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-lg shadow-indigo-600/20 transition">
+          + ADICIONAR
         </button>
       </div>
-
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead>
-            <tr class="border-b text-slate-500 uppercase text-[10px]">
-              <th class="py-2 px-1">QUEM / O QUE</th>
-              <th class="py-2 px-1 w-28">VALOR</th>
-              <th class="py-2 px-1 w-24">VEZES</th>
-              <th class="py-2 px-1 w-8 text-center"></th>
+            <tr class="border-b border-slate-100 text-slate-400 uppercase text-[9px] tracking-wide">
+              <th class="py-2 px-1 font-extrabold">QUEM / O QUE</th>
+              <th class="py-2 px-1 w-28 font-extrabold">VALOR A RECEBER</th>
+              <th class="py-2 px-1 w-24 font-extrabold">VEZES</th>
+              <th class="py-2 px-1 w-16"></th>
             </tr>
           </thead>
           <tbody id="tabela-tales" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
-
-      <div class="bg-indigo-50 p-3 rounded-2xl border border-indigo-200 flex justify-between items-center text-indigo-950 font-bold text-sm">
-        <span>TOTAL TALES (FORA DO TOTAL GERAL MENSAL):</span>
-        <span id="subtotal-tales" class="text-base text-indigo-800">R$ 0,00</span>
+      <div class="bg-indigo-50 p-3 rounded-2xl border border-indigo-200 flex justify-between items-center text-indigo-900 font-extrabold text-xs">
+        <span class="uppercase tracking-wide">A receber do Tales</span>
+        <span id="subtotal-tales" class="text-base tabular-nums">R$ 0,00</span>
+      </div>
+      <div class="rounded-2xl border border-indigo-200 bg-indigo-50 p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[9px] font-extrabold uppercase tracking-widest text-indigo-700">Pagamento recebido</p>
+            <p id="rec-tales-status" class="text-[11px] font-extrabold text-indigo-900">Não recebido</p>
+          </div>
+          <p id="rec-tales-falta" class="text-[11px] font-extrabold tabular-nums text-indigo-900 shrink-0">—</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <input id="rec-tales-input" type="number" step="0.01" inputmode="decimal" oninput="onInputRecebido('tales', this.value)" placeholder="0,00" class="inp inp-num flex-1" aria-label="Valor recebido do Tales">
+          <button onclick="marcarRecebidoTudo('tales')" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-[10px] font-extrabold px-3 py-2 rounded-xl transition">Receber tudo</button>
+          <button onclick="limparRecebido('tales')" class="btn-ico perigo shrink-0" title="Limpar recebimento" aria-label="Limpar recebimento">✕</button>
+        </div>
       </div>
     </section>
-
   </main>
-
-  <!-- MODAL DE BACKUP E DADOS -->
+  <div class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-slate-900/95 backdrop-blur-md text-white border-t border-slate-700/60 px-4 py-2.5 flex items-center justify-between shadow-2xl shadow-slate-900/40">
+    <div class="min-w-0">
+      <p id="barra-aba-nome" class="text-[9px] uppercase tracking-widest font-extrabold text-slate-400">CASA</p>
+      <p class="text-[10px] text-slate-300 font-semibold">Total a pagar</p>
+    </div>
+    <p id="barra-total-mes" class="text-base font-black text-amber-300 tabular-nums">R$ 0,00</p>
+  </div>
   <div id="modal-backup" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-100 space-y-4">
-      <div class="flex justify-between items-center border-b pb-3">
-        <h3 class="font-bold text-base text-slate-800">
-          Backup e Importação
+    <div class="modal-anim bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-100 space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+        <h3 class="font-black text-base text-slate-800">
+          Backup e Dados
         </h3>
-        <button onclick="fecharModalBackup()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">✕</button>
+        <button onclick="fecharModalBackup()" class="btn-ico">✕</button>
       </div>
-      
-      <p class="text-xs text-slate-600 leading-relaxed">
-        Seus dados ficam salvos de forma segura no próprio navegador do seu celular Android. Baixe o backup em arquivo JSON para garantir a cópia de segurança.
+      <p class="text-[11px] text-slate-600 leading-relaxed">
+        Os dados ficam salvos no navegador deste aparelho e, quando você entra com uma conta, também no servidor. Exporte um JSON para ter uma cópia extra.
       </p>
-
       <div class="space-y-2 pt-1">
-        <button onclick="exportarDados()" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition">
-          Exportar Backup (JSON)
+        <button onclick="exportarDados()" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white rounded-xl font-extrabold text-[11px] transition shadow-lg shadow-red-600/20">
+          Exportar backup (JSON)
         </button>
-
-        <label class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 rounded-xl font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition">
-          Importar Backup
+        <label class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 rounded-xl font-extrabold text-[11px] flex items-center justify-center cursor-pointer transition">
+          Importar backup
           <input type="file" id="arquivo-importar" accept=".json" onchange="importarDados(event)" class="hidden">
         </label>
       </div>
-
-      <div class="border-t pt-3 space-y-2">
-        <button onclick="solicitarLimpezaAno()" class="w-full py-2 px-3 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-lg font-semibold text-xs transition text-center">
-          Apagar Apenas o Ano Selecionado
+      <div class="border-t border-slate-100 pt-3 space-y-2">
+        <p class="text-[9px] uppercase font-extrabold text-slate-400 tracking-widest">Sincronização</p>
+        <button onclick="abrirModalLogin()" id="btn-abrir-login" class="w-full py-2 px-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-extrabold text-[11px] transition text-center">
+          Entrar para sincronizar
         </button>
-        <button onclick="solicitarLimpezaGeral()" class="w-full py-2 px-3 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg font-semibold text-xs transition text-center">
-          Resetar TODOS os Dados
+        <button onclick="aoClicarSincronizar()" class="w-full py-2 px-3 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded-xl font-extrabold text-[11px] transition text-center">
+          Sincronizar agora
+        </button>
+        <button onclick="sairDaConta()" id="btn-sair-conta" class="w-full py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-extrabold text-[11px] transition text-center hidden">
+          Sair da conta
         </button>
       </div>
+      <div class="border-t border-slate-100 pt-3 space-y-2">
+        <button onclick="solicitarLimpezaAno()" class="w-full py-2 px-3 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-xl font-extrabold text-[11px] transition text-center">
+          Apagar apenas o ano selecionado
+        </button>
+        <button onclick="solicitarLimpezaGeral()" class="w-full py-2 px-3 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl font-extrabold text-[11px] transition text-center">
+          Resetar TODOS os dados
+        </button>
+      </div>
+      <p id="info-sync" class="text-[10px] text-slate-400 leading-relaxed border-t border-slate-100 pt-2">
+        Nenhum backup registrado.
+      </p>
     </div>
   </div>
-
-  <!-- MODAL DE CONFIRMAÇÃO CUSTOMIZADO -->
-  <div id="modal-confirmacao" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-2xl max-w-xs sm:max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-4 text-center">
-      <div>
-        <h4 id="titulo-confirmacao" class="font-bold text-slate-800 text-base">Confirmar Ação</h4>
-        <p id="mensagem-confirmacao" class="text-xs text-slate-500 mt-1">Deseja realmente continuar?</p>
+  <div id="modal-login" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="modal-anim bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-3">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+        <div>
+          <h3 id="titulo-login" class="font-black text-base text-slate-800">Entrar</h3>
+          <p id="desc-login" class="text-[10px] text-slate-500 mt-0.5">Acesse para sincronizar entre aparelhos.</p>
+        </div>
+        <button onclick="fecharModalLogin()" class="btn-ico">✕</button>
       </div>
-      <div class="flex gap-2 pt-2">
-        <button onclick="fecharModalConfirmacao()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs transition">
+      <div id="login-erro" class="hidden bg-red-50 border border-red-200 text-red-700 text-[11px] rounded-xl px-3 py-2 leading-relaxed"></div>
+      <div class="space-y-1.5">
+        <label class="block text-[9px] font-extrabold uppercase text-slate-400 tracking-widest">E-mail</label>
+        <input type="email" id="login-email" autocomplete="email" inputmode="email" placeholder="seu@email.com" class="inp">
+      </div>
+      <div class="space-y-1.5">
+        <label class="block text-[9px] font-extrabold uppercase text-slate-400 tracking-widest">Senha</label>
+        <input type="password" id="login-senha" autocomplete="current-password" placeholder="mínimo 6 caracteres" class="inp">
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="fecharModalLogin()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-xl text-[11px] transition">
           Cancelar
         </button>
-        <button id="btn-executar-confirmacao" class="flex-1 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl text-xs transition">
+        <button id="btn-login-acao" onclick="executarLogin()" class="flex-1 py-2 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-xl text-[11px] transition">
+          Entrar
+        </button>
+      </div>
+      <button id="btn-login-alternar" onclick="alternarModoLogin()" data-modo="entrar" class="w-full py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-extrabold rounded-xl text-[11px] transition">
+        Criar uma conta
+      </button>
+    </div>
+  </div>
+  <div id="modal-confirmacao" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="modal-anim bg-white rounded-3xl max-w-xs sm:max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-4 text-center">
+      <div>
+        <h4 id="titulo-confirmacao" class="font-black text-slate-800 text-base">Confirmar ação</h4>
+        <p id="mensagem-confirmacao" class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">Deseja realmente continuar?</p>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="fecharModalConfirmacao()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-xl text-[11px] transition">
+          Cancelar
+        </button>
+        <button id="btn-executar-confirmacao" class="flex-1 py-2 bg-red-600 hover:bg-red-700 text-white font-extrabold rounded-xl text-[11px] transition">
           Confirmar
         </button>
       </div>
     </div>
   </div>
-
-  <!-- TOAST NOTIFICAÇÃO -->
-  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50">
+  <div id="toast" class="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[11px] font-semibold px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50">
     <span id="toast-message">Notificação</span>
   </div>
-
-  <!-- JAVASCRIPT DA APLICAÇÃO -->
   <script>
+    const VERSAO_APP = 'v10';
     const MESES = [
       { id: '0', nome: 'JANEIRO', proximo: 'FEVEREIRO' },
       { id: '1', nome: 'FEVEREIRO', proximo: 'MARÇO' },
@@ -473,23 +953,68 @@
       { id: '10', nome: 'NOVEMBRO', proximo: 'DEZEMBRO' },
       { id: '11', nome: 'DEZEMBRO', proximo: 'JANEIRO' }
     ];
-
-    const CHAVE_STORAGE = 'controle_financeiro_geral_v4';
-
+    const NOMES_ABA = {
+      casa: 'CASA',
+      diversos: 'DIVERSOS',
+      parcelaCasa: 'PARCELA DA CASA',
+      cartoes: 'CARTÕES',
+      aline: 'ALINE',
+      mae: 'MÃE',
+      tales: 'TALES'
+    };
+    const NOMES_GRUPO = {
+      total: 'Pagar × receber',
+      casa: 'Casa',
+      diversos: 'Diversos',
+      parcela: 'Parcela da casa',
+      cartoes: 'Cartões (sua parte)',
+      aline: 'A receber da Aline',
+      outros: 'Mãe + Tales',
+      aReceber: 'A receber total'
+    };
+    const SUBS_CARTAO = ['bbYuri', 'bbAline', 'portoYuri', 'portoAline', 'picpayYuri'];
+    const CHAVE_STORAGE = 'controle_financeiro_geral_v5';
+    const CHAVE_STORAGE_ANTIGA = 'controle_financeiro_geral_v4';
+    const CHAVE_META = 'controle_financeiro_geral_meta_v5';
+    const CHAVE_BACKUP = 'controle_financeiro_geral_backup';
+    const CHAVE_ULTIMA_SYNC = 'controle_financeiro_geral_ultima_sync';
+    const CHAVE_CURSOR = 'controle_financeiro_geral_cursor';
+    const CHAVE_SESSAO = 'controle_financeiro_geral_sessao';
+    const CHAVE_TEMA = 'controle_financeiro_geral_tema';
+    const CHAVE_GRAFICO = 'controle_financeiro_geral_grafico';
+    const CONFIG = {
+      url: 'https://fcgmwzltjemrbnmdfeie.supabase.co',
+      anonKey: 'sb_publishable_QGd2y_1Cae56zm3kbmtRFA_lc2TDJAy',
+      tabela: 'meses_financeiro'
+    };
     let anoAtual = 2026;
-    let mesIndexAtual = 0; // 0 = Jan, 11 = Dez
+    let mesIndexAtual = 0;
     let abaAtiva = 'casa';
     let dadosApp = {};
+    let metaSync = {};
     let acaoConfirmacaoPendente = null;
-
+    let sessao = { token: null, refresh: null, email: null, userId: null, expiraEm: 0 };
+    let sincronizando = false;
+    let timerSync = null;
+    let timerSalvar = null;
+    let evolucaoAberta = true;
+    let grupoGrafico = 'total';
+    const cacheIdsMes = new Map();
     window.addEventListener('DOMContentLoaded', () => {
       popularSeletorAnos();
       carregarDadosStorage();
+      carregarMetaSync();
+      lerSessao();
+      carregarPreferencias();
+      aplicarTema(temaEscuroAtivo(), false);
       carregarEstadoAtual();
+      atualizarStatusSync();
+      atualizarInfoSync();
+      if (syncConfigurado() && sessao.token) sincronizar();
     });
-
     function popularSeletorAnos() {
       const sel = document.getElementById('seletor-ano');
+      if (!sel) return;
       sel.innerHTML = '';
       for (let a = 2025; a <= 2035; a++) {
         const opt = document.createElement('option');
@@ -499,33 +1024,174 @@
         sel.appendChild(opt);
       }
     }
-
-    function gerareIdUnico() {
-      return 'id_' + Math.random().toString(36).substr(2, 9);
+    /* ---------- PREFERÊNCIAS ---------- */
+    function carregarPreferencias() {
+      try {
+        const g = localStorage.getItem(CHAVE_GRAFICO);
+        if (g && NOMES_GRUPO[g]) grupoGrafico = g;
+      } catch (e) {}
+      const sel = document.getElementById('seletor-grafico');
+      if (sel) sel.value = grupoGrafico;
     }
-
+    function temaEscuroAtivo() {
+      return document.documentElement.classList.contains('escuro');
+    }
+    function aplicarTema(escuro, persistir) {
+      document.documentElement.classList.toggle('escuro', !!escuro);
+      const botao = document.getElementById('btn-tema');
+      if (botao) {
+        botao.innerText = escuro ? '☀' : '☾';
+        botao.title = escuro ? 'Tema claro' : 'Tema escuro';
+        botao.setAttribute('aria-label', escuro ? 'Ativar tema claro' : 'Ativar tema escuro');
+      }
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', escuro ? '#0b1220' : '#0f172a');
+      if (persistir !== false) {
+        try { localStorage.setItem(CHAVE_TEMA, escuro ? 'escuro' : 'claro'); } catch (e) {}
+      }
+    }
+    function alternarTema() {
+      aplicarTema(!temaEscuroAtivo());
+    }
+    /* ---------- IDENTIFICADORES ---------- */
+    function gerarUUID() {
+      if (window.crypto && typeof crypto.randomUUID === 'function') {
+        try { return crypto.randomUUID(); } catch (e) {}
+      }
+      const b = new Uint8Array(16);
+      if (window.crypto && crypto.getRandomValues) {
+        crypto.getRandomValues(b);
+      } else {
+        for (let i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+      }
+      b[6] = (b[6] & 0x0f) | 0x40;
+      b[8] = (b[8] & 0x3f) | 0x80;
+      let hex = '';
+      for (let i = 0; i < 16; i++) hex += ('0' + b[i].toString(16)).slice(-2);
+      return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-' + hex.slice(12, 16) + '-' + hex.slice(16, 20) + '-' + hex.slice(20);
+    }
+    function gerareIdUnico() {
+      return gerarUUID();
+    }
+    const NS_MESES = '6f9619ff-8b86-d011-b42d-00c04fc964ff';
+    function bytesDoUuid(txt) {
+      const hex = txt.replace(/-/g, '');
+      const out = new Uint8Array(16);
+      for (let i = 0; i < 16; i++) out[i] = parseInt(hex.substr(i * 2, 2), 16);
+      return out;
+    }
+    async function uuidV5(nome) {
+      const ns = bytesDoUuid(NS_MESES);
+      const nomeBytes = new TextEncoder().encode(nome);
+      const buf = new Uint8Array(ns.length + nomeBytes.length);
+      buf.set(ns, 0);
+      buf.set(nomeBytes, ns.length);
+      const hash = new Uint8Array(await crypto.subtle.digest('SHA-1', buf)).slice(0, 16);
+      hash[6] = (hash[6] & 0x0f) | 0x50;
+      hash[8] = (hash[8] & 0x3f) | 0x80;
+      let hex = '';
+      for (let i = 0; i < 16; i++) hex += ('0' + hash[i].toString(16)).slice(-2);
+      return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-' + hex.slice(12, 16) + '-' + hex.slice(16, 20) + '-' + hex.slice(20);
+    }
+    async function idDoMes(ano, mes) {
+      const chaveCache = ano + '-' + mes;
+      if (cacheIdsMes.has(chaveCache)) return cacheIdsMes.get(chaveCache);
+      let id = null;
+      if (sessao.userId && window.crypto && crypto.subtle && window.isSecureContext) {
+        try {
+          id = await uuidV5(sessao.userId + '|' + ano + '|' + mes);
+        } catch (e) {
+          id = null;
+        }
+      }
+      if (!id) {
+        const meta = metaSync[chaveCache];
+        if (meta && meta.id) {
+          id = meta.id;
+        } else {
+          id = gerarUUID();
+          marcarMeta(chaveCache);
+          metaSync[chaveCache].id = id;
+          salvarMetaStorage();
+        }
+      }
+      cacheIdsMes.set(chaveCache, id);
+      return id;
+    }
     function getChaveMes(ano, mesIdx) {
       return `${ano}-${mesIdx}`;
     }
-
+    /* ---------- PERSISTÊNCIA LOCAL ---------- */
     function carregarDadosStorage() {
-      const salvo = localStorage.getItem(CHAVE_STORAGE);
+      let salvo = null;
+      try { salvo = localStorage.getItem(CHAVE_STORAGE); } catch (e) { salvo = null; }
+      if (!salvo) {
+        try { salvo = localStorage.getItem(CHAVE_STORAGE_ANTIGA); } catch (e) { salvo = null; }
+      }
       if (salvo) {
         try {
-          dadosApp = JSON.parse(salvo);
-        } catch(e) {
+          const obj = JSON.parse(salvo);
+          dadosApp = (obj && typeof obj === 'object') ? obj : {};
+        } catch (e) {
           dadosApp = {};
         }
       } else {
         dadosApp = {};
       }
+      delete dadosApp.__sync;
     }
-
+    function carregarMetaSync() {
+      let salvo = null;
+      try { salvo = localStorage.getItem(CHAVE_META); } catch (e) { salvo = null; }
+      if (salvo) {
+        try {
+          const obj = JSON.parse(salvo);
+          metaSync = (obj && typeof obj === 'object') ? obj : {};
+        } catch (e) {
+          metaSync = {};
+        }
+      } else {
+        metaSync = {};
+      }
+      Object.keys(dadosApp).forEach((chave) => {
+        if (!/^\d{4}-\d{1,2}$/.test(chave)) return;
+        if (!metaSync[chave]) {
+          metaSync[chave] = { atualizadoEm: new Date().toISOString(), sujo: true, excluido: false };
+        }
+      });
+      salvarMetaStorage();
+    }
+    function salvarMetaStorage() {
+      try {
+        localStorage.setItem(CHAVE_META, JSON.stringify(metaSync));
+      } catch (e) {}
+    }
+    function marcarMeta(chave) {
+      if (!metaSync[chave]) {
+        metaSync[chave] = { atualizadoEm: new Date().toISOString(), sujo: true, excluido: false };
+      }
+      metaSync[chave].atualizadoEm = new Date().toISOString();
+      metaSync[chave].sujo = true;
+    }
+    function marcarMesSujo(ano, mes) {
+      marcarMeta(getChaveMes(ano, mes));
+    }
+    function marcarMesExcluido(ano, mes) {
+      const chave = getChaveMes(ano, mes);
+      marcarMeta(chave);
+      metaSync[chave].excluido = true;
+      delete dadosApp[chave];
+    }
     function salvarDadosStorage() {
-      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(dadosApp));
+      marcarMesSujo(anoAtual, mesIndexAtual);
+      try {
+        localStorage.setItem(CHAVE_STORAGE, JSON.stringify(dadosApp));
+        salvarMetaStorage();
+      } catch (e) {
+        mostrarToast('Não foi possível salvar no aparelho.');
+      }
+      agendarSync();
     }
-
-    // ESTRUTURA INICIAL PRÉ-DEFINIDA
     function obterOuCriarEstruturaMes(ano, mesIdx) {
       const chave = getChaveMes(ano, mesIdx);
       if (!dadosApp[chave]) {
@@ -548,26 +1214,34 @@
             portoAline: [{ id: gerareIdUnico(), quem: 'ALINE PORTO', valor: '', vezes: '' }],
             picpayYuri: [{ id: gerareIdUnico(), quem: 'YURI PICPAY', valor: '', vezes: '' }]
           },
+          aline: [],
           mae: [
             { id: gerareIdUnico(), quem: 'SPOTIFY', valor: '', vezes: 'FIXA', seriesId: 'ser_spotify_mae' }
           ],
           tales: [
             { id: gerareIdUnico(), quem: 'SPOTIFY', valor: '', vezes: 'FIXA', seriesId: 'ser_spotify_tales' }
-          ]
+          ],
+          recebimentos: {}
         };
       }
-      return dadosApp[chave];
+      const est = dadosApp[chave];
+      if (!est.cartoes) est.cartoes = {};
+      SUBS_CARTAO.forEach((k) => {
+        if (!Array.isArray(est.cartoes[k])) est.cartoes[k] = [];
+      });
+      ['casa', 'diversos', 'parcelaCasa', 'aline', 'mae', 'tales'].forEach((k) => {
+        if (!Array.isArray(est[k])) est[k] = [];
+      });
+      if (!est.recebimentos || typeof est.recebimentos !== 'object') est.recebimentos = {};
+      return est;
     }
-
     function alterarAno(novoAno) {
       anoAtual = parseInt(novoAno);
       carregarEstadoAtual();
     }
-
     function mudarMesRelativo(delta) {
       let novoMes = mesIndexAtual + delta;
       let novoAno = anoAtual;
-
       if (novoMes > 11) {
         novoMes = 0;
         novoAno++;
@@ -575,47 +1249,43 @@
         novoMes = 11;
         novoAno--;
       }
-
       if (novoAno >= 2025 && novoAno <= 2035) {
         anoAtual = novoAno;
-        document.getElementById('seletor-ano').value = anoAtual;
+        const sel = document.getElementById('seletor-ano');
+        if (sel) sel.value = anoAtual;
         mesIndexAtual = novoMes;
         carregarEstadoAtual();
       }
     }
-
     function selecionarMes(idx) {
       mesIndexAtual = idx;
       carregarEstadoAtual();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     function carregarEstadoAtual() {
       obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       renderizarNavegadorMeses();
       atualizarTitulosCabecalho();
       renderizarTodasAbas();
       atualizarTotaisGerais();
+      atualizarStatusSync();
     }
-
-    // RENDERIZAÇÃO DOS MESES COM ROLAGEM AUTOMÁTICA GARANTINDO DEZEMBRO VISÍVEL
     function renderizarNavegadorMeses() {
       const cont = document.getElementById('lista-meses');
+      if (!cont) return;
       cont.innerHTML = '';
-      
       MESES.forEach((m, idx) => {
         const btn = document.createElement('button');
         btn.id = `btn-mes-${idx}`;
-        btn.className = `px-3 py-1.5 rounded-xl font-bold text-xs whitespace-nowrap shrink-0 transition ${
-          idx === mesIndexAtual 
-            ? 'bg-red-600 text-white shadow-md' 
+        btn.className = `mes-pill px-3 py-1.5 rounded-xl font-extrabold text-[11px] whitespace-nowrap shrink-0 transition ${
+          idx === mesIndexAtual
+            ? 'bg-red-600 text-white shadow-lg shadow-red-900/40 scale-[1.04]'
             : 'text-slate-300 hover:bg-slate-700 hover:text-white'
         }`;
         btn.innerText = m.nome;
         btn.onclick = () => selecionarMes(idx);
         cont.appendChild(btn);
       });
-
-      // Rola o contêiner automaticamente para garantir que o mês selecionado (incluindo DEZEMBRO) fique no centro da tela
       setTimeout(() => {
         const btnAtivo = document.getElementById(`btn-mes-${mesIndexAtual}`);
         if (btnAtivo) {
@@ -623,136 +1293,522 @@
         }
       }, 50);
     }
-
     function atualizarTitulosCabecalho() {
       const mAtual = MESES[mesIndexAtual];
       const proximoMesNome = mAtual.proximo;
       const anoProximo = (mesIndexAtual === 11) ? (anoAtual + 1) : anoAtual;
-
-      document.getElementById('subtitulo-vencimento').innerText = 
-        `MÊS ${mAtual.nome} - VENCIMENTO MÊS ${proximoMesNome} (${anoProximo})`;
-      document.getElementById('titulo-mes-cabecalho').innerText = 
-        `MÊS ${mAtual.nome}, VENCIMENTO MÊS ${proximoMesNome}`;
-      document.getElementById('ano-exercicio-tag').innerText = anoAtual;
+      const sub = document.getElementById('subtitulo-vencimento');
+      if (sub) sub.innerText = `MÊS ${mAtual.nome} - VENCIMENTO MÊS ${proximoMesNome} (${anoProximo})`;
+      const venc = document.getElementById('resumo-vencimento');
+      if (venc) venc.innerText = `Vencimento em ${proximoMesNome} de ${anoProximo}`;
+      const aba = document.getElementById('barra-aba-nome');
+      if (aba) aba.innerText = NOMES_ABA[abaAtiva] || '';
     }
-
     function alternarAba(nomeAba) {
       abaAtiva = nomeAba;
-      document.querySelectorAll('.aba-btn').forEach(btn => {
-        btn.classList.remove('bg-white', 'shadow-sm', 'border', 'border-red-200');
-        btn.classList.add('bg-slate-200/80');
+      document.querySelectorAll('.aba-btn').forEach((btn) => {
+        btn.classList.remove('bg-white', 'shadow-sm', 'border-red-200', 'text-red-600', 'shadow-lg');
+        btn.classList.add('bg-white/60', 'text-slate-500', 'border-slate-200');
       });
-      document.querySelectorAll('.aba-painel').forEach(p => p.classList.add('hidden'));
-
+      document.querySelectorAll('.aba-painel').forEach((p) => {
+        p.classList.add('hidden');
+        p.classList.remove('fade-up');
+      });
       const btnAtivo = document.getElementById(`tab-btn-${nomeAba}`);
       if (btnAtivo) {
-        btnAtivo.classList.remove('bg-slate-200/80');
-        btnAtivo.classList.add('bg-white', 'shadow-sm', 'border', 'border-red-200');
+        btnAtivo.classList.remove('bg-white/60', 'text-slate-500', 'border-slate-200');
+        btnAtivo.classList.add('bg-white', 'shadow-sm', 'border-red-200', 'text-red-600', 'shadow-lg');
       }
-
       const painelAtivo = document.getElementById(`aba-conteudo-${nomeAba}`);
       if (painelAtivo) {
         painelAtivo.classList.remove('hidden');
+        void painelAtivo.offsetWidth;
+        painelAtivo.classList.add('fade-up');
+      }
+      const elAba = document.getElementById('barra-aba-nome');
+      if (elAba) elAba.innerText = NOMES_ABA[nomeAba] || '';
+    }
+    /* ---------- RECEBIMENTOS ---------- */
+    function lerRecebimento(est, chave) {
+      const r = (est && est.recebimentos) ? est.recebimentos[chave] : null;
+      if (!r) return { valor: 0, em: null };
+      return { valor: parseFloat(r.valor) || 0, em: r.em || null };
+    }
+    function esperadoRecebimento(chave, t) {
+      if (chave === 'aline') return t.aline;
+      if (chave === 'mae') return t.mae;
+      if (chave === 'tales') return t.tales;
+      return 0;
+    }
+    function gravarRecebimento(chave, valor) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (!est.recebimentos) est.recebimentos = {};
+      const v = Math.max(0, parseFloat(valor) || 0);
+      if (v <= 0) delete est.recebimentos[chave];
+      else est.recebimentos[chave] = { valor: v, em: new Date().toISOString() };
+      salvarDadosStorage();
+    }
+    function onInputRecebido(chave, valor) {
+      gravarRecebimento(chave, valor);
+      atualizarRecebimentoUI(chave, totaisDeEstrutura(obterOuCriarEstruturaMes(anoAtual, mesIndexAtual)));
+    }
+    function marcarRecebidoTudo(chave) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      const t = totaisDeEstrutura(est);
+      const esperado = esperadoRecebimento(chave, t);
+      if (esperado <= 0) {
+        mostrarToast('Não há valor a receber neste mês.');
+        return;
+      }
+      gravarRecebimento(chave, esperado);
+      atualizarRecebimentoUI(chave, t);
+      mostrarToast('Recebimento registrado: ' + formatarMoeda(esperado));
+    }
+    function limparRecebido(chave) {
+      gravarRecebimento(chave, 0);
+      atualizarRecebimentoUI(chave, totaisDeEstrutura(obterOuCriarEstruturaMes(anoAtual, mesIndexAtual)));
+      mostrarToast('Recebimento limpo.');
+    }
+    function atualizarRecebimentoUI(chave, t) {
+      const esperado = esperadoRecebimento(chave, t);
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      const r = lerRecebimento(est, chave);
+      const recebido = r.valor;
+      const falta = Math.max(0, esperado - recebido);
+      const quitado = esperado > 0 && (recebido + 0.005) >= esperado;
+      const status = document.getElementById('rec-' + chave + '-status');
+      const faltaEl = document.getElementById('rec-' + chave + '-falta');
+      const input = document.getElementById('rec-' + chave + '-input');
+      let txt = 'Nada a receber';
+      if (esperado > 0) {
+        if (recebido <= 0) txt = 'Não recebido';
+        else if (quitado) txt = 'Recebido' + (r.em ? ' em ' + dataCurta(r.em) : '');
+        else txt = 'Parcial';
+      }
+      if (status) status.innerText = txt;
+      if (faltaEl) faltaEl.innerText = esperado > 0 ? (quitado ? 'Quitado' : 'Falta ' + formatarMoeda(falta)) : '—';
+      if (input && document.activeElement !== input) {
+        input.value = recebido > 0 ? recebido.toFixed(2) : '';
       }
     }
-
-    // RENDERIZAÇÃO DAS ABAS
+    function renderRecebimentos(t) {
+      atualizarRecebimentoUI('aline', t);
+      atualizarRecebimentoUI('mae', t);
+      atualizarRecebimentoUI('tales', t);
+    }
+    function dataCurta(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+    }
+    /* ---------- CÁLCULOS ---------- */
+    function resultadoDiversos(item) {
+      const vNum = parseFloat(item.valor) || 0;
+      const isDiv = String(item.dividir || '').includes('/2');
+      return isDiv ? vNum / 2 : vNum;
+    }
+    function detalharAline(est) {
+      const e = est || {};
+      const cartoes = e.cartoes || {};
+      const grupos = [
+        { chave: 'cartoes', titulo: 'Cartões', itens: [], total: 0 },
+        { chave: 'casa', titulo: 'Casa (metade)', itens: [], total: 0 },
+        { chave: 'diversos', titulo: 'Diversos (divididos)', itens: [], total: 0 },
+        { chave: 'parcela', titulo: 'Parcela da casa (metade)', itens: [], total: 0 },
+        { chave: 'extras', titulo: 'Lançamentos extras', itens: [], total: 0 }
+      ];
+      const grupo = (k) => grupos.filter((g) => g.chave === k)[0];
+      const push = (k, nome, valor, devido) => {
+        const g = grupo(k);
+        if (!g) return;
+        g.itens.push({ nome: nome, valor: valor, devido: devido });
+        g.total += devido;
+      };
+      const somarCartao = (chave, rotulo) => {
+        const lista = cartoes[chave];
+        if (!Array.isArray(lista)) return;
+        lista.forEach((i) => {
+          const v = parseFloat(i.valor) || 0;
+          if (v > 0) push('cartoes', i.quem || rotulo, v, v);
+        });
+      };
+      somarCartao('bbAline', 'ALINE BB');
+      somarCartao('portoAline', 'ALINE PORTO');
+      (e.casa || []).forEach((i) => {
+        const v = parseFloat(i.valor) || 0;
+        if (v > 0) push('casa', i.quem || 'Item da casa', v, v / 2);
+      });
+      (e.diversos || []).forEach((i) => {
+        const v = parseFloat(i.valor) || 0;
+        if (v > 0 && String(i.dividir || '').includes('/2')) push('diversos', i.quem || 'Item diverso', v, v / 2);
+      });
+      (e.parcelaCasa || []).forEach((i) => {
+        const v = parseFloat(i.valor) || 0;
+        if (v > 0) push('parcela', i.parcela || 'Parcela', v, v / 2);
+      });
+      (Array.isArray(e.aline) ? e.aline : []).forEach((i) => {
+        const v = parseFloat(i.valor) || 0;
+        if (v > 0) push('extras', i.quem || 'Lançamento extra', v, v);
+      });
+      let total = 0;
+      let quantidade = 0;
+      grupos.forEach((g) => { total += g.total; quantidade += g.itens.length; });
+      return { grupos: grupos, total: total, quantidade: quantidade };
+    }
+    function totaisDeEstrutura(est) {
+      const e = est || {};
+      const cartoes = e.cartoes || {};
+      const soma = (l) => Array.isArray(l) ? l.reduce((acc, i) => acc + (parseFloat(i.valor) || 0), 0) : 0;
+      const casa = (e.casa || []).reduce((acc, i) => acc + ((parseFloat(i.valor) || 0) / 2), 0);
+      const diversos = (e.diversos || []).reduce((acc, i) => acc + resultadoDiversos(i), 0);
+      const diversosMetade = (e.diversos || []).reduce((acc, i) => {
+        const v = parseFloat(i.valor) || 0;
+        return acc + (String(i.dividir || '').includes('/2') ? v / 2 : 0);
+      }, 0);
+      const parcela = (e.parcelaCasa || []).reduce((acc, i) => acc + ((parseFloat(i.valor) || 0) / 2), 0);
+      const cartoesYuri = soma(cartoes.bbYuri) + soma(cartoes.portoYuri) + soma(cartoes.picpayYuri);
+      const cartoesAline = soma(cartoes.bbAline) + soma(cartoes.portoAline);
+      const faturaCartoes = cartoesYuri + cartoesAline;
+      const alineExtras = soma(e.aline);
+      const mae = soma(e.mae);
+      const tales = soma(e.tales);
+      const aline = cartoesAline + casa + diversosMetade + parcela + alineExtras;
+      const outros = mae + tales;
+      return {
+        casa: casa,
+        diversos: diversos,
+        diversosMetade: diversosMetade,
+        parcela: parcela,
+        cartoes: cartoesYuri,
+        cartoesYuri: cartoesYuri,
+        cartoesAline: cartoesAline,
+        faturaCartoes: faturaCartoes,
+        total: casa + diversos + parcela + cartoesYuri,
+        mae: mae,
+        tales: tales,
+        alineExtras: alineExtras,
+        aline: aline,
+        outros: outros,
+        aReceber: aline + outros
+      };
+    }
+    function totaisDoMes(est) {
+      return totaisDeEstrutura(est);
+    }
+    function atualizarResumoMensal(t) {
+      const set = (id, texto) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = texto;
+      };
+      set('resumo-total-mes', formatarMoeda(t.total));
+      set('resumo-casa', formatarMoeda(t.casa));
+      set('resumo-diversos', formatarMoeda(t.diversos));
+      set('resumo-parcela', formatarMoeda(t.parcela));
+      set('resumo-cartoes', formatarMoeda(t.cartoes));
+      set('resumo-aline', 'Aline ' + formatarMoeda(t.aline));
+      set('resumo-mae', 'Mãe ' + formatarMoeda(t.mae));
+      set('resumo-tales', 'Tales ' + formatarMoeda(t.tales));
+      set('resumo-areceber', 'Total a receber ' + formatarMoeda(t.aReceber));
+      set('barra-total-mes', formatarMoeda(t.total));
+      const donut = document.getElementById('resumo-donut');
+      if (!donut) return;
+      if (t.total > 0) {
+        const p1 = (t.casa / t.total) * 100;
+        const p2 = p1 + (t.diversos / t.total) * 100;
+        const p3 = p2 + (t.parcela / t.total) * 100;
+        donut.style.background = 'conic-gradient(#34d399 0 ' + p1 + '%, #60a5fa ' + p1 + '% ' + p2 + '%, #a78bfa ' + p2 + '% ' + p3 + '%, #fbbf24 ' + p3 + '% 100%)';
+      } else {
+        donut.style.background = 'conic-gradient(#334155 0 100%)';
+      }
+    }
+    function atualizarBadgesAbas(est) {
+      const contagem = {
+        casa: (est.casa || []).length,
+        diversos: (est.diversos || []).length,
+        parcelaCasa: (est.parcelaCasa || []).length,
+        cartoes: SUBS_CARTAO.reduce((acc, k) => acc + (((est.cartoes || {})[k] || []).length), 0),
+        aline: detalharAline(est).quantidade,
+        mae: (est.mae || []).length,
+        tales: (est.tales || []).length
+      };
+      Object.keys(contagem).forEach((k) => {
+        const el = document.getElementById(`badge-${k}`);
+        if (el) el.innerText = contagem[k];
+      });
+    }
+    /* ---------- TENDÊNCIA DO ANO ---------- */
+    function corDoGrupo(chave) {
+      if (chave === 'aReceber') return '#0ea5e9';
+      if (chave === 'aline') return '#d946ef';
+      if (chave === 'outros') return '#a855f7';
+      if (chave === 'cartoes') return '#f59e0b';
+      if (chave === 'diversos') return '#3b82f6';
+      if (chave === 'parcela') return '#8b5cf6';
+      if (chave === 'casa') return '#10b981';
+      return '#0d9488';
+    }
+    function alterarGrafico(valor) {
+      grupoGrafico = NOMES_GRUPO[valor] ? valor : 'total';
+      try { localStorage.setItem(CHAVE_GRAFICO, grupoGrafico); } catch (e) {}
+      renderizarEvolucao();
+    }
+    function alternarEvolucao() {
+      evolucaoAberta = !evolucaoAberta;
+      const corpo = document.getElementById('evolucao-corpo');
+      const botao = document.getElementById('btn-evolucao');
+      if (corpo) corpo.classList.toggle('hidden', !evolucaoAberta);
+      if (botao) {
+        botao.innerText = evolucaoAberta ? '−' : '+';
+        botao.title = evolucaoAberta ? 'Ocultar gráfico' : 'Mostrar gráfico';
+      }
+    }
+    function valoresDoGrupo(chave) {
+      return MESES.map((m, idx) => {
+        const est = dadosApp[getChaveMes(anoAtual, idx)];
+        if (!est) return 0;
+        const t = totaisDeEstrutura(est);
+        return t[chave] || 0;
+      });
+    }
+    function seriesDoGrafico() {
+      if (grupoGrafico === 'total') {
+        return [
+          { nome: 'A pagar', cor: '#0d9488', valores: valoresDoGrupo('total'), area: true },
+          { nome: 'A receber', cor: '#d946ef', valores: valoresDoGrupo('aReceber'), area: false }
+        ];
+      }
+      return [{
+        nome: NOMES_GRUPO[grupoGrafico],
+        cor: corDoGrupo(grupoGrafico),
+        valores: valoresDoGrupo(grupoGrafico),
+        area: true
+      }];
+    }
+    function renderizarEvolucao() {
+      const cont = document.getElementById('evolucao-grafico');
+      if (!cont) return;
+      const series = seriesDoGrafico();
+      let max = 0;
+      series.forEach((s) => {
+        s.total = 0;
+        s.valores.forEach((v) => {
+          if (v > max) max = v;
+          s.total += v;
+        });
+        s.media = s.total / 12;
+      });
+      const maiorMedia = series.reduce((acc, s) => Math.max(acc, s.media), 0);
+      const topo = Math.max(max, maiorMedia, 1) * 1.16;
+      const W = 340;
+      const H = 158;
+      const padL = 10;
+      const padR = 10;
+      const padT = 16;
+      const padB = 26;
+      const innerW = W - padL - padR;
+      const innerH = H - padT - padB;
+      const passo = innerW / 11;
+      const px = (i) => padL + passo * i;
+      const py = (v) => padT + innerH - (Math.min(v, topo) / topo) * innerH;
+      const base = padT + innerH;
+      let svg = '';
+      svg += '<line x1="' + padL + '" y1="' + base.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + base.toFixed(1) + '" class="graf-grid" stroke-width="1"/>';
+      series.forEach((s) => {
+        const pontos = s.valores.map((v, i) => px(i).toFixed(1) + ',' + py(v).toFixed(1));
+        const dLinha = 'M' + pontos.join(' L');
+        if (s.area) {
+          const dArea = dLinha + ' L' + px(11).toFixed(1) + ',' + base.toFixed(1) + ' L' + px(0).toFixed(1) + ',' + base.toFixed(1) + ' Z';
+          svg += '<path d="' + dArea + '" fill="' + s.cor + '" opacity="0.10"/>';
+        }
+        svg += '<line x1="' + padL + '" y1="' + py(s.media).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + py(s.media).toFixed(1) + '" stroke="' + s.cor + '" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>';
+        svg += '<path d="' + dLinha + '" fill="none" stroke="' + s.cor + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+        s.valores.forEach((v, i) => {
+          const ativo = i === mesIndexAtual;
+          svg += '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(v).toFixed(1) + '" r="' + (ativo ? 4 : 2.5) + '" fill="' + s.cor + '"' + (ativo ? ' stroke="#f59e0b" stroke-width="2"' : '') + '/>';
+        });
+      });
+      MESES.forEach((m, i) => {
+        const ativo = i === mesIndexAtual;
+        svg += '<text x="' + px(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="7.5" font-weight="800" fill="' + (ativo ? '#dc2626' : '#94a3b8') + '">' + m.nome.slice(0, 3) + '</text>';
+      });
+      let toques = '';
+      MESES.forEach((m, i) => {
+        const x = px(i) - passo / 2;
+        const titulo = series.map((s) => s.nome + ': ' + formatarMoeda(s.valores[i])).join(' · ');
+        toques += '<rect class="graf-toque" x="' + x.toFixed(1) + '" y="0" width="' + passo.toFixed(1) + '" height="' + H + '" fill="transparent" onclick="selecionarMes(' + i + ')"><title>' + m.nome + ' de ' + anoAtual + ' — ' + titulo + '</title></rect>';
+      });
+      let legenda = '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">';
+      series.forEach((s) => {
+        legenda += '<span class="inline-flex items-center gap-1 text-[9px] font-extrabold text-slate-500"><span class="inline-block w-3 h-[3px] rounded-full" style="background:' + s.cor + '"></span>' + escapeHtml(s.nome) + ' <span class="text-slate-400 font-bold">média ' + formatarMoeda(s.media) + '</span></span>';
+      });
+      legenda += '<span class="inline-flex items-center gap-1 text-[9px] font-bold text-slate-400"><span class="inline-block w-4 border-t border-dashed border-slate-400"></span>média dos 12 meses</span>';
+      legenda += '</div>';
+      cont.innerHTML = legenda + '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-auto select-none" role="img" aria-label="Tendência em ' + anoAtual + '">' + svg + toques + '</svg>';
+      const resumo = document.getElementById('evolucao-resumo');
+      if (resumo) {
+        if (series.length === 1) {
+          resumo.innerText = NOMES_GRUPO[grupoGrafico] + ' · média ' + formatarMoeda(series[0].media) + '/mês (12m) · maior mês ' + formatarMoeda(max);
+        } else {
+          resumo.innerText = 'A pagar média ' + formatarMoeda(series[0].media) + '/mês · a receber média ' + formatarMoeda(series[1].media) + '/mês';
+        }
+      }
+    }
+    /* ---------- RENDERIZAÇÃO DAS ABAS ---------- */
     function renderizarTodasAbas() {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
-
-      // 1. CASA
       renderTabelaSimples('casa', est.casa, (item, idx) => `
-        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('casa', ${idx}, 'quem', this.value)" placeholder="Ex: Água" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs"></td>
-        <td class="py-1.5 px-1"><input type="number" step="0.01" value="${item.valor||''}" oninput="onChangeItemVal('casa', ${idx}, 'valor', this.value, this)" placeholder="0.00" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs font-semibold"></td>
-        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('casa', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs text-slate-600"></td>
-        <td class="py-1.5 px-1 text-emerald-800 font-bold"><span class="badge-res">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
-        <td class="py-1.5 px-1 text-center"><button onclick="removerItem('casa', ${idx})" class="text-slate-300 hover:text-red-500">✕</button></td>
+        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('casa', ${idx}, 'quem', this.value)" placeholder="Ex: Água" class="inp"></td>
+        <td class="py-1 px-1"><input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('casa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('casa', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-1 px-1 text-right"><span class="badge-res inline-flex rounded-lg bg-emerald-50 text-emerald-700 font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
+        <td class="py-1 px-1">
+          <div class="flex items-center justify-end gap-0.5">
+            <button onclick="duplicarItem('casa', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
+            <button onclick="removerItem('casa', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
+          </div>
+        </td>
       `);
-
-      // 2. DIVERSOS
       renderTabelaSimples('diversos', est.diversos, (item, idx) => {
         const isDiv = String(item.dividir || '').includes('/2');
-        const vNum = parseFloat(item.valor) || 0;
-        const res = isDiv ? (vNum / 2) : vNum;
         return `
-          <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('diversos', ${idx}, 'quem', this.value)" placeholder="Ex: Pai" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs"></td>
-          <td class="py-1.5 px-1"><input type="number" step="0.01" value="${item.valor||''}" oninput="onChangeItemVal('diversos', ${idx}, 'valor', this.value, this)" placeholder="0.00" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs font-semibold"></td>
-          <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('diversos', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs text-slate-600"></td>
-          <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.dividir||'')}" oninput="onChangeDividir('diversos', ${idx}, this.value, this)" placeholder="Digite /2" class="w-full bg-slate-50 border rounded px-1 py-1 text-xs text-blue-700 font-bold"></td>
-          <td class="py-1.5 px-1 text-emerald-800 font-bold"><span class="badge-res">${formatarMoeda(res)}</span></td>
-          <td class="py-1.5 px-1 text-center"><button onclick="removerItem('diversos', ${idx})" class="text-slate-300 hover:text-red-500">✕</button></td>
+          <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('diversos', ${idx}, 'quem', this.value)" placeholder="Ex: Pai" class="inp"></td>
+          <td class="py-1 px-1"><input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('diversos', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+          <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('diversos', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+          <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.dividir||'')}" oninput="onChangeDividir('diversos', ${idx}, this.value, this)" placeholder="/2" class="inp text-blue-700 font-extrabold text-center"></td>
+          <td class="py-1 px-1 text-right"><span class="badge-res inline-flex rounded-lg ${isDiv ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'} font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda(resultadoDiversos(item))}</span></td>
+          <td class="py-1 px-1">
+            <div class="flex items-center justify-end gap-0.5">
+              <button onclick="duplicarItem('diversos', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
+              <button onclick="removerItem('diversos', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
+            </div>
+          </td>
         `;
       });
-
-      // 3. PARCELA DA CASA
       renderTabelaSimples('parcelaCasa', est.parcelaCasa, (item, idx) => `
-        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.parcela||'')}" oninput="onChangeParcelaCasa(${idx}, this.value)" placeholder="Ex: 56/180" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs font-bold text-slate-700"></td>
-        <td class="py-1.5 px-1"><input type="number" step="0.01" value="${item.valor||''}" oninput="onChangeItemVal('parcelaCasa', ${idx}, 'valor', this.value, this)" placeholder="0.00" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs font-semibold"></td>
-        <td class="py-1.5 px-1 text-emerald-800 font-bold"><span class="badge-res">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
-        <td class="py-1.5 px-1 text-center"><button onclick="removerItem('parcelaCasa', ${idx})" class="text-slate-300 hover:text-red-500">✕</button></td>
+        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.parcela||'')}" oninput="onChangeParcelaCasa(${idx}, this.value)" placeholder="56/180" class="inp font-extrabold text-slate-700"></td>
+        <td class="py-1 px-1"><input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('parcelaCasa', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1 text-right"><span class="badge-res inline-flex rounded-lg bg-emerald-50 text-emerald-700 font-extrabold px-2 py-1 text-[11px] tabular-nums">${formatarMoeda((parseFloat(item.valor)||0)/2)}</span></td>
+        <td class="py-1 px-1">
+          <div class="flex items-center justify-end gap-0.5">
+            <button onclick="duplicarItem('parcelaCasa', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
+            <button onclick="removerItem('parcelaCasa', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
+          </div>
+        </td>
       `);
-
-      // 4. CARTÕES
-      renderSubCartao('bbYuri', est.cartoes.bbYuri);
-      renderSubCartao('bbAline', est.cartoes.bbAline);
-      renderSubCartao('portoYuri', est.cartoes.portoYuri);
-      renderSubCartao('portoAline', est.cartoes.portoAline);
-      renderSubCartao('picpayYuri', est.cartoes.picpayYuri);
-
-      // 5. MÃE
+      SUBS_CARTAO.forEach((k) => renderSubCartao(k, (est.cartoes || {})[k]));
+      renderTabelaSimples('aline', est.aline, (item, idx) => `
+        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('aline', ${idx}, 'quem', this.value)" placeholder="Ex: Empréstimo" class="inp"></td>
+        <td class="py-1 px-1"><input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('aline', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('aline', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-1 px-1">
+          <div class="flex items-center justify-end gap-0.5">
+            <button onclick="duplicarItem('aline', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
+            <button onclick="removerItem('aline', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
+          </div>
+        </td>
+      `);
       renderTabelaSimples('mae', est.mae, (item, idx) => `
-        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('mae', ${idx}, 'quem', this.value)" placeholder="Descrição" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs"></td>
-        <td class="py-1.5 px-1"><input type="number" step="0.01" value="${item.valor||''}" oninput="onChangeItemVal('mae', ${idx}, 'valor', this.value, this)" placeholder="0.00" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs font-semibold"></td>
-        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('mae', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs text-slate-600"></td>
-        <td class="py-1.5 px-1 text-center"><button onclick="removerItem('mae', ${idx})" class="text-slate-300 hover:text-red-500">✕</button></td>
+        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('mae', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
+        <td class="py-1 px-1"><input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('mae', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('mae', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-1 px-1">
+          <div class="flex items-center justify-end gap-0.5">
+            <button onclick="duplicarItem('mae', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
+            <button onclick="removerItem('mae', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
+          </div>
+        </td>
       `);
-
-      // 6. TALES
       renderTabelaSimples('tales', est.tales, (item, idx) => `
-        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('tales', ${idx}, 'quem', this.value)" placeholder="Descrição" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs"></td>
-        <td class="py-1.5 px-1"><input type="number" step="0.01" value="${item.valor||''}" oninput="onChangeItemVal('tales', ${idx}, 'valor', this.value, this)" placeholder="0.00" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs font-semibold"></td>
-        <td class="py-1.5 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('tales', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="w-full bg-slate-50 border rounded px-1.5 py-1 text-xs text-slate-600"></td>
-        <td class="py-1.5 px-1 text-center"><button onclick="removerItem('tales', ${idx})" class="text-slate-300 hover:text-red-500">✕</button></td>
+        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.quem)}" oninput="onChangeItem('tales', ${idx}, 'quem', this.value)" placeholder="Descrição" class="inp"></td>
+        <td class="py-1 px-1"><input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeItemVal('tales', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num"></td>
+        <td class="py-1 px-1"><input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeItemPropagado('tales', ${idx}, 'vezes', this.value)" placeholder="FIXA" class="inp text-slate-500"></td>
+        <td class="py-1 px-1">
+          <div class="flex items-center justify-end gap-0.5">
+            <button onclick="duplicarItem('tales', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
+            <button onclick="removerItem('tales', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
+          </div>
+        </td>
       `);
     }
-
     function renderTabelaSimples(nomeAba, lista, geradorTr) {
       const tbody = document.getElementById(`tabela-${nomeAba}`);
       if (!tbody) return;
       tbody.innerHTML = '';
       if (!lista || lista.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-3 text-center text-slate-400 italic">Nenhum item lançado.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400 italic text-[11px]">Nenhum item lançado neste mês.</td></tr>`;
         return;
       }
       lista.forEach((item, idx) => {
         const tr = document.createElement('tr');
+        tr.className = 'linha-item';
         tr.innerHTML = geradorTr(item, idx);
         tbody.appendChild(tr);
       });
     }
-
     function renderSubCartao(chaveSub, lista) {
       const cont = document.getElementById(`cont-${chaveSub}`);
       if (!cont) return;
       cont.innerHTML = '';
       if (!lista || lista.length === 0) {
-        cont.innerHTML = `<div class="text-[11px] text-slate-400 italic py-1">Sem itens.</div>`;
+        cont.innerHTML = `<div class="text-[10px] text-slate-400 italic py-1.5">Sem itens.</div>`;
         return;
       }
       lista.forEach((item, idx) => {
         const div = document.createElement('div');
-        div.className = 'flex items-center gap-1.5 my-1';
+        div.className = 'flex items-center gap-1.5';
         div.innerHTML = `
-          <input type="text" value="${escapeHtml(item.quem||'')}" oninput="onChangeSubCartao('${chaveSub}', ${idx}, 'quem', this.value)" placeholder="Quem / O que" class="flex-1 bg-white border rounded px-1.5 py-1 text-xs">
-          <input type="number" step="0.01" value="${item.valor||''}" oninput="onChangeSubCartaoVal('${chaveSub}', ${idx}, 'valor', this.value, this)" placeholder="0.00" class="w-20 bg-white border rounded px-1.5 py-1 text-xs font-semibold">
-          <input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeSubCartaoPropagado('${chaveSub}', ${idx}, 'vezes', this.value)" placeholder="Vezes" class="w-16 bg-white border rounded px-1 py-1 text-xs text-slate-500">
-          <button onclick="removerSubCartao('${chaveSub}', ${idx})" class="text-slate-300 hover:text-red-500 p-1">✕</button>
+          <input type="text" value="${escapeHtml(item.quem||'')}" oninput="onChangeSubCartao('${chaveSub}', ${idx}, 'quem', this.value)" placeholder="Quem / O que" class="inp flex-1">
+          <input type="number" step="0.01" inputmode="decimal" value="${item.valor||''}" oninput="onChangeSubCartaoVal('${chaveSub}', ${idx}, 'valor', this.value, this)" placeholder="0,00" class="inp inp-num w-20">
+          <input type="text" value="${escapeHtml(item.vezes||'')}" oninput="onChangeSubCartaoPropagado('${chaveSub}', ${idx}, 'vezes', this.value)" placeholder="Vezes" class="inp w-16 text-slate-500">
+          <button onclick="duplicarSubCartao('${chaveSub}', ${idx})" class="btn-ico" title="Duplicar">⧉</button>
+          <button onclick="removerSubCartao('${chaveSub}', ${idx})" class="btn-ico perigo" title="Excluir">✕</button>
         `;
         cont.appendChild(div);
       });
     }
-
-    // HANDLERS (PRESERVANDO FOCO DO TECLADO NO CELULAR)
+    function renderAbaAline(est) {
+      const d = detalharAline(est);
+      const set = (id, texto) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = texto;
+      };
+      set('subtotal-aline', formatarMoeda(d.total));
+      const mapa = {
+        cartoes: 'aline-cartoes',
+        casa: 'aline-casa',
+        diversos: 'aline-diversos',
+        parcela: 'aline-parcela',
+        extras: 'aline-extras'
+      };
+      d.grupos.forEach((g) => { set(mapa[g.chave], formatarMoeda(g.total)); });
+      const tbody = document.getElementById('tabela-aline-calculo');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      const visiveis = d.grupos.filter((g) => g.chave !== 'extras' && g.itens.length > 0);
+      if (!visiveis.length) {
+        tbody.innerHTML = '<tr><td colspan="3" class="py-6 text-center text-slate-400 italic text-[11px]">Nada calculado neste mês.</td></tr>';
+        return;
+      }
+      visiveis.forEach((g) => {
+        const cab = document.createElement('tr');
+        cab.className = 'bg-fuchsia-50/70';
+        cab.innerHTML = '<td colspan="3" class="px-2 py-1 text-[9px] font-extrabold uppercase tracking-wide text-fuchsia-700">' + escapeHtml(g.titulo) + ' — ' + formatarMoeda(g.total) + '</td>';
+        tbody.appendChild(cab);
+        g.itens.forEach((it) => {
+          const tr = document.createElement('tr');
+          tr.className = 'linha-item';
+          const detalhe = it.devido !== it.valor ? ' <span class="text-[9px] text-slate-400 font-bold">(metade)</span>' : '';
+          tr.innerHTML = `
+            <td class="py-1.5 px-1 text-[11px] font-bold text-slate-700">${escapeHtml(it.nome)}${detalhe}</td>
+            <td class="py-1.5 px-1 text-right tabular-nums text-[11px] text-slate-500">${formatarMoeda(it.valor)}</td>
+            <td class="py-1.5 px-1 text-right tabular-nums text-[11px] font-extrabold text-fuchsia-700">${formatarMoeda(it.devido)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+    }
+    /* ---------- HANDLERS ---------- */
     function onChangeItem(aba, idx, campo, val) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est[aba] && est[aba][idx]) {
@@ -760,21 +1816,18 @@
         salvarDadosStorage();
       }
     }
-
     function onChangeItemVal(aba, idx, campo, val, inputEl) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est[aba] && est[aba][idx]) {
         est[aba][idx][campo] = val;
         salvarDadosStorage();
-
         const tr = inputEl.closest('tr');
         if (tr) {
           const badge = tr.querySelector('.badge-res');
           if (badge) {
             const vNum = parseFloat(val) || 0;
             if (aba === 'diversos') {
-              const isDiv = String(est.diversos[idx].dividir || '').includes('/2');
-              badge.innerText = formatarMoeda(isDiv ? vNum / 2 : vNum);
+              badge.innerText = formatarMoeda(resultadoDiversos(est.diversos[idx]));
             } else {
               badge.innerText = formatarMoeda(vNum / 2);
             }
@@ -783,26 +1836,19 @@
         atualizarTotaisGerais();
       }
     }
-
     function onChangeDividir(aba, idx, val, inputEl) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est[aba] && est[aba][idx]) {
         est[aba][idx].dividir = val;
         salvarDadosStorage();
-
         const tr = inputEl.closest('tr');
         if (tr) {
           const badge = tr.querySelector('.badge-res');
-          if (badge) {
-            const vNum = parseFloat(est[aba][idx].valor) || 0;
-            const isDiv = String(val).includes('/2');
-            badge.innerText = formatarMoeda(isDiv ? vNum / 2 : vNum);
-          }
+          if (badge) badge.innerText = formatarMoeda(resultadoDiversos(est[aba][idx]));
         }
         atualizarTotaisGerais();
       }
     }
-
     function onChangeItemPropagado(aba, idx, campo, val) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est[aba] && est[aba][idx]) {
@@ -813,7 +1859,6 @@
         propagarSerie(aba, item);
       }
     }
-
     function onChangeParcelaCasa(idx, val) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est.parcelaCasa && est.parcelaCasa[idx]) {
@@ -824,28 +1869,25 @@
         propagarSerie('parcelaCasa', item);
       }
     }
-
-    // REPLICAÇÃO MÊS A MÊS E ANO A ANO
+    /* ---------- REPLICAÇÃO DE SÉRIE ---------- */
+    // Parcela (3/6): replica nome, rótulo e valor, porque a parcela costuma ser igual.
+    // FIXA (recorrente): replica apenas o nome e o marcador. O VALOR nunca é copiado,
+    // porque contas como água e luz mudam a cada mês.
     function propagarSerie(aba, itemOrigem) {
       if (!itemOrigem || !itemOrigem.seriesId) return;
-
       const textoVezes = String(itemOrigem.vezes || itemOrigem.parcela || '').trim().toUpperCase();
       const matchParcela = textoVezes.match(/^(\d+)\/(\d+)$/);
-
       let mLocal = mesIndexAtual;
       let aLocal = anoAtual;
-
       if (matchParcela) {
-        let pAtual = parseInt(matchParcela[1]);
-        let pTotal = parseInt(matchParcela[2]);
-
+        const pAtual = parseInt(matchParcela[1], 10);
+        const pTotal = parseInt(matchParcela[2], 10);
         for (let step = 1; step <= (pTotal - pAtual); step++) {
           mLocal++;
           if (mLocal > 11) { mLocal = 0; aLocal++; }
           if (aLocal > 2035) break;
-
           const estFutura = obterOuCriarEstruturaMes(aLocal, mLocal);
-          let itemFuturo = (estFutura[aba] || []).find(i => i.seriesId === itemOrigem.seriesId);
+          let itemFuturo = (estFutura[aba] || []).filter((i) => i.seriesId === itemOrigem.seriesId)[0];
           if (!itemFuturo) {
             itemFuturo = { id: gerareIdUnico(), seriesId: itemOrigem.seriesId };
             estFutura[aba].push(itemFuturo);
@@ -857,27 +1899,27 @@
           } else {
             itemFuturo.vezes = `${pAtual + step}/${pTotal}`;
           }
+          marcarMesSujo(aLocal, mLocal);
         }
       } else if (textoVezes.includes('FIXA') || textoVezes.includes('FIXO')) {
         for (let step = 1; step <= 24; step++) {
           mLocal++;
           if (mLocal > 11) { mLocal = 0; aLocal++; }
           if (aLocal > 2035) break;
-
           const estFutura = obterOuCriarEstruturaMes(aLocal, mLocal);
-          let itemFuturo = (estFutura[aba] || []).find(i => i.seriesId === itemOrigem.seriesId);
+          let itemFuturo = (estFutura[aba] || []).filter((i) => i.seriesId === itemOrigem.seriesId)[0];
           if (!itemFuturo) {
-            itemFuturo = { id: gerareIdUnico(), seriesId: itemOrigem.seriesId };
+            itemFuturo = { id: gerareIdUnico(), seriesId: itemOrigem.seriesId, valor: '' };
             estFutura[aba].push(itemFuturo);
           }
           itemFuturo.quem = itemOrigem.quem || '';
-          itemFuturo.valor = itemOrigem.valor || '';
           itemFuturo.vezes = 'FIXA';
+          if (itemFuturo.valor === undefined) itemFuturo.valor = '';
+          marcarMesSujo(aLocal, mLocal);
         }
       }
       salvarDadosStorage();
     }
-
     function onChangeSubCartao(chaveSub, idx, campo, val) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est.cartoes[chaveSub] && est.cartoes[chaveSub][idx]) {
@@ -885,7 +1927,6 @@
         salvarDadosStorage();
       }
     }
-
     function onChangeSubCartaoVal(chaveSub, idx, campo, val, inputEl) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est.cartoes[chaveSub] && est.cartoes[chaveSub][idx]) {
@@ -894,7 +1935,6 @@
         atualizarTotaisGerais();
       }
     }
-
     function onChangeSubCartaoPropagado(chaveSub, idx, campo, val) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est.cartoes[chaveSub] && est.cartoes[chaveSub][idx]) {
@@ -904,17 +1944,39 @@
         salvarDadosStorage();
       }
     }
-
-    // ADICIONAR E REMOVER
+    /* ---------- ADICIONAR, DUPLICAR E REMOVER ---------- */
     function adicionarItem(aba) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (!est[aba]) est[aba] = [];
-      est[aba].push({ id: gerareIdUnico(), quem: '', valor: '', vezes: '' });
+      if (aba === 'parcelaCasa') {
+        est[aba].push({ id: gerareIdUnico(), parcela: '', valor: '' });
+      } else {
+        est[aba].push({ id: gerareIdUnico(), quem: '', valor: '', vezes: '' });
+      }
       salvarDadosStorage();
       renderizarTodasAbas();
       atualizarTotaisGerais();
+      if (aba === 'aline') {
+        const novo = est[aba][est[aba].length - 1];
+        const alvo = document.querySelector('[data-campo-extra="aline"][data-id="' + novo.id + '"]');
+        if (alvo) {
+          if (alvo.scrollIntoView) alvo.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          alvo.focus();
+        }
+      }
     }
-
+    function duplicarItem(aba, idx) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      if (!est[aba] || !est[aba][idx]) return;
+      const copia = JSON.parse(JSON.stringify(est[aba][idx]));
+      copia.id = gerareIdUnico();
+      delete copia.seriesId;
+      est[aba].splice(idx + 1, 0, copia);
+      salvarDadosStorage();
+      renderizarTodasAbas();
+      atualizarTotaisGerais();
+      mostrarToast('Item duplicado.');
+    }
     function removerItem(aba, idx) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est[aba]) {
@@ -924,7 +1986,6 @@
         atualizarTotaisGerais();
       }
     }
-
     function adicionarSubCartao(chaveSub) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (!est.cartoes[chaveSub]) est.cartoes[chaveSub] = [];
@@ -933,7 +1994,19 @@
       renderSubCartao(chaveSub, est.cartoes[chaveSub]);
       atualizarTotaisGerais();
     }
-
+    function duplicarSubCartao(chaveSub, idx) {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      const lista = est.cartoes[chaveSub];
+      if (!lista || !lista[idx]) return;
+      const copia = JSON.parse(JSON.stringify(lista[idx]));
+      copia.id = gerareIdUnico();
+      delete copia.seriesId;
+      lista.splice(idx + 1, 0, copia);
+      salvarDadosStorage();
+      renderSubCartao(chaveSub, lista);
+      atualizarTotaisGerais();
+      mostrarToast('Item duplicado.');
+    }
     function removerSubCartao(chaveSub, idx) {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
       if (est.cartoes[chaveSub]) {
@@ -943,184 +2016,634 @@
         atualizarTotaisGerais();
       }
     }
-
-    // CÁLCULO DE TOTAIS
+    /* ---------- TOTAIS GERAIS ---------- */
     function atualizarTotaisGerais() {
       const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
-
-      // 1. CASA
-      const subCasa = (est.casa || []).reduce((acc, i) => acc + ((parseFloat(i.valor) || 0) / 2), 0);
-      document.getElementById('subtotal-casa').innerText = formatarMoeda(subCasa);
-
-      // 2. DIVERSOS
-      const subDiversos = (est.diversos || []).reduce((acc, i) => {
-        const vNum = parseFloat(i.valor) || 0;
-        const isDiv = String(i.dividir || '').includes('/2');
-        return acc + (isDiv ? vNum / 2 : vNum);
-      }, 0);
-      document.getElementById('subtotal-diversos').innerText = formatarMoeda(subDiversos);
-
-      // 3. PARCELA DA CASA
-      const subParcela = (est.parcelaCasa || []).reduce((acc, i) => acc + ((parseFloat(i.valor) || 0) / 2), 0);
-      document.getElementById('subtotal-parcelaCasa').innerText = formatarMoeda(subParcela);
-
-      // 4. CARTÕES
-      const sumBB = sumList(est.cartoes.bbYuri) + sumList(est.cartoes.bbAline);
-      const sumPorto = sumList(est.cartoes.portoYuri) + sumList(est.cartoes.portoAline);
-      const sumPicpay = sumList(est.cartoes.picpayYuri);
-
-      document.getElementById('subtotal-cartao-bb').innerText = formatarMoeda(sumBB);
-      document.getElementById('subtotal-cartao-porto').innerText = formatarMoeda(sumPorto);
-      document.getElementById('subtotal-cartao-picpay').innerText = formatarMoeda(sumPicpay);
-      document.getElementById('subtotal-cartoes-tudo').innerText = formatarMoeda(sumBB + sumPorto + sumPicpay);
-
-      // 5. MÃE & TALES
-      const subMae = (est.mae || []).reduce((acc, i) => acc + (parseFloat(i.valor) || 0), 0);
-      const subTales = (est.tales || []).reduce((acc, i) => acc + (parseFloat(i.valor) || 0), 0);
-
-      document.getElementById('subtotal-mae').innerText = formatarMoeda(subMae);
-      document.getElementById('subtotal-tales').innerText = formatarMoeda(subTales);
+      const t = totaisDeEstrutura(est);
+      const set = (id, texto) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = texto;
+      };
+      set('subtotal-casa', formatarMoeda(t.casa));
+      set('subtotal-diversos', formatarMoeda(t.diversos));
+      set('subtotal-parcelaCasa', formatarMoeda(t.parcela));
+      const bbY = sumList(est.cartoes.bbYuri);
+      const bbA = sumList(est.cartoes.bbAline);
+      const poY = sumList(est.cartoes.portoYuri);
+      const poA = sumList(est.cartoes.portoAline);
+      const piY = sumList(est.cartoes.picpayYuri);
+      set('subtotal-cartao-bb', formatarMoeda(bbY + bbA));
+      set('cartao-bb-seu', formatarMoeda(bbY));
+      set('cartao-bb-aline', formatarMoeda(bbA));
+      set('subtotal-cartao-porto', formatarMoeda(poY + poA));
+      set('cartao-porto-seu', formatarMoeda(poY));
+      set('cartao-porto-aline', formatarMoeda(poA));
+      set('subtotal-cartao-picpay', formatarMoeda(piY));
+      set('subtotal-cartoes-tudo', formatarMoeda(t.faturaCartoes));
+      set('subtotal-cartoes-seu', formatarMoeda(t.cartoesYuri));
+      set('subtotal-cartoes-aline', formatarMoeda(t.cartoesAline));
+      set('subtotal-mae', formatarMoeda(t.mae));
+      set('subtotal-tales', formatarMoeda(t.tales));
+      atualizarResumoMensal(t);
+      atualizarBadgesAbas(est);
+      renderAbaAline(est);
+      renderRecebimentos(t);
+      renderizarEvolucao();
     }
-
     function sumList(lista) {
-      if (!lista) return 0;
+      if (!Array.isArray(lista)) return 0;
       return lista.reduce((acc, i) => acc + (parseFloat(i.valor) || 0), 0);
     }
-
     function formatarMoeda(v) {
       return (parseFloat(v) || 0).toLocaleString('pt-BR', {
         style: 'currency',
         currency: 'BRL'
       });
     }
-
     function escapeHtml(texto) {
       if (!texto) return '';
       return String(texto)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
-
-    // MODAIS E BACKUP
+    /* ---------- MENSAGEM PARA A ALINE ---------- */
+    function textoMensagemAline() {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      const d = detalharAline(est);
+      const r = lerRecebimento(est, 'aline');
+      const m = MESES[mesIndexAtual];
+      const proximo = m.proximo;
+      const anoProximo = (mesIndexAtual === 11) ? (anoAtual + 1) : anoAtual;
+      const linhas = [];
+      linhas.push('*CONTROLE FINANCEIRO — ALINE*');
+      linhas.push(m.nome + ' de ' + anoAtual + ' · vence em ' + proximo + ' de ' + anoProximo);
+      linhas.push('');
+      d.grupos.forEach((g) => {
+        if (!g.itens.length) return;
+        linhas.push('*' + g.titulo + ' — ' + formatarMoeda(g.total) + '*');
+        g.itens.forEach((it) => {
+          const detalhe = it.devido !== it.valor ? ' (metade de ' + formatarMoeda(it.valor) + ')' : '';
+          linhas.push('• ' + it.nome + ' — ' + formatarMoeda(it.devido) + detalhe);
+        });
+        linhas.push('');
+      });
+      linhas.push('*TOTAL A RECEBER: ' + formatarMoeda(d.total) + '*');
+      if (r.valor > 0) {
+        linhas.push('');
+        linhas.push('Já recebido: ' + formatarMoeda(r.valor));
+        linhas.push('Falta: ' + formatarMoeda(Math.max(0, d.total - r.valor)));
+      }
+      return linhas.join('\n');
+    }
+    function copiarTexto(texto) {
+      const finalizar = () => mostrarToast('Mensagem copiada. Cole no WhatsApp.');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(finalizar).catch(() => fallbackCopiar(texto));
+        return;
+      }
+      fallbackCopiar(texto);
+    }
+    function fallbackCopiar(texto) {
+      const area = document.createElement('textarea');
+      area.value = texto;
+      area.setAttribute('readonly', 'readonly');
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        mostrarToast('Mensagem copiada. Cole no WhatsApp.');
+      } catch (e) {
+        mostrarToast('Não foi possível copiar a mensagem.');
+      }
+      area.remove();
+    }
+    function exportarAlineMensagem() {
+      const est = obterOuCriarEstruturaMes(anoAtual, mesIndexAtual);
+      const d = detalharAline(est);
+      if (d.total <= 0) {
+        mostrarToast('Nada a receber em ' + MESES[mesIndexAtual].nome + ' de ' + anoAtual + '.');
+        return;
+      }
+      const texto = textoMensagemAline();
+      if (navigator.share) {
+        navigator.share({
+          title: 'Aline — ' + MESES[mesIndexAtual].nome + ' de ' + anoAtual,
+          text: texto
+        }).catch((e) => {
+          if (e && e.name === 'AbortError') return;
+          copiarTexto(texto);
+        });
+        return;
+      }
+      copiarTexto(texto);
+    }
+    /* ---------- SINCRONIZAÇÃO ---------- */
+    function syncConfigurado() {
+      const u = String(CONFIG.url || '').trim();
+      const k = String(CONFIG.anonKey || '').trim();
+      if (u.indexOf('http') !== 0) return false;
+      if (u.indexOf('SEU-PROJETO') > -1) return false;
+      if (k.length < 20) return false;
+      if (k.indexOf('SUA_') > -1) return false;
+      return true;
+    }
+    function cabecalhosAuth() {
+      const h = {
+        'apikey': CONFIG.anonKey,
+        'Content-Type': 'application/json'
+      };
+      if (sessao.token) h['Authorization'] = 'Bearer ' + sessao.token;
+      return h;
+    }
+    function salvarSessao() {
+      try {
+        localStorage.setItem(CHAVE_SESSAO, JSON.stringify(sessao));
+      } catch (e) {}
+    }
+    function lerSessao() {
+      try {
+        const s = JSON.parse(localStorage.getItem(CHAVE_SESSAO) || 'null');
+        if (s && s.token) {
+          sessao.token = s.token;
+          sessao.refresh = s.refresh;
+          sessao.email = s.email;
+          sessao.userId = s.userId;
+          sessao.expiraEm = s.expiraEm || 0;
+        }
+      } catch (e) {}
+    }
+    function limparSessao() {
+      sessao = { token: null, refresh: null, email: null, userId: null, expiraEm: 0 };
+      cacheIdsMes.clear();
+      try { localStorage.removeItem(CHAVE_SESSAO); } catch (e) {}
+      try { localStorage.removeItem(CHAVE_CURSOR); } catch (e) {}
+    }
+    function aplicarSessao(corpo, email) {
+      sessao.token = corpo.access_token || null;
+      sessao.refresh = corpo.refresh_token || null;
+      sessao.email = (corpo.user && corpo.user.email) || email || sessao.email;
+      sessao.userId = (corpo.user && corpo.user.id) || sessao.userId;
+      sessao.expiraEm = Date.now() + ((corpo.expires_in || 3600) * 1000);
+      cacheIdsMes.clear();
+      salvarSessao();
+    }
+    function mensagemAuth(corpo, status) {
+      const msg = (corpo && (corpo.msg || corpo.error_description || corpo.message)) || '';
+      if (msg.indexOf('Invalid login') > -1 || msg.indexOf('invalid_grant') > -1) return 'E-mail ou senha incorretos.';
+      if (msg.indexOf('already registered') > -1 || msg.indexOf('User already') > -1) return 'Este e-mail já tem conta. Use Entrar.';
+      if (status === 422) return 'Verifique o e-mail e use uma senha com pelo menos 6 caracteres.';
+      if (status === 429) return 'Muitas tentativas. Aguarde um minuto.';
+      if (status === 401 || status === 403) return 'Chave de API recusada. Confira o CONFIG do app.';
+      if (status === 0) return 'Sem conexão com o servidor.';
+      return msg || 'Não foi possível concluir. Tente novamente.';
+    }
+    async function entrar(email, senha) {
+      const r = await fetch(CONFIG.url + '/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': CONFIG.anonKey },
+        body: JSON.stringify({ email: email, password: senha })
+      });
+      const corpo = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(mensagemAuth(corpo, r.status));
+      aplicarSessao(corpo, email);
+      return true;
+    }
+    async function cadastrar(email, senha) {
+      const r = await fetch(CONFIG.url + '/auth/v1/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': CONFIG.anonKey },
+        body: JSON.stringify({ email: email, password: senha })
+      });
+      const corpo = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(mensagemAuth(corpo, r.status));
+      if (corpo.access_token) aplicarSessao(corpo, email);
+      return corpo;
+    }
+    async function renovarToken() {
+      if (!sessao.refresh) throw new Error('Sessão expirada.');
+      const r = await fetch(CONFIG.url + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': CONFIG.anonKey },
+        body: JSON.stringify({ refresh_token: sessao.refresh })
+      });
+      if (!r.ok) throw new Error('Sessão expirada.');
+      const corpo = await r.json();
+      aplicarSessao(corpo, sessao.email);
+    }
+    async function enviarPendentes() {
+      const pendentes = Object.keys(metaSync).filter((k) => metaSync[k] && metaSync[k].sujo);
+      if (!pendentes.length) return 0;
+      const linhas = [];
+      for (const chave of pendentes) {
+        const meta = metaSync[chave];
+        const partes = chave.split('-');
+        const ano = parseInt(partes[0], 10);
+        const mes = parseInt(partes[1], 10);
+        if (!isFinite(ano) || !isFinite(mes)) continue;
+        const id = await idDoMes(ano, mes);
+        linhas.push({
+          id: id,
+          ano: ano,
+          mes: mes,
+          conteudo: meta.excluido ? null : (dadosApp[chave] || {}),
+          updated_at: meta.atualizadoEm,
+          deleted_at: meta.excluido ? meta.atualizadoEm : null
+        });
+      }
+      if (!linhas.length) return 0;
+      const r = await fetch(CONFIG.url + '/rest/v1/' + CONFIG.tabela, {
+        method: 'POST',
+        headers: Object.assign(cabecalhosAuth(), { 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+        body: JSON.stringify(linhas)
+      });
+      if (!r.ok) {
+        const txt = await r.text().catch(() => '');
+        throw new Error('Falha no envio (' + r.status + ') ' + txt.slice(0, 180));
+      }
+      pendentes.forEach((chave) => {
+        if (!metaSync[chave]) return;
+        if (metaSync[chave].excluido) delete metaSync[chave];
+        else metaSync[chave].sujo = false;
+      });
+      salvarMetaStorage();
+      return linhas.length;
+    }
+    async function puxarRemotos() {
+      let cursor = null;
+      try { cursor = localStorage.getItem(CHAVE_CURSOR); } catch (e) {}
+      let url = CONFIG.url + '/rest/v1/' + CONFIG.tabela + '?select=*&order=updated_at.asc&limit=1000';
+      if (cursor) url += '&updated_at=gt.' + encodeURIComponent(cursor);
+      const r = await fetch(url, { headers: cabecalhosAuth() });
+      if (!r.ok) {
+        const txt = await r.text().catch(() => '');
+        throw new Error('Falha na leitura (' + r.status + ') ' + txt.slice(0, 180));
+      }
+      const remotos = await r.json();
+      let maior = cursor || '';
+      let alterou = false;
+      (remotos || []).forEach((reg) => {
+        const chave = reg.ano + '-' + reg.mes;
+        const local = metaSync[chave];
+        const podeAplicar = !local || (!local.sujo && String(reg.updated_at || '') > String(local.atualizadoEm || ''));
+        if (podeAplicar) {
+          if (reg.deleted_at) {
+            delete dadosApp[chave];
+            delete metaSync[chave];
+          } else {
+            dadosApp[chave] = reg.conteudo || {};
+            metaSync[chave] = { atualizadoEm: reg.updated_at, sujo: false, excluido: false };
+          }
+          alterou = true;
+        }
+        if (String(reg.updated_at || '') > maior) maior = reg.updated_at;
+      });
+      if (maior) {
+        try { localStorage.setItem(CHAVE_CURSOR, maior); } catch (e) {}
+      }
+      if (alterou) {
+        salvarMetaStorage();
+        try { localStorage.setItem(CHAVE_STORAGE, JSON.stringify(dadosApp)); } catch (e) {}
+        carregarEstadoAtual();
+      }
+      return (remotos || []).length;
+    }
+    async function sincronizar() {
+      if (!syncConfigurado() || !sessao.token || sincronizando) {
+        atualizarStatusSync();
+        return;
+      }
+      if (!navigator.onLine) {
+        atualizarStatusSync();
+        return;
+      }
+      sincronizando = true;
+      atualizarStatusSync();
+      try {
+        if (sessao.expiraEm && Date.now() > sessao.expiraEm - 60000) {
+          await renovarToken();
+        }
+        await enviarPendentes();
+        await puxarRemotos();
+        try { localStorage.setItem(CHAVE_ULTIMA_SYNC, new Date().toISOString()); } catch (e) {}
+        atualizarInfoSync();
+      } catch (erro) {
+        console.error('Sincronização falhou', erro);
+        mostrarToast('Sincronização não concluída: ' + (erro && erro.message ? erro.message : 'erro de rede'));
+      } finally {
+        sincronizando = false;
+        atualizarStatusSync();
+      }
+    }
+    function agendarSync() {
+      if (!syncConfigurado() || !sessao.token) return;
+      clearTimeout(timerSync);
+      timerSync = setTimeout(() => { sincronizar(); }, 2000);
+    }
+    function atualizarStatusSync() {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      const btnLogin = document.getElementById('btn-abrir-login');
+      const btnSair = document.getElementById('btn-sair-conta');
+      if (!dot || !label) return;
+      dot.classList.remove('pulse-soft');
+      if (!syncConfigurado()) {
+        dot.className = 'dot bg-slate-500';
+        label.innerText = 'Local';
+        if (btnLogin) btnLogin.classList.add('hidden');
+        if (btnSair) btnSair.classList.add('hidden');
+        return;
+      }
+      if (btnLogin) btnLogin.classList.toggle('hidden', !!sessao.token);
+      if (btnSair) btnSair.classList.toggle('hidden', !sessao.token);
+      if (!sessao.token) {
+        dot.className = 'dot bg-amber-400';
+        label.innerText = 'Entrar';
+        return;
+      }
+      if (!navigator.onLine) {
+        dot.className = 'dot bg-amber-500';
+        label.innerText = 'Sem conexão';
+        return;
+      }
+      if (sincronizando) {
+        dot.className = 'dot bg-sky-400 pulse-soft';
+        label.innerText = 'Sincronizando';
+        return;
+      }
+      let em = null;
+      try { em = localStorage.getItem(CHAVE_ULTIMA_SYNC); } catch (e) {}
+      dot.className = 'dot bg-emerald-400';
+      label.innerText = em ? 'Sincronizado' : 'Sincronizar';
+    }
+    function atualizarInfoSync() {
+      const el = document.getElementById('info-sync');
+      if (!el) return;
+      let ultimoBackup = null;
+      let ultimaSync = null;
+      try {
+        ultimoBackup = localStorage.getItem(CHAVE_BACKUP);
+        ultimaSync = localStorage.getItem(CHAVE_ULTIMA_SYNC);
+      } catch (e) {}
+      const partes = [];
+      partes.push(ultimoBackup ? 'Último backup: ' + new Date(ultimoBackup).toLocaleDateString('pt-BR') : 'Nenhum backup registrado.');
+      if (ultimaSync) {
+        partes.push('Última sincronização: ' + new Date(ultimaSync).toLocaleString('pt-BR'));
+      }
+      if (syncConfigurado() && sessao.email) partes.push('Conta: ' + sessao.email);
+      partes.push('Versão ' + VERSAO_APP);
+      el.innerText = partes.join(' · ');
+    }
+    async function aoClicarSincronizar() {
+      if (!syncConfigurado()) {
+        mostrarToast('Sincronização não configurada. O app salva só neste aparelho.');
+        return;
+      }
+      if (!sessao.token) {
+        abrirModalLogin();
+        return;
+      }
+      await sincronizar();
+    }
+    function abrirModalLogin() {
+      const erro = document.getElementById('login-erro');
+      if (erro) erro.classList.add('hidden');
+      const modal = document.getElementById('modal-login');
+      if (modal) modal.classList.remove('hidden');
+      atualizarInfoSync();
+    }
+    function fecharModalLogin() {
+      const modal = document.getElementById('modal-login');
+      if (modal) modal.classList.add('hidden');
+    }
+    function alternarModoLogin() {
+      const btn = document.getElementById('btn-login-alternar');
+      if (!btn) return;
+      const criando = btn.getAttribute('data-modo') === 'criar';
+      const erro = document.getElementById('login-erro');
+      if (erro) erro.classList.add('hidden');
+      if (criando) {
+        btn.setAttribute('data-modo', 'entrar');
+        btn.innerText = 'Criar uma conta';
+        document.getElementById('titulo-login').innerText = 'Entrar';
+        document.getElementById('desc-login').innerText = 'Acesse para sincronizar entre aparelhos.';
+        document.getElementById('btn-login-acao').innerText = 'Entrar';
+      } else {
+        btn.setAttribute('data-modo', 'criar');
+        btn.innerText = 'Já tenho conta';
+        document.getElementById('titulo-login').innerText = 'Criar conta';
+        document.getElementById('desc-login').innerText = 'Use um e-mail e uma senha de pelo menos 6 caracteres.';
+        document.getElementById('btn-login-acao').innerText = 'Criar conta';
+      }
+    }
+    async function executarLogin() {
+      const email = document.getElementById('login-email').value.trim();
+      const senha = document.getElementById('login-senha').value;
+      const erro = document.getElementById('login-erro');
+      const botao = document.getElementById('btn-login-acao');
+      const alternar = document.getElementById('btn-login-alternar');
+      const criando = alternar.getAttribute('data-modo') === 'criar';
+      if (!email || !senha) {
+        erro.innerText = 'Preencha e-mail e senha.';
+        erro.classList.remove('hidden');
+        return;
+      }
+      erro.classList.add('hidden');
+      botao.disabled = true;
+      botao.innerText = 'Aguarde…';
+      try {
+        if (criando) {
+          const corpo = await cadastrar(email, senha);
+          if (!corpo.access_token) {
+            erro.innerText = 'Conta criada. Confirme o e-mail e depois entre.';
+            erro.classList.remove('hidden');
+            return;
+          }
+        } else {
+          await entrar(email, senha);
+        }
+        document.getElementById('login-senha').value = '';
+        fecharModalLogin();
+        atualizarStatusSync();
+        atualizarInfoSync();
+        mostrarToast('Conectado como ' + sessao.email);
+        await sincronizar();
+      } catch (e) {
+        erro.innerText = e.message || 'Não foi possível concluir.';
+        erro.classList.remove('hidden');
+      } finally {
+        botao.disabled = false;
+        botao.innerText = criando ? 'Criar conta' : 'Entrar';
+      }
+    }
+    function sairDaConta() {
+      limparSessao();
+      atualizarStatusSync();
+      atualizarInfoSync();
+      mostrarToast('Você saiu. Os dados continuam neste aparelho.');
+    }
+    window.addEventListener('online', () => { atualizarStatusSync(); sincronizar(); });
+    window.addEventListener('offline', atualizarStatusSync);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') sincronizar();
+    });
+    /* ---------- BACKUP ---------- */
     function abrirModalBackup() {
-      document.getElementById('modal-backup').classList.remove('hidden');
+      atualizarInfoSync();
+      const modal = document.getElementById('modal-backup');
+      if (modal) modal.classList.remove('hidden');
     }
-
     function fecharModalBackup() {
-      document.getElementById('modal-backup').classList.add('hidden');
+      const modal = document.getElementById('modal-backup');
+      if (modal) modal.classList.add('hidden');
     }
-
     function exportarDados() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dadosApp, null, 2));
+      const pacote = {
+        versao: 3,
+        geradoEm: new Date().toISOString(),
+        dados: dadosApp,
+        sync: metaSync
+      };
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(pacote, null, 2));
       const a = document.createElement('a');
-      a.setAttribute("href", dataStr);
-      a.setAttribute("download", `controle_financeiro_backup_${new Date().toISOString().slice(0,10)}.json`);
+      a.setAttribute('href', dataStr);
+      a.setAttribute('download', `controle_financeiro_backup_${new Date().toISOString().slice(0,10)}.json`);
       document.body.appendChild(a);
       a.click();
       a.remove();
+      try { localStorage.setItem(CHAVE_BACKUP, new Date().toISOString()); } catch (e) {}
+      atualizarInfoSync();
       mostrarToast('Backup baixado com sucesso!');
     }
-
     function importarDados(e) {
       const file = e.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function(evt) {
         try {
           const importados = JSON.parse(evt.target.result);
-          if (typeof importados === 'object') {
+          if (!importados || typeof importados !== 'object') throw new Error('estrutura');
+          if (importados.dados && typeof importados.dados === 'object') {
+            dadosApp = importados.dados;
+            metaSync = (importados.sync && typeof importados.sync === 'object') ? importados.sync : {};
+          } else {
             dadosApp = importados;
-            salvarDadosStorage();
-            carregarEstadoAtual();
-            fecharModalBackup();
-            mostrarToast('Dados importados com sucesso!');
+            metaSync = {};
           }
+          Object.keys(dadosApp).forEach((chave) => {
+            if (!/^\d{4}-\d{1,2}$/.test(chave)) return;
+            if (!metaSync[chave]) {
+              metaSync[chave] = { atualizadoEm: new Date().toISOString(), sujo: true, excluido: false };
+            } else {
+              metaSync[chave].sujo = true;
+            }
+          });
+          cacheIdsMes.clear();
+          try {
+            localStorage.setItem(CHAVE_STORAGE, JSON.stringify(dadosApp));
+          } catch (err) {}
+          salvarMetaStorage();
+          carregarEstadoAtual();
+          fecharModalBackup();
+          mostrarToast('Dados importados com sucesso!');
+          agendarSync();
         } catch (err) {
-          mostrarToast('Erro: Arquivo JSON inválido!');
+          mostrarToast('Erro: arquivo JSON inválido!');
         }
       };
       reader.readAsText(file);
+      e.target.value = '';
     }
-
+    /* ---------- LIMPEZA ---------- */
     function solicitarLimpezaMes() {
       const mNome = MESES[mesIndexAtual].nome;
       abrirModalConfirmacao(
         `Limpar ${mNome} de ${anoAtual}?`,
-        `Todos os lançamentos do mês de ${mNome} (${anoAtual}) serão apagados.`,
+        `Todos os lançamentos de ${mNome} (${anoAtual}) serão apagados neste e nos outros aparelhos.`,
         () => {
-          const chave = getChaveMes(anoAtual, mesIndexAtual);
-          delete dadosApp[chave];
-          salvarDadosStorage();
+          marcarMesExcluido(anoAtual, mesIndexAtual);
+          salvarMetaStorage();
+          try { localStorage.setItem(CHAVE_STORAGE, JSON.stringify(dadosApp)); } catch (e) {}
+          agendarSync();
           carregarEstadoAtual();
-          mostrarToast(`Mês de ${mNome} foi limpado.`);
+          mostrarToast(`Mês de ${mNome} foi limpo.`);
         }
       );
     }
-
     function solicitarLimpezaAno() {
       fecharModalBackup();
       abrirModalConfirmacao(
-        `Apagar TODO o Ano ${anoAtual}?`,
-        `Isso excluirá os registros de todos os 12 meses de ${anoAtual}.`,
+        `Apagar TODO o ano ${anoAtual}?`,
+        `Isso excluirá os registros dos 12 meses de ${anoAtual}, neste e nos outros aparelhos.`,
         () => {
           for (let m = 0; m < 12; m++) {
-            delete dadosApp[getChaveMes(anoAtual, m)];
+            if (dadosApp[getChaveMes(anoAtual, m)]) marcarMesExcluido(anoAtual, m);
           }
-          salvarDadosStorage();
+          salvarMetaStorage();
+          try { localStorage.setItem(CHAVE_STORAGE, JSON.stringify(dadosApp)); } catch (e) {}
+          agendarSync();
           carregarEstadoAtual();
           mostrarToast(`Ano ${anoAtual} zerado.`);
         }
       );
     }
-
     function solicitarLimpezaGeral() {
       fecharModalBackup();
       abrirModalConfirmacao(
-        "Apagar TUDO?",
-        "Todos os lançamentos de todos os anos e meses serão excluídos permanentemente.",
+        'Apagar TUDO?',
+        'Todos os lançamentos de todos os anos e meses serão excluídos permanentemente, neste e nos outros aparelhos.',
         () => {
-          dadosApp = {};
-          salvarDadosStorage();
+          Object.keys(dadosApp).forEach((chave) => {
+            if (!/^\d{4}-\d{1,2}$/.test(chave)) return;
+            const partes = chave.split('-');
+            marcarMesExcluido(parseInt(partes[0], 10), parseInt(partes[1], 10));
+          });
+          salvarMetaStorage();
+          try { localStorage.setItem(CHAVE_STORAGE, JSON.stringify(dadosApp)); } catch (e) {}
+          agendarSync();
           carregarEstadoAtual();
-          mostrarToast("Todos os dados foram zerados.");
+          mostrarToast('Todos os dados foram zerados.');
         }
       );
     }
-
     function abrirModalConfirmacao(titulo, mensagem, acao) {
       document.getElementById('titulo-confirmacao').innerText = titulo;
       document.getElementById('mensagem-confirmacao').innerText = mensagem;
       acaoConfirmacaoPendente = acao;
-
       const btn = document.getElementById('btn-executar-confirmacao');
       btn.onclick = () => {
         if (acaoConfirmacaoPendente) acaoConfirmacaoPendente();
         fecharModalConfirmacao();
       };
-
-      document.getElementById('modal-confirmacao').classList.remove('hidden');
+      const modal = document.getElementById('modal-confirmacao');
+      if (modal) modal.classList.remove('hidden');
     }
-
     function fecharModalConfirmacao() {
-      document.getElementById('modal-confirmacao').classList.add('hidden');
+      const modal = document.getElementById('modal-confirmacao');
+      if (modal) modal.classList.add('hidden');
       acaoConfirmacaoPendente = null;
     }
-
     function mostrarToast(mensagem) {
       const toast = document.getElementById('toast');
-      document.getElementById('toast-message').innerText = mensagem;
-      
+      const txt = document.getElementById('toast-message');
+      if (!toast || !txt) return;
+      txt.innerText = mensagem;
       toast.classList.remove('opacity-0', 'pointer-events-none');
       toast.classList.add('opacity-100');
-
       setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0', 'pointer-events-none');
       }, 2500);
+    }
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
   </script>
 </body>
