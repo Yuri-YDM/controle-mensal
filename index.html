@@ -941,7 +941,7 @@
     <span id="toast-message">Notificação</span>
   </div>
   <script>
-    const VERSAO_APP = 'v11';
+    const VERSAO_APP = 'v12';
     const MESES = [
       { id: '0', nome: 'JANEIRO', proximo: 'FEVEREIRO' },
       { id: '1', nome: 'FEVEREIRO', proximo: 'MARÇO' },
@@ -1126,6 +1126,12 @@
     }
     function getChaveMes(ano, mesIdx) {
       return `${ano}-${mesIdx}`;
+    }
+    // ARITMÉTICA DE MÊS/ANO — usada pela herança de itens recorrentes.
+    // Estava faltando na versão anterior e travava a inicialização inteira.
+    function shiftMes(ano, mes, delta) {
+      const t = ano * 12 + mes + delta;
+      return { ano: Math.floor(t / 12), mes: ((t % 12) + 12) % 12 };
     }
     /* ---------- PERSISTÊNCIA LOCAL ---------- */
     function carregarDadosStorage() {
